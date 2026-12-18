@@ -1,0 +1,28 @@
+TAP initial pointer over UI=True
+TAP hit GamePanel touch=True
+TAP 0 root=(-0.36, 1.11, 2.22) target=(-0.36, 1.11, 2.22) anchor=(-0.36, 1.11, 2.22) speed=-1.8 started=True failed=False
+TAP switch0=True
+TAP focus0=True
+TAP painted 77 of 294
+TAP paint0=True
+TAP hit GamePanel touch=False
+TAP 1 root=(-1.66, 1.11, -1.23) target=(-1.66, 1.11, -1.23) anchor=(-1.66, 1.11, -1.23) speed=1.8 started=True failed=False
+TAP switch1=True
+TAP focus1=True
+TAP painted 120 of 294
+TAP paint1=True
+TAP hit GamePanel touch=True
+TAP 2 root=(-1.60, 1.11, 2.46) target=(-1.60, 1.11, 2.46) anchor=(-1.60, 1.11, 2.46) speed=-1.8 started=True failed=False
+TAP switch2=True
+TAP focus2=True
+TAP painted 124 of 294
+TAP paint2=True
+TAP hit GamePanel touch=False
+TAP 3 root=(2.04, 1.11, 3.03) target=(2.04, 1.11, 3.03) anchor=(2.04, 1.11, 3.03) speed=1.8 started=True failed=False
+TAP switch3=True
+TAP focus3=True
+TAP painted 135 of 294
+TAP paint3=True
+TAP hit Image,retry,GamePanel touch=False
+TAP retry=True
+TAP DONE errors=0

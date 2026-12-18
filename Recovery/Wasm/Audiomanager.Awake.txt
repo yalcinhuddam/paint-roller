@@ -1,0 +1,22 @@
+function Audiomanager.Awake(a:int, b:int_ptr) { // func51723
+  if (eqz(4743651[0]:ubyte)) {
+    f_epb(3911852);
+    f_epb(3915820);
+    4743651[0]:byte = 1;
+  }
+  b = ((3911852[0]:int)[23]:int)[0]:int;
+  var c:int_ptr = 3915820[0]:int;
+  if (eqz(c[29])) { f_wmec(c) }
+  if (eqz(UnityEngine.Object.op_Implicit(b, 0))) {
+    ((3911852[0]:int)[23]:int)[0]:int = a;
+    a = UnityEngine.Component.get_gameObject(a, 0);
+    b = 3915820[0]:int;
+    if (eqz(b[29])) { f_wmec(b) }
+    UnityEngine.Object.DontDestroyOnLoad(a, 0);
+    return ;
+  }
+  a = UnityEngine.Component.get_gameObject(a, 0);
+  b = 3915820[0]:int;
+  if (eqz(b[29])) { f_wmec(b) }
+  UnityEngine.Object.DestroyImmediate(a, 0);
+}

@@ -1,0 +1,9 @@
+function GameManager.CallAdd(a:int, b:int) { // func51737
+  var c:int;
+  AdsManager.get_Instance(c);
+  if (eqz(4743644[0]:ubyte)) {
+    f_epb(3913820);
+    4743644[0]:byte = 1;
+  }
+  GameDistribution.ShowAd(c, c);
+}

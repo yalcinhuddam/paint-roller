@@ -1,0 +1,40 @@
+function Lasteffect.moveMethod(a:int, b:int) { // func51719
+  var k:float;
+  var l:float;
+  b = g_a - 48;
+  g_a = b;
+  var o:int = UnityEngine.Component.get_transform(a, 0);
+  UnityEngine.Transform.get_position(b + 32, UnityEngine.Component.get_transform(a, 0), 0);
+  var g:float = b[10]:float;
+  var h:float = b[9]:float;
+  var i:float = b[8]:float;
+  UnityEngine.Transform.get_position(b + 32, a[4]:int, 0);
+  var e:float = b[10]:float;
+  var f:float = b[9]:float;
+  var d:float = b[8]:float;
+  var c:float = a[5]:float;
+  var n:float = UnityEngine.Time.get_deltaTime(0);
+  if (eqz(4743806[0]:ubyte)) {
+    f_epb(3915348);
+    4743806[0]:byte = 1;
+  }
+  var j:float = d - i;
+  var m:float = j * j + (k = f - h) * k + (l = e - g) * l;
+  if (m == 0.0f) goto B_b;
+  c = c * n;
+  if (c >= 0.0f & m <= c * c) goto B_b;
+  a = 3915348[0]:int;
+  if (eqz(a[29]:int)) { f_wmec(a) }
+  e = g + c * l / (d = sqrt(m));
+  f = h + c * k / d;
+  d = i + c * j / d;
+  label B_b:
+  a = b + 24;
+  a[0]:float = e;
+  b[2]:int = a[0]:int;
+  b[5]:float = f;
+  b[4]:float = d;
+  b[0]:long = b[2]:long;
+  UnityEngine.Transform.set_position_Injected(o, b, 0);
+  g_a = b + 48;
+}

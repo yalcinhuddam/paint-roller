@@ -1,0 +1,10 @@
+function levelloader.LoadScene(a:int, b:int_ptr):int { // func51740
+  if (eqz(4743665[0]:ubyte)) {
+    f_epb(3921804);
+    4743665[0]:byte = 1;
+  }
+  b = f_ueb(3921804[0]:int);
+  b[4] = a;
+  b[2] = 0;
+  return b;
+}

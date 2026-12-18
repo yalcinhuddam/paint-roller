@@ -1,0 +1,141 @@
+function RotateScript.Update(a:int, b:int) { // func51762
+  var c:int_ptr;
+  var d:int;
+  b = g_a - 224;
+  g_a = b;
+  if (eqz(4743681[0]:ubyte)) {
+    f_epb(3911852);
+    f_epb(3912312);
+    f_epb(3944344);
+    f_epb(3912900);
+    f_epb(3913496);
+    f_epb(3913824);
+    f_epb(3915820);
+    f_epb(3916036);
+    4743681[0]:byte = 1;
+  }
+  b[54]:int = 0;
+  b[26]:long = 0L;
+  b[25]:long = 0L;
+  b[24]:long = 0L;
+  b[23]:long = 0L;
+  b[22]:long = 0L;
+  if (eqz(UnityEngine.Input.GetMouseButtonDown(0, 0))) goto B_b;
+  c = 3913496[0]:int;
+  if (eqz(c[29])) { f_wmec(c) }
+  c = UnityEngine.EventSystems.EventSystem.get_current(0)[9]:int;
+  d = 3915820[0]:int;
+  if (eqz(d[29]:int)) { f_wmec(d) }
+  if (UnityEngine.Object.op_Implicit(c, 0)) goto B_b;
+  a[40]:byte = 1;
+  UnityEngine.Transform.get_position(b + 160, a[11]:int, 0);
+  if (eqz(4743803[0]:ubyte)) {
+    f_epb(3918660);
+    4743803[0]:byte = 1;
+  }
+  c = b + 152;
+  c[0] = (d = (3918660[0]:int)[23]:int)[11]:int;
+  b[18]:long = d[9]:long@4;
+  d = a[12]:int;
+  var e:int_ptr = 3916036[0]:int;
+  if (eqz(e[29])) { f_wmec(e) }
+  b[30]:int = b[42]:int;
+  b[26]:int = c[0];
+  b[14]:long = b[20]:long;
+  b[12]:long = b[18]:long;
+  if (UnityEngine.Physics.Raycast(b + 112, b + 96, b + 176, 10.0f, d, 0)) {
+    UnityEngine.Transform.SetParent(UnityEngine.Component.get_transform(a, 0), UnityEngine.Transform.GetParent(UnityEngine.Transform.GetParent(UnityEngine.RaycastHit.get_transform(b + 176, 0), 0), 0), 0);
+    goto B_g;
+  }
+  if ((((3913824[0]:int)[23]:int)[0]:int)[52]:ubyte) goto B_g;
+  a[9]:int = 0;
+  UnityEngine.Transform.get_position(b + 160, UnityEngine.Component.get_transform(a, 0), 0);
+  c = 3916036[0]:int;
+  if (eqz(c[29])) { f_wmec(c) }
+  b[22]:int = b[42]:int;
+  b[10]:long = b[20]:long;
+  c = 0;
+  d = UnityEngine.Physics.OverlapSphere(b + 80, 5.0f, 0);
+  if (d[3]:int > 0) {
+    loop L_k {
+      var f:int = d[c + 4]:int;
+      e = UnityEngine.Component.GetComponent<object>(f, 3944344[0]:int);
+      var g:int_ptr = 3915820[0]:int;
+      if (eqz(g[29])) { f_wmec(g) }
+      if (UnityEngine.Object.op_Implicit(e, 0)) {
+        e = UnityEngine.Component.GetComponent<object>(f, 3944344[0]:int);
+        UnityEngine.Rigidbody.set_isKinematic(e, 0, 0);
+        UnityEngine.Rigidbody.set_useGravity(e, 1, 0);
+      }
+      c = c + 1;
+      if (c < d[3]:int) continue L_k;
+    }
+  }
+  d = a[15]:int;
+  if (d[3]:int > 0) {
+    c = 0;
+    loop L_o {
+      UnityEngine.GameObject.SetActive(d[c + 4]:int, 1, 0);
+      c = c + 1;
+      if (c < d[3]:int) continue L_o;
+    }
+  }
+  UnityEngine.GameObject.SetActive((((3912312[0]:int)[23]:int)[0]:int)[6]:int, 1, 0);
+  c = ((3911852[0]:int)[23]:int)[0]:int;
+  d = 3915820[0]:int;
+  if (eqz(d[29]:int)) { f_wmec(d) }
+  if (eqz(UnityEngine.Object.op_Implicit(c, 0))) goto B_g;
+  UnityEngine.AudioSource.set_volume((((3911852[0]:int)[23]:int)[0]:int)[4]:int, 0.0f, 0);
+  label B_g:
+  if (eqz(a[28]:ubyte)) {
+    a[28]:byte = 1;
+    UnityEngine.Transform.DetachChildren(a[4]:int, 0);
+    UnityEngine.Transform.SetParent(a[6]:int, a[5]:int, 0);
+    UnityEngine.Transform.SetParent(a[4]:int, a[5]:int, 0);
+    c = UnityEngine.Component.get_transform(a, 0);
+    UnityEngine.Transform.get_position(b + 160, UnityEngine.Transform.GetChild(a[6]:int, 1, 0), 0);
+    b[14]:int = b[42]:int;
+    b[6]:long = b[20]:long;
+    UnityEngine.Transform.set_position_Injected(c, b + 48, 0);
+    UnityEngine.Transform.SetParent(a[5]:int, UnityEngine.Component.get_transform(a, 0), 0);
+    a[11]:int = UnityEngine.Transform.GetChild(a[6]:int, 1, 0);
+    a[8]:int = a[5]:int;
+    a[9]:float = -(a[9]:float);
+    goto B_b;
+  }
+  a[28]:byte = 0;
+  UnityEngine.Transform.DetachChildren(a[5]:int, 0);
+  UnityEngine.Transform.SetParent(a[6]:int, a[4]:int, 0);
+  UnityEngine.Transform.SetParent(a[5]:int, a[4]:int, 0);
+  c = UnityEngine.Component.get_transform(a, 0);
+  UnityEngine.Transform.get_position(b + 160, UnityEngine.Transform.GetChild(a[6]:int, 1, 0), 0);
+  b[18]:int = b[42]:int;
+  b[8]:long = b[20]:long;
+  UnityEngine.Transform.set_position_Injected(c, b - -64, 0);
+  UnityEngine.Transform.SetParent(a[4]:int, UnityEngine.Component.get_transform(a, 0), 0);
+  a[11]:int = UnityEngine.Transform.GetChild(a[6]:int, 0, 0);
+  a[8]:int = a[4]:int;
+  a[9]:float = -(a[9]:float);
+  label B_b:
+  UnityEngine.Transform.get_position(b + 160, a[11]:int, 0);
+  if (eqz(4743803[0]:ubyte)) {
+    f_epb(3918660);
+    4743803[0]:byte = 1;
+  }
+  c = b + 152;
+  c[0] = (d = (3918660[0]:int)[23]:int)[11]:int;
+  b[18]:long = d[9]:long@4;
+  d = 3912900[0]:int;
+  if (eqz(d[29]:int)) { f_wmec(d) }
+  b[17]:long = 4575657221408423936L;
+  b[1]:long = 4575657221408423936L;
+  b[10]:int = b[42]:int;
+  b[6]:int = c[0];
+  b[16]:long = 1065353216L;
+  b[4]:long = b[20]:long;
+  b[2]:long = b[18]:long;
+  b[0]:long = 1065353216L;
+  UnityEngine.Debug.DrawRay(b + 32, b + 16, b, 0);
+  UnityEngine.Transform.Rotate(UnityEngine.Component.get_transform(a[8]:int, 0), 0.0f, a[9]:float * 90.0f * UnityEngine.Time.get_deltaTime(0), 0.0f, 1, 0);
+  g_a = b + 224;
+}

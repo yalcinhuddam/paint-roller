@@ -1,0 +1,13 @@
+function MakeHole.OnCollisionEnter(a:int_ptr, b:int, c:int) { // func51722
+  if (eqz(4743650[0]:ubyte)) {
+    f_epb(3915820);
+    f_epb(3971152);
+    4743650[0]:byte = 1;
+  }
+  if (System.String.op_Inequality(UnityEngine.GameObject.get_tag(UnityEngine.Collision.get_gameObject(b, 0), 0), 'Player'[0]:int, 0)) {
+    b = UnityEngine.Component.get_gameObject(UnityEngine.Transform.GetParent(UnityEngine.Collision.get_transform(b, 0), 0), 0);
+    a = 3915820[0]:int;
+    if (eqz(a[29])) { f_wmec(a) }
+    UnityEngine.Object.Destroy(b, 0);
+  }
+}

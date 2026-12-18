@@ -1,0 +1,10 @@
+function levelloader.LoadingScreen(a:int, b:int_ptr, c:int):int { // func51741
+  if (eqz(4743666[0]:ubyte)) {
+    f_epb(3921808);
+    4743666[0]:byte = 1;
+  }
+  b = f_ueb(3921808[0]:int);
+  b[4] = a;
+  b[2] = 0;
+  return b;
+}

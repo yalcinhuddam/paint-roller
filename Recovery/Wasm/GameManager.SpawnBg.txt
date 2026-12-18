@@ -1,0 +1,77 @@
+function GameManager.SpawnBg(a:int_ptr, b:int) { // func51730
+  var c:int;
+  var d:int;
+  b = g_a - 32;
+  g_a = b;
+  if (eqz(4743661[0]:ubyte)) {
+    f_epb(3926472);
+    f_epb(3926476);
+    f_epb(3926480);
+    f_epb(3931708);
+    f_epb(3931720);
+    4743661[0]:byte = 1;
+  }
+  b[3]:long = 0L;
+  b[2]:long = 0L;
+  System.Collections.Generic.List<RegexCharClass.SingleRange>.GetEnumerator(b + 16, a[14], 3931708[0]:int);
+  b[2]:int = 0;
+  b[3]:int = b + 16;
+  c = {
+        loop L_j {
+          4208076[0]:int = 0;
+          d = env_invoke_iii(1180, b + 16, 3926476[0]:int);
+          c = 4208076[0]:int;
+          4208076[0]:int = 0;
+          if (c == 1) goto B_h;
+          if (d) {
+            4208076[0]:int = 0;
+            env_invoke_viii(7609, b[7]:int, 0, 0);
+            c = 4208076[0]:int;
+            4208076[0]:int = 0;
+            if (c == 1) goto B_i;
+            continue L_j;
+          }
+        }
+        3926472[0]:int;
+        goto B_f;
+        label B_i:
+        env_cxa_find_matching_catch_3(3374952);
+        goto B_g;
+        label B_h:
+        env_cxa_find_matching_catch_3(3374952);
+        label B_g:
+      }
+  if (env_getTempRet0() != env_llvm_eh_typeid_for(3374952)) goto B_d;
+  c = env_cxa_begin_catch(c)[0]:int;
+  4208076[0]:int = 0;
+  b[2]:int = c;
+  env_invoke_v(62);
+  d = 4208076[0]:int;
+  4208076[0]:int = 0;
+  if (d == 1) goto B_e;
+  3926472[0]:int;
+  if (c) goto B_c;
+  label B_f:
+  UnityEngine.GameObject.SetActive(System.Collections.Generic.List<object>.System.Collections.IList.get_Item(a[14], a[21], 3931720[0]:int), 1, 0);
+  g_a = b + 32;
+  return ;
+  label B_e:
+  c = env_cxa_find_matching_catch();
+  env_getTempRet0();
+  label B_d:
+  4208076[0]:int = 0;
+  env_invoke_ii(7610, b + 8);
+  b = 4208076[0]:int;
+  4208076[0]:int = 0;
+  if (b != 1) goto B_b;
+  env_cxa_find_matching_catch_3(0);
+  env_getTempRet0();
+  f_ez();
+  unreachable;
+  label B_c:
+  f_ara(c);
+  unreachable;
+  label B_b:
+  env_resumeException(c);
+  unreachable;
+}

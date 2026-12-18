@@ -1,0 +1,28 @@
+function GameManager.Update(a:int, b:int) { // func51736
+  b = g_a - 16;
+  g_a = b;
+  if (eqz(4743662[0]:ubyte)) {
+    f_epb(3911852);
+    f_epb(3912312);
+    f_epb(3915820);
+    f_epb(3969356);
+    f_epb(3964356);
+    4743662[0]:byte = 1;
+  }
+  if (eqz(a[10]:float >= a[9]:float)) goto B_b;
+  if (a[52]:ubyte) goto B_b;
+  a[52]:byte = 1;
+  UnityEngine.MonoBehaviour.print('Level Completed!'[0]:int, 0);
+  UnityEngine.GameObject.SetActive((((3912312[0]:int)[23]:int)[0]:int)[5]:int, 1, 0);
+  var c:int = ((3911852[0]:int)[23]:int)[0]:int;
+  var d:int_ptr = 3915820[0]:int;
+  if (eqz(d[29])) { f_wmec(d) }
+  if (UnityEngine.Object.op_Implicit(c, 0)) {
+    UnityEngine.AudioSource.set_volume((((3911852[0]:int)[23]:int)[0]:int)[4]:int, 0.0f, 0)
+  }
+  UnityEngine.Transform.get_position(b, UnityEngine.Component.get_transform(a[23]:int, 0), 0);
+  UnityEngine.Transform.get_position(b, UnityEngine.Component.get_transform(a[23]:int, 0), 0);
+  UnityEngine.MonoBehaviour.Invoke(a, 'CallAdd'[0]:int, 1.0f, 0);
+  label B_b:
+  g_a = b + 16;
+}

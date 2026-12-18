@@ -1,0 +1,244 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+using static UnityEngine.Mathf;
+
+namespace RotateCarve
+{
+    internal sealed class WiperView
+    {
+        const int ModelLayer = 0;
+        readonly Transform root, cutters;
+        readonly Transform fixtures;
+        readonly Material normal, selected, contact, silver;
+        readonly Dictionary<(float radius, bool hub), Mesh> meshes = new();
+        readonly Dictionary<(float length, int slot), ChainMesh> chains = new();
+        readonly ChainMesh[] links = new ChainMesh[2];
+        readonly Part[] ropes = new Part[2];
+        readonly MechanismView mechanisms;
+        readonly List<Part[]> models = new();
+        readonly List<IceShell> ice = new();
+        readonly Shader iceShader;
+        Board current;
+
+
+        public WiperView(Transform parent, Shader shader, Shader iceShader)
+        {
+            this.iceShader = iceShader;
+            root = new GameObject("3D Wipers").transform;
+            root.SetParent(parent, false);
+            root.localRotation = Quaternion.Euler(90, 0, 0);
+            cutters = new GameObject("Paint rollers").transform;
+            cutters.SetParent(root, false);
+            fixtures = new GameObject("Locks and chains").transform;
+            fixtures.SetParent(root, false);
+            fixtures.localPosition = Vector3.back * (16 + WiperMesh.TouchPlane);
+
+            Material Finish(string label, Color32 color, bool cutter = true)
+            {
+                var material = new Material(shader) { name = label };
+                material.SetColor("_Enamel", color);
+                material.SetFloat("_Contour", cutter ? 1 : 0);
+                return material;
+            }
+            normal = Finish("Paint", new Color32(9, 201, 194, 255));
+            selected = Finish("Active paint", new Color32(255, 180, 23, 255));
+            contact = Finish("Impact", new Color32(255, 67, 27, 255));
+            silver = Finish("Chain steel", new Color32(161, 180, 197, 255), cutter: false);
+            for (int i = 0; i < ropes.Length; i++) ropes[i] = new Part(fixtures, "Chain " + (i + 1));
+            mechanisms = new MechanismView(fixtures, silver);
+        }
+
+        public void SetPaint(Color color)
+        {
+            normal.SetColor("_Enamel", color);
+            selected.SetColor("_Enamel", Color.Lerp(color, Color.white, .075f));
+        }
+
+        // Intersect in cutter space so camera tilt and housing height affect
+        // touch placement without moving any of the board's cutting circles.
+        public Vector2 TouchPoint(Ray ray)
+        {
+            Vector3 p = cutters.InverseTransformPoint(ray.origin);
+            Vector3 d = cutters.InverseTransformVector(ray.direction);
+            p += d * ((-WiperMesh.TouchPlane - p.z) / d.z);
+            return new Vector2(p.x, -p.y);
+        }
+
+        // The pivot belongs to the puzzle. The child transform belongs to the artist.
+        internal sealed class Part
+        {
+            readonly Transform pivot;
+            readonly MeshFilter filter;
+            readonly MeshRenderer renderer;
+            Material lastFinish;
+            MaterialPropertyBlock properties;
+            static readonly int Opacity = Shader.PropertyToID("_Opacity");
+            float lastOpacity = 1;
+            public Transform Model => filter.transform;
+
+            public Part(Transform parent, string name, int layer = ModelLayer)
+            {
+                pivot = new GameObject(name + " Pivot").transform;
+                pivot.SetParent(parent, false);
+                var item = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
+                item.layer = layer;
+                item.transform.SetParent(pivot, false);
+                filter = item.GetComponent<MeshFilter>();
+                renderer = item.GetComponent<MeshRenderer>();
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+                renderer.lightProbeUsage = LightProbeUsage.Off;
+                renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            }
+
+            public void Bind(Mesh mesh, Vector2 origin, float lift = 0)
+            {
+                if (filter.sharedMesh != mesh)
+                {
+                    filter.sharedMesh = mesh;
+                    pivot.hasChanged = true;
+                }
+                Position(origin, lift);
+            }
+
+            public void Position(Vector2 origin, float lift = 0)
+            {
+                var position = new Vector3(origin.x, -origin.y, -lift);
+                if (pivot.localPosition != position) pivot.localPosition = position;
+            }
+
+            public bool Hide()
+            {
+                if (!pivot.gameObject.activeSelf) return false;
+                pivot.gameObject.SetActive(false);
+                return true;
+            }
+
+            public bool Show(Quaternion rotation, Vector3 scale, Material finish, float opacity = 1)
+            {
+                bool changed = false;
+                if (lastOpacity != opacity)
+                {
+                    properties ??= new MaterialPropertyBlock();
+                    properties.SetFloat(Opacity, opacity);
+                    renderer.SetPropertyBlock(properties);
+                    lastOpacity = opacity;
+                    changed = true;
+                }
+                if (!pivot.gameObject.activeSelf)
+                {
+                    pivot.gameObject.SetActive(true);
+                    changed = true;
+                }
+                if (lastFinish != finish)
+                {
+                    renderer.sharedMaterial = lastFinish = finish;
+                    changed = true;
+                }
+                if (pivot.localRotation != rotation) pivot.localRotation = rotation;
+                if (pivot.localScale != scale) pivot.localScale = scale;
+                var model = filter.transform;
+                changed |= model.hasChanged || pivot.hasChanged;
+                model.hasChanged = pivot.hasChanged = false;
+                return changed;
+            }
+        }
+
+        void Bind(Board board)
+        {
+            mechanisms.Bind(board);
+            current = board;
+            foreach (var shell in ice) shell.Hide();
+            if (board.Frozen)
+            {
+                var frozen = board.Arms[board.IceIndex];
+                for (int j = 0; j < frozen.Blades; j++)
+                {
+                    if (j == ice.Count) ice.Add(new IceShell(cutters, ModelLayer, iceShader));
+                    ice[j].Bind(frozen);
+                }
+            }
+            for (int i = 0; i < links.Length; i++)
+            {
+                var tether = i == 0 ? board.Chain : board.SecondChain;
+                links[i] = null;
+                if (tether == null) continue;
+                if (!chains.TryGetValue((tether.Length, i), out links[i]))
+                {
+                    links[i] = new ChainMesh(tether.Length);
+                    chains.Add((tether.Length, i), links[i]);
+                }
+                links[i].Reset(tether);
+                ropes[i].Bind(links[i].Mesh, links[i].Origin);
+            }
+            for (int i = 0; i < board.Arms.Length; i++)
+            {
+                var arm = board.Arms[i];
+                if (i == models.Count) models.Add(new Part[Board.Arm.MaxBlades]);
+                for (int j = 0; j < arm.Blades; j++)
+                {
+                    var key = (arm.Radius, j == 0);
+                    if (!meshes.TryGetValue(key, out var mesh))
+                    {
+                        mesh = new WiperMesh().Build(arm.Radius, j == 0);
+                        meshes.Add(key, mesh);
+                    }
+                    var model = models[i][j] ??= new Part(cutters, "Wiper " + (i + 1) + (j == 0 ? "" : " Blade " + (j + 1)), ModelLayer);
+                    model.Bind(mesh, arm.Origin, WiperMesh.TouchPlane);
+                }
+                for (int j = arm.Blades; j < models[i].Length; j++) models[i][j]?.Hide();
+            }
+            for (int i = board.Arms.Length; i < models.Count; i++)
+                foreach (var model in models[i]) model?.Hide();
+        }
+
+        public void Render(Board board, float now, bool flash, Vector3 wiperScale, Vector3 chainScale)
+        {
+            if (current != board) Bind(board);
+            mechanisms.Render(board, now);
+            for (int i = 0; i < links.Length; i++)
+            {
+                var tether = i == 0 ? board.Chain : board.SecondChain;
+                if (links[i] != null && now - tether.ReleasedAt < ChainMesh.FallTime)
+                {
+                    links[i].Update(tether, now);
+                    ropes[i].Position(links[i].Origin);
+                    var finish = flash && board.Hit == -1 && board.Taut == tether ? contact : silver;
+                    ropes[i].Show(Quaternion.identity, chainScale, finish);
+                }
+                else ropes[i].Hide();
+            }
+            for (int i = 0; i < board.Arms.Length; i++)
+            {
+                var arm = board.Arms[i];
+                if (board.PrototypeIndex == 10 && i == 0) models[i][0].Position(arm.Origin, WiperMesh.TouchPlane);
+                float opacity = arm.Done ? 1 - SmoothStep(0, 1, (now - arm.Removed) / .29f) : 1;
+                var finish = now - arm.ImpactAt < .43f ? contact
+                    : arm.Moving || board.Selected == i ? selected : normal;
+                for (int j = 0; j < arm.Blades; j++)
+                {
+                    var model = models[i][j];
+                    var rotation = Quaternion.AngleAxis(-arm.BladeAngle(j) * Rad2Deg, Vector3.forward);
+                    if (opacity > 0) model.Show(rotation, wiperScale, finish, opacity);
+                    else model.Hide();
+                    if (i == board.IceIndex) ice[j].Render(model.Model, now - board.IceBrokenAt);
+                }
+            }
+
+        }
+
+        public void Dispose()
+        {
+            if (root) Object.Destroy(root.gameObject);
+            foreach (var shell in ice) shell.Dispose();
+            mechanisms.Dispose();
+            foreach (var mesh in meshes.Values) Object.Destroy(mesh);
+            foreach (var chainMesh in chains.Values) Object.Destroy(chainMesh.Mesh);
+            Object.Destroy(silver);
+            Object.Destroy(normal);
+            Object.Destroy(selected);
+            Object.Destroy(contact);
+        }
+    }
+}

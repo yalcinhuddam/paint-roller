@@ -1,0 +1,35 @@
+function GameManager.Start(a:int, b:{ a:long, b:long, c:long, d:long, e:long, f:long, g:long, h:long }) { // func51733
+  b = g_a + -64;
+  g_a = b;
+  if (eqz(4743657[0]:ubyte)) {
+    f_epb(3911852);
+    f_epb(3912312);
+    f_epb(3931024);
+    f_epb(3950612);
+    f_epb(3915820);
+    4743657[0]:byte = 1;
+  }
+  System.Collections.Generic.List<VisualTreeAsset.AssetEntry>.get_Item(b + 48, a[19]:int, a[21]:int, 3931024[0]:int);
+  b.d = b.h;
+  b.c = b.g;
+  UnityEngine.RenderSettings.set_fogColor_Injected(b + 16, 0);
+  var c:int_ptr = (((3912312[0]:int)[23]:int)[0]:int)[4]:int;
+  System.Collections.Generic.List<VisualTreeAsset.AssetEntry>.get_Item(b + 32, a[18]:int, a[21]:int, 3931024[0]:int);
+  var d:int_ptr = c[0];
+  var e:int = d[95];
+  d = d[94];
+  b.b = b.f;
+  b.a = b.e;
+  call_indirect(c, b, e, d);
+  c = ((3911852[0]:int)[23]:int)[0]:int;
+  d = 3915820[0]:int;
+  if (eqz(d[29])) { f_wmec(d) }
+  if (UnityEngine.Object.op_Implicit(c, 0)) {
+    UnityEngine.AudioSource.set_volume((((3911852[0]:int)[23]:int)[0]:int)[4]:int, 0.0f, 0)
+  }
+  c = 3915820[0]:int;
+  if (eqz(c[29])) { f_wmec(c) }
+  a[9]:float = f32_convert_i32_s(UnityEngine.Object.FindObjectsOfType<object>(3950612[0]:int)[3]:int);
+  GameManager.SpawnBg(a, b);
+  g_a = b - -64;
+}

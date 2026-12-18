@@ -1,0 +1,30 @@
+function GameManager.DisableReactor(a:int_ptr, b:int_ptr, c:int, d:{ a:long, b:long, c:long, d:int, e:long, f:long, g:long, h:int }) { // func51728
+  d = g_a + -64;
+  g_a = d;
+  if (eqz(4743658[0]:ubyte)) {
+    f_epb(3944400);
+    f_epb(3931020);
+    f_epb(3950604);
+    f_epb(3915820);
+    4743658[0]:byte = 1;
+  }
+  a[21] = UnityEngine.Random.RandomRangeInt(0, (a[16])[3]:int, 0);
+  var e:int_ptr = 3915820[0]:int;
+  if (eqz(e[29])) { f_wmec(e) }
+  a[11] = UnityEngine.Component.get_gameObject(UnityEngine.Object.FindObjectOfType<object>(3950604[0]:int), 0);
+  a[22] = UnityEngine.Component.GetComponentInChildren<object>(c, 3944400[0]:int);
+  c = UnityEngine.Component.get_transform(b, 0);
+  UnityEngine.Transform.get_position(d + 48, UnityEngine.Component.get_transform(a[22], 0), 0);
+  d.d = d.h;
+  d.c = d.g;
+  UnityEngine.Transform.set_position_Injected(c, d + 16, 0);
+  c = UnityEngine.Component.get_transform(b, 0);
+  UnityEngine.Transform.get_rotation(d + 32, UnityEngine.Component.get_transform(a[22], 0), 0);
+  d.b = d.f;
+  d.a = d.e;
+  UnityEngine.Transform.set_rotation_Injected(c, d, 0);
+  b[37] = (a = a[22])[37];
+  b[38] = a[38];
+  b[49] = a[49];
+  g_a = d - -64;
+}

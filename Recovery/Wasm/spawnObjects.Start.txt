@@ -1,0 +1,16 @@
+function spawnObjects.Start(a:int, b:int) { // func51703
+  if (eqz(4743638[0]:ubyte)) {
+    f_epb(3934732);
+    4743638[0]:byte = 1;
+  }
+  if (eqz(a[68]:ubyte)) goto B_b;
+  b = 0;
+  a[13]:int = UnityEngine.Component.get_transform(a, 0);
+  if ((a[6]:int)[3]:int <= 0) goto B_b;
+  loop L_c {
+    spawnObjects.SpawnGrid(a, a);
+    b = b + 1;
+    if (b < (a[6]:int)[3]:int) continue L_c;
+  }
+  label B_b:
+}

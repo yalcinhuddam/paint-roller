@@ -1,0 +1,14 @@
+function LevelSpawner.Start(a:float_ptr, b:int_ptr) { // func51748
+  if (eqz(4743671[0]:ubyte)) {
+    f_epb(3913824);
+    f_epb(3950608);
+    f_epb(3950612);
+    f_epb(3915820);
+    4743671[0]:byte = 1;
+  }
+  a = ((3913824[0]:int)[23]:int)[0]:int;
+  b = 3915820[0]:int;
+  if (eqz(b[29])) { f_wmec(b) }
+  a[9] = f32_convert_i32_s(UnityEngine.Object.FindObjectsOfType<object>(3950612[0]:int)[3]:int);
+  UnityEngine.Object.FindObjectsOfType<object>(3950608[0]:int);
+}

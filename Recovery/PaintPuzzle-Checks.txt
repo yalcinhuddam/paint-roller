@@ -1,0 +1,91 @@
+Unity 6000.4.0f1 • Paint Puzzle • Play Mode
+
+Dönüş hızı • %85
+Unity 6.4 test kopyasında 30 bölümün çözümleri ve ipucu rotaları ile çarpışma, geri sekme ve kombo testleri geçti. İlk bölümde iki dokunma sonucunda 1.438 kapsülün tamamı boyandı. PaintPuzzle.mp4, 60 kare/saniye sabit zaman adımıyla alınan 270 karelik sessiz önizlemedir. Fiziksel cihaz testi yapılmadı.
+
+Hız değişimi öncesi kapsül hareketi • 56° ortografik kamera
+Kapsül boyu 23,6 birimden 30 birime çıktı. Kollar ve dokunma düzlemi 4,6 birim içeri alındı. Kapsüller temasta komşularına hareket aktarıyor. Üçüncü bölümde boyanmış alan üzerinden ters yönde geçişte kapsüller yer değiştirdi, boyalı parça sayısı 71 olarak kaldı. İlk bölüm tamamlandıktan sonra kapsüller 0,001 birimden az sapmayla başlangıç konumuna döndü.
+
+Unity 6.4 Play Mode test kopyasında, 30 bölümde dört ekran düzeni için 120 kadraj ve koordinat dönüşümü kontrolü geçti. Dönüş çemberleri 540 × 1080 ve 1080 × 540 asimetrik güvenli alanlarda, 768 × 1024 ve 540 × 960 tam ekranlarda sınandı. Kapsül altları, rulo yüzeyi ve buz yüksekliği kontrol edildi. 210 dokunma simüle edildi. Tüm bölümler tamamlandı. Fiziksel cihaz testi yapılmadı.
+
+Önceki perspektif kameranın testleri
+
+İlk bölümde iki ruloya ekran koordinatlarıyla dokunuldu. İlk dönüş sırasında kısmi boyama ve ikinci dönüş sonunda tam boyama kontrol edildi. Bölüm değişiminde boyanın sıfırlandığı 8, 14, 26 ve 30. bölümlerde kontrol edildi.
+
+Ardından her bölüm için Paint Roller Level1 kamerasının dönüşü, görüş açısı ve projeksiyon türü karşılaştırıldı. İpucunun seçtiği rulonun tutacağı ekrana yansıtıldı. PressScreen ile dokunma simüle edildi ve hareket 1/30 saniyelik adımlarla ilerletildi. Bu test Unity Editor içinde geçici proje kopyasında çalıştı. Fiziksel cihaz testi yapılmadı.
+
+Eski bölümler kaldırıldıktan sonra aynı test 540 × 1080 dikey ekran için tekrarlandı. Her bölümün çözümünde üstten 40 ve alttan 30 piksel güvenli alan bırakıldı. İlk bölümün iki deneme dokunuşuyla birlikte her çalıştırmada toplam 208 başarılı dokunma ve 30 bölümde 48.139 boyalı parça sayıldı. Kamera eşleşmesi, seçilen rulolar ve bölüm sonuçları iki çalıştırmada aynıydı. Ana projede BoardChecks.Run başarılı oldu.
+
+TEST viewport 640 480 instancing=True
+TEST fresh True
+TEST mid 329/1438
+TEST progress True
+TEST first won True
+TEST reset 8 True
+TEST reset 14 True
+TEST reset 26 True
+TEST reset 30 True
+TEST camera 1 True
+TEST won 1 1438/1438 True
+TEST camera 2 True
+TEST won 2 1431/1431 True
+TEST camera 3 True
+TEST won 3 1586/1586 True
+TEST camera 4 True
+TEST won 4 1722/1722 True
+TEST camera 5 True
+TEST won 5 1764/1764 True
+TEST camera 6 True
+TEST won 6 1657/1657 True
+TEST camera 7 True
+TEST won 7 1791/1791 True
+TEST camera 8 True
+TEST won 8 1561/1561 True
+TEST camera 9 True
+TEST won 9 1750/1750 True
+TEST camera 10 True
+TEST won 10 1634/1634 True
+TEST camera 11 True
+TEST won 11 1190/1190 True
+TEST camera 12 True
+TEST won 12 1675/1675 True
+TEST camera 13 True
+TEST won 13 1267/1267 True
+TEST camera 14 True
+TEST won 14 1755/1755 True
+TEST camera 15 True
+TEST won 15 1652/1652 True
+TEST camera 16 True
+TEST won 16 1498/1498 True
+TEST camera 17 True
+TEST won 17 1402/1402 True
+TEST camera 18 True
+TEST won 18 1713/1713 True
+TEST camera 19 True
+TEST won 19 1652/1652 True
+TEST camera 20 True
+TEST won 20 1727/1727 True
+TEST camera 21 True
+TEST won 21 1549/1549 True
+TEST camera 22 True
+TEST won 22 1639/1639 True
+TEST camera 23 True
+TEST won 23 1683/1683 True
+TEST camera 24 True
+TEST won 24 1552/1552 True
+TEST camera 25 True
+TEST won 25 1746/1746 True
+TEST camera 26 True
+TEST won 26 1447/1447 True
+TEST camera 27 True
+TEST won 27 1602/1602 True
+TEST camera 28 True
+TEST won 28 1690/1690 True
+TEST camera 29 True
+TEST won 29 1607/1607 True
+TEST camera 30 True
+TEST won 30 1759/1759 True
+TEST DONE errors=0
+
+Kapsül hareketi güncellemesi • Unity 6000.4.0f1
+Yeni görünümle 30 bölüm yeniden tamamlandı, 212 dokunma simüle edildi ve Play Mode testi hatasız bitti. Bölüm 3'te geri dönüşte boyalı parça sayısı 71'de sabit kaldı. Bölüm 1 tamamlandıktan 0,96 saniye sonra kapsüllerin başlangıç konumuna göre en büyük sapması 0,001 oyun biriminin altındaydı. 

@@ -1,0 +1,14 @@
+RECOVERY levels=111 tiles=102112 missing=0 invalid=0
+PROBE scene=True
+PROBE audio=True
+PROBE pivot=True
+PROBE tiles=82/294
+PROBE physics=True
+PROBE lost=True
+PROBE retry=True
+PROBE won=True
+PROBE next=True
+PROBE mapped 69 to Level70(Clone)
+PROBE mapped 112 to Level112(Clone)
+PROBE mapped 113 to Level98(Clone)
+PROBE DONE errors=0

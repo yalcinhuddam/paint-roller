@@ -1,0 +1,133 @@
+function MoveCoins.Update(a:int, b:int) { // func51751
+  var k:float;
+  var l:float;
+  var c:float;
+  var i:float;
+  var j:float;
+  var e:float;
+  var h:float;
+  var d:float;
+  var g:float;
+  var m:float;
+  var f:float;
+  var n:float;
+  b = g_a - 80;
+  g_a = b;
+  if (eqz(4743674[0]:ubyte)) {
+    f_epb(3915820);
+    4743674[0]:byte = 1;
+  }
+  var o:int = a[28]:ubyte;
+  var p:int_ptr = UnityEngine.Component.get_transform(a, 0);
+  var q:int = UnityEngine.Component.get_transform(a, 0);
+  if (eqz(o)) {
+    UnityEngine.Transform.get_position(b - -64, q, 0);
+    g = b[18]:float;
+    h = b[17]:float;
+    i = b[16]:float;
+    UnityEngine.Transform.get_position(b - -64, a[5]:int, 0);
+    d = b[18]:float;
+    e = b[17]:float;
+    c = b[16]:float;
+    f = a[6]:float;
+    n = UnityEngine.Time.get_deltaTime(0);
+    if (eqz(4743806[0]:ubyte)) {
+      f_epb(3915348);
+      4743806[0]:byte = 1;
+    }
+    j = c - i;
+    m = j * j + (k = e - h) * k + (l = d - g) * l;
+    if (m == 0.0f) goto B_e;
+    f = f * n;
+    if (f >= 0.0f & m <= f * f) goto B_e;
+    o = 3915348[0]:int;
+    if (eqz(o[29]:int)) { f_wmec(o) }
+    d = g + f * l / (c = sqrt(m));
+    e = h + f * k / c;
+    c = i + f * j / c;
+    label B_e:
+    o = b + 56;
+    o[0]:float = d;
+    b[2]:int = o[0]:int;
+    b[13]:float = e;
+    b[12]:float = c;
+    b[0]:long = b[6]:long;
+    UnityEngine.Transform.set_position_Injected(p, b, 0);
+    UnityEngine.Transform.get_position(b - -64, UnityEngine.Component.get_transform(a, 0), 0);
+    d = b[18]:float;
+    e = b[17]:float;
+    c = b[16]:float;
+    UnityEngine.Transform.get_position(b - -64, a[5]:int, 0);
+    g = b[18]:float;
+    h = b[17]:float;
+    i = b[16]:float;
+    if (eqz(4743807[0]:ubyte)) {
+      f_epb(3915348);
+      4743807[0]:byte = 1;
+    }
+    o = 3915348[0]:int;
+    if (eqz(o[29]:int)) { f_wmec(o) }
+    c = c - i;
+    if (
+      eqz(sqrt(c * c + (e = e - h) * e + (d = d - g) * d) < 0.1f)) goto B_b;
+    a[6]:int = 1084227584;
+    a[28]:byte = 1;
+    goto B_b;
+  }
+  UnityEngine.Transform.get_position(b - -64, q, 0);
+  g = b[18]:float;
+  h = b[17]:float;
+  i = b[16]:float;
+  UnityEngine.Transform.get_position(b - -64, a[4]:int, 0);
+  d = b[18]:float;
+  e = b[17]:float;
+  c = b[16]:float;
+  f = a[6]:float;
+  n = UnityEngine.Time.get_deltaTime(0);
+  if (eqz(4743806[0]:ubyte)) {
+    f_epb(3915348);
+    4743806[0]:byte = 1;
+  }
+  j = c - i;
+  m = j * j + (k = e - h) * k + (l = d - g) * l;
+  if (m == 0.0f) goto B_j;
+  f = f * n;
+  if (f >= 0.0f & m <= f * f) goto B_j;
+  o = 3915348[0]:int;
+  if (eqz(o[29]:int)) { f_wmec(o) }
+  d = g + f * l / (c = sqrt(m));
+  e = h + f * k / c;
+  c = i + f * j / c;
+  label B_j:
+  o = b + 40;
+  o[0]:float = d;
+  b[6]:int = o[0]:int;
+  b[9]:float = e;
+  b[8]:float = c;
+  b[2]:long = b[4]:long;
+  UnityEngine.Transform.set_position_Injected(p, b + 16, 0);
+  UnityEngine.Transform.get_position(b - -64, UnityEngine.Component.get_transform(a, 0), 0);
+  d = b[18]:float;
+  e = b[17]:float;
+  c = b[16]:float;
+  UnityEngine.Transform.get_position(b - -64, a[4]:int, 0);
+  g = b[18]:float;
+  h = b[17]:float;
+  i = b[16]:float;
+  if (eqz(4743807[0]:ubyte)) {
+    f_epb(3915348);
+    4743807[0]:byte = 1;
+  }
+  o = 3915348[0]:int;
+  if (eqz(o[29]:int)) { f_wmec(o) }
+  c = c - i;
+  if (
+    eqz(sqrt(c * c + (e = e - h) * e + (d = d - g) * d) < 0.1f)) goto B_b;
+  o = UnityEngine.Component.get_gameObject(a, 0);
+  p = 3915820[0]:int;
+  if (eqz(p[29])) { f_wmec(p) }
+  UnityEngine.Object.Destroy(o, 0);
+  label B_b:
+  UnityEngine.Transform.Rotate(UnityEngine.Component.get_transform(a, 0), 0.0f, 8.0f, 0.0f, 0);
+  g_a = b + 80;
+}

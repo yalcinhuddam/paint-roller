@@ -1,0 +1,15 @@
+function levelloader.Start(a:int_ptr, b:int_ptr) { // func51739
+  if (eqz(4743664[0]:ubyte)) {
+    f_epb(3982916);
+    4743664[0]:byte = 1;
+  }
+  a[4] = UnityEngine.PlayerPrefs.GetInt('level'[0]:int, 1, 0);
+  if (eqz(4743665[0]:ubyte)) {
+    f_epb(3921804);
+    4743665[0]:byte = 1;
+  }
+  b = f_ueb(3921804[0]:int);
+  b[4] = a;
+  b[2] = 0;
+  UnityEngine.MonoBehaviour.StartCoroutine(a, b, 0);
+}

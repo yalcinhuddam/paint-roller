@@ -1,0 +1,32 @@
+function RotateScript.OnTriggerEnter(a:int, b:int, c:{ a:long, b:long, c:long, d:long }) { // func51763
+  c = g_a - 32;
+  g_a = c;
+  if (eqz(4743682[0]:ubyte)) {
+    f_epb(3944320);
+    f_epb(3913824);
+    f_epb(3931024);
+    f_epb(3915820);
+    f_epb(3971152);
+    4743682[0]:byte = 1;
+  }
+  if (UnityEngine.GameObject.CompareTag(UnityEngine.Component.get_gameObject(b, 0), 'Player'[0]:int, 0)) goto B_b;
+  if (eqz(a[40]:ubyte)) goto B_b;
+  GameManager.ColorMethod(((3913824[0]:int)[23]:int)[0]:int, b, b);
+  UnityEngine.GameObject.set_tag(UnityEngine.Component.get_gameObject(b, 0), 'Player'[0]:int, 0);
+  a = ((3913824[0]:int)[23]:int)[0]:int;
+  a[10]:float = a[10]:float + 1.0f;
+  a = UnityEngine.Transform.GetChild(UnityEngine.Component.get_transform(b, 0), 0, 0);
+  var d:int_ptr = 3915820[0]:int;
+  if (eqz(d[29])) { f_wmec(d) }
+  if (eqz(UnityEngine.Object.op_Implicit(a, 0))) goto B_b;
+  b = UnityEngine.Renderer.get_material(UnityEngine.Component.GetComponent<object>(UnityEngine.Transform.GetChild(UnityEngine.Component.get_transform(b, 0), 0, 0), 3944320[0]:int), 0);
+  System.Collections.Generic.List<VisualTreeAsset.AssetEntry>.get_Item(c + 16,
+        (a = ((3913824[0]:int)[23]:int)[0]:int)[18]:int,
+        a[21]:int,
+        3931024[0]:int);
+  c.b = c.d;
+  c.a = c.c;
+  UnityEngine.Material.set_color(b, c, 0);
+  label B_b:
+  g_a = c + 32;
+}

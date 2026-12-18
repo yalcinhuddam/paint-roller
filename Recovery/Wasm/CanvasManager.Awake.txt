@@ -1,0 +1,19 @@
+function CanvasManager.Awake(a:int_ptr, b:int_ptr) { // func51724
+  if (eqz(4743652[0]:ubyte)) {
+    f_epb(3912312);
+    f_epb(3915820);
+    f_epb(3982916);
+    f_epb(3969348);
+    f_epb(3982924);
+    4743652[0]:byte = 1;
+  }
+  b = ((3912312[0]:int)[23]:int)[0]:int;
+  var c:int_ptr = 3915820[0]:int;
+  if (eqz(c[29])) { f_wmec(c) }
+  if (eqz(UnityEngine.Object.op_Implicit(b, 0))) { ((3912312[0]:int)[23]:int)[0]:int = a }
+  a[7] = UnityEngine.PlayerPrefs.GetInt('level'[0]:int, 1, 0);
+  a[8] = UnityEngine.PlayerPrefs.GetInt('levelshow'[0]:int, 1, 0);
+  b = a[9];
+  a = System.Int32.ToString(a + 32, 0);
+  call_indirect(b, System.String.Concat('Level '[0]:int, a, 0), (a = b[0])[181], a[180]);
+}

@@ -1,0 +1,42 @@
+function LevelSpawner.retryMethod(a:int, b:{ a:long, b:long, c:long, d:int, e:long, f:long, g:long, h:int }) { // func51747
+  b = g_a + -64;
+  g_a = b;
+  if (eqz(4743670[0]:ubyte)) {
+    f_epb(3912312);
+    f_epb(3913824);
+    f_epb(3950656);
+    f_epb(3915820);
+    f_epb(3952184);
+    f_epb(3982920);
+    f_epb(3980368);
+    4743670[0]:byte = 1;
+  }
+  a[28]:byte = 1;
+  var c:int = a[5]:int;
+  var d:int_ptr = 3915820[0]:int;
+  if (eqz(d[29])) { f_wmec(d) }
+  UnityEngine.Object.DestroyImmediate(c, 0);
+  c = System.Int32.ToString(a + 32, 0);
+  c = UnityEngine.Resources.Load<object>(System.String.Concat('levels/Level'[0]:int, c, 0), 3952184[0]:int);
+  UnityEngine.MonoBehaviour.print('correct!'[0]:int, 0);
+  UnityEngine.Transform.get_position(b + 48, UnityEngine.GameObject.get_transform(c, 0), 0);
+  UnityEngine.Transform.get_rotation(b + 32, UnityEngine.GameObject.get_transform(c, 0), 0);
+  b.d = b.h;
+  b.b = b.f;
+  b.c = b.g;
+  b.a = b.e;
+  c = f_lrlb(c, b + 16, b, 3950656[0]:int);
+  GameManager.DisableReactor(((3913824[0]:int)[23]:int)[0]:int, a[6]:int, UnityEngine.GameObject.get_transform(c, 0), b);
+  GameManager.StartGameMethod(((3913824[0]:int)[23]:int)[0]:int, b);
+  UnityEngine.GameObject.SetActive((((3912312[0]:int)[23]:int)[0]:int)[6]:int, 0, 0);
+  a[5]:int = c;
+  if (UnityEngine.Object.op_Implicit(AdsManager.get_Instance(b), 0)) {
+    AdsManager.get_Instance(b);
+    if (eqz(4743644[0]:ubyte)) {
+      f_epb(3913820);
+      4743644[0]:byte = 1;
+    }
+    GameDistribution.ShowAd(b, b);
+  }
+  g_a = b - -64;
+}

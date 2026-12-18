@@ -1,0 +1,14 @@
+function PayPP.OnTriggerEnter(a:int, b:int, c:int) { // func51799
+  if (eqz(4743701[0]:ubyte)) {
+    f_epb(3971152);
+    4743701[0]:byte = 1;
+  }
+  if (a[16]:ubyte) goto B_b;
+  if (eqz(System.String.op_Equality(UnityEngine.GameObject.get_tag(UnityEngine.Component.get_gameObject(b, 0), 0), 'Player'[0]:int, 0))) goto B_b;
+  if (eqz(a[17]:ubyte)) {
+    UnityEngine.GameObject.SetActive(UnityEngine.Component.get_gameObject(a, 0), 0, 0);
+    a[17]:byte = 1;
+  }
+  a[16]:byte = 1;
+  label B_b:
+}

@@ -1,0 +1,91 @@
+function moveObject.MoveMethod(a:int, b:int) { // func51754
+  var d:int;
+  var g:float;
+  var h:float;
+  var f:float;
+  var e:float;
+  var k:float;
+  var l:float;
+  var j:float;
+  var i:float;
+  b = g_a - 144;
+  g_a = b;
+  if (eqz(4743675[0]:ubyte)) {
+    f_epb(3913828);
+    f_epb(3972548);
+    f_epb(3966508);
+    4743675[0]:byte = 1;
+  }
+  var c:int = f_ueb(3913828[0]:int);
+  UnityEngine.GameObject..ctor(c, 'StartPos'[0]:int, 0);
+  a[5]:int = c;
+  c = f_ueb(3913828[0]:int);
+  UnityEngine.GameObject..ctor(c, 'EndPos'[0]:int, 0);
+  a[6]:int = c;
+  br_table[B_d, B_c, ..B_b](a[4]:int)
+  label B_d:
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  e = b[32]:float;
+  f = a[9]:float;
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  g = b[33]:float;
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  h = b[34]:float;
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  i = b[32]:float;
+  j = a[9]:float;
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  k = b[33]:float;
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  l = b[34]:float;
+  c = UnityEngine.GameObject.get_transform(a[5]:int, 0);
+  d = b + 120;
+  d[0]:float = h;
+  b[6]:int = d[0]:int;
+  b[29]:float = g;
+  b[28]:float = e + f;
+  b[2]:long = b[14]:long;
+  UnityEngine.Transform.set_position_Injected(c, b + 16, 0);
+  a = UnityEngine.GameObject.get_transform(a[6]:int, 0);
+  c = b + 104;
+  c[0]:float = l;
+  b[2]:int = c[0]:int;
+  b[25]:float = k;
+  b[24]:float = i - j;
+  b[0]:long = b[12]:long;
+  UnityEngine.Transform.set_position_Injected(a, b, 0);
+  goto B_b;
+  label B_c:
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  e = b[32]:float;
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  f = b[33]:float;
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  g = b[34]:float;
+  h = a[9]:float;
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  i = b[32]:float;
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  j = b[33]:float;
+  UnityEngine.Transform.get_position(b + 128, UnityEngine.Component.get_transform(a, 0), 0);
+  k = b[34]:float;
+  l = a[9]:float;
+  c = UnityEngine.GameObject.get_transform(a[5]:int, 0);
+  d = b + 88;
+  d[0]:float = g + h;
+  b[14]:int = d[0]:int;
+  b[21]:float = f;
+  b[20]:float = e;
+  b[6]:long = b[10]:long;
+  UnityEngine.Transform.set_position_Injected(c, b + 48, 0);
+  a = UnityEngine.GameObject.get_transform(a[6]:int, 0);
+  c = b + 72;
+  c[0]:float = k - l;
+  b[10]:int = c[0]:int;
+  b[17]:float = j;
+  b[16]:float = i;
+  b[4]:long = b[8]:long;
+  UnityEngine.Transform.set_position_Injected(a, b + 32, 0);
+  label B_b:
+  g_a = b + 144;
+}

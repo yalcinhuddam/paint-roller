@@ -1,0 +1,27 @@
+function GameManager.StartGameMethod(a:int, b:{ a:long, b:long, c:long, d:long, e:long, f:long, g:long, h:long }) { // func51729
+  b = g_a + -64;
+  g_a = b;
+  if (eqz(4743659[0]:ubyte)) {
+    f_epb(3912312);
+    f_epb(3931024);
+    f_epb(3979376);
+    4743659[0]:byte = 1;
+  }
+  a[10]:int = 0;
+  UnityEngine.RenderSettings.set_fog(1, 0);
+  System.Collections.Generic.List<VisualTreeAsset.AssetEntry>.get_Item(b + 48, a[19]:int, a[21]:int, 3931024[0]:int);
+  b.d = b.h;
+  b.c = b.g;
+  UnityEngine.RenderSettings.set_fogColor_Injected(b + 16, 0);
+  var d:int_ptr = (((3912312[0]:int)[23]:int)[0]:int)[4]:int;
+  System.Collections.Generic.List<VisualTreeAsset.AssetEntry>.get_Item(b + 32, a[18]:int, a[21]:int, 3931024[0]:int);
+  var c:int_ptr = d[0];
+  var e:int = c[95];
+  c = c[94];
+  b.b = b.f;
+  b.a = b.e;
+  call_indirect(d, b, e, c);
+  a[52]:byte = 0;
+  UnityEngine.MonoBehaviour.print('addingValue'[0]:int, 0);
+  g_a = b - -64;
+}

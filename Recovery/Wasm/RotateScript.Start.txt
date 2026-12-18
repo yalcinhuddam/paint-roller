@@ -1,0 +1,23 @@
+function RotateScript.Start(a:int_ptr, b:int) { // func51761
+  var c:int_ptr;
+  b = 0;
+  if (eqz(4743680[0]:ubyte)) {
+    f_epb(3944232);
+    f_epb(3913824);
+    4743680[0]:byte = 1;
+  }
+  a[8] = a[4];
+  a[11] = UnityEngine.Transform.GetChild(a[6], 0, 0);
+  a[14] = UnityEngine.Component.GetComponent<object>(UnityEngine.Transform.GetChild(a[6], 0, 0), 3944232[0]:int);
+  a[13] = UnityEngine.Component.GetComponent<object>(UnityEngine.Transform.GetChild(a[6], 1, 0), 3944232[0]:int);
+  a = a[16];
+  if (a[3] > 0) {
+    loop L_c {
+      UnityEngine.Renderer.set_sharedMaterial(a[b + 4]:int,
+             ((c = ((3913824[0]:int)[23]:int)[0]:int)[20])[c[21] + 4]:int,
+             0);
+      b = b + 1;
+      if (b < a[3]) continue L_c;
+    }
+  }
+}

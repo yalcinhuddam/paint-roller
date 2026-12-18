@@ -1,0 +1,158 @@
+function spawnObjects.SpawnGrid(a:int, b:int) { // func51704
+  var j:float;
+  var o:float;
+  var t:long;
+  var u:long;
+  var k:float;
+  var m:float;
+  var f:long_ptr;
+  var d:int;
+  var e:int;
+  var h:int;
+  var c:int;
+  var i:float;
+  var g:int;
+  b = g_a - 176;
+  g_a = b;
+  if (eqz(4743639[0]:ubyte)) {
+    f_epb(3944240);
+    f_epb(3913824);
+    f_epb(3934736);
+    f_epb(3950656);
+    f_epb(3915820);
+    f_epb(3918660);
+    4743639[0]:byte = 1;
+  }
+  System.Collections.Generic.List<VisualTreeAsset.UsingEntry>.get_Item(b + 144, a[6]:int, a[14]:int, 3934736[0]:int);
+  if (b[36]:float > 0.0f) {
+    loop L_c {
+      System.Collections.Generic.List<VisualTreeAsset.UsingEntry>.get_Item(b + 144, a[6]:int, a[14]:int, 3934736[0]:int);
+      i = 0.0f;
+      g = 0;
+      if (b[38]:float > 0.0f) {
+        loop L_e {
+          var l:float = i * (j = a[7]:float);
+          j = o * j;
+          c = a[13]:int;
+          if (eqz(a[16]:int)) {
+            UnityEngine.Transform.get_position(b + 144, c, 0);
+            m = b[36]:float;
+            var n:float = b[37]:float;
+            var p:float = b[38]:float;
+            k = a[7]:float;
+            UnityEngine.Transform.get_position(b + 144, a[13]:int, 0);
+            var q:float = b[38]:float;
+            var r:float = b[37]:float;
+            var s:float = b[36]:float;
+            f = a[4]:int;
+            if (eqz(4743805[0]:ubyte)) {
+              f_epb(3916340);
+              4743805[0]:byte = 1;
+            }
+            i = i * k;
+            k = k * o;
+            l = l + p;
+            n = n + 0.0f;
+            j = j + m;
+            d = b + 152;
+            d[0]:long = (c = (3916340[0]:int)[23]:int)[2]:long@4;
+            b[18]:long = c[0]:long@4;
+            c = 3915820[0]:int;
+            if (eqz(c[29]:int)) { f_wmec(c) }
+            i = i + q;
+            m = r + 0.0f;
+            k = s - k;
+            e = 3950656[0]:int;
+            c = b + 168;
+            c[0]:float = l;
+            b[7]:long = d[0]:long;
+            b[18]:int = c[0]:int;
+            b[41]:float = n;
+            b[40]:float = j;
+            b[6]:long = b[18]:long;
+            b[8]:long = b[20]:long;
+            f = f_lrlb(f, b - -64, b + 48, e);
+            d = a[4]:int;
+            if (eqz(4743805[0]:ubyte)) {
+              f_epb(3916340);
+              4743805[0]:byte = 1;
+            }
+            b[17]:long = (t = (e = (3916340[0]:int)[23]:int)[2]:long@4);
+            b[16]:long = (u = e[0]:long@4);
+            e = 3950656[0]:int;
+            c[0]:float = i;
+            b[3]:long = t;
+            b[10]:int = c[0]:int;
+            b[41]:float = m;
+            b[40]:float = k;
+            b[2]:long = u;
+            b[4]:long = b[20]:long;
+            c = f_lrlb(d, b + 32, b + 16, e);
+            UnityEngine.Component.GetComponent<object>(UnityEngine.Transform.GetChild(UnityEngine.GameObject.get_transform(f, 0), 0, 0), 3944240[0]:int)[4]:int = a[8]:int;
+            UnityEngine.Transform.SetParent(UnityEngine.GameObject.get_transform(f, 0), (((3913824[0]:int)[23]:int)[0]:int)[4]:int, 0);
+            UnityEngine.Component.GetComponent<object>(UnityEngine.Transform.GetChild(UnityEngine.GameObject.get_transform(c, 0), 0, 0), 3944240[0]:int)[4]:int = a[8]:int;
+            UnityEngine.Transform.SetParent(UnityEngine.GameObject.get_transform(c, 0), (((3913824[0]:int)[23]:int)[0]:int)[4]:int, 0);
+            goto B_f;
+          }
+          UnityEngine.Transform.get_position(b + 144, c, 0);
+          i = b[38]:float;
+          k = b[37]:float;
+          m = b[36]:float;
+          c = a[4]:int;
+          if (eqz(4743805[0]:ubyte)) {
+            f_epb(3916340);
+            4743805[0]:byte = 1;
+          }
+          i = l + i;
+          l = k + 0.0f;
+          j = j + m;
+          f = b + 152;
+          f[0] = (d = (3916340[0]:int)[23]:int)[2]:long@4;
+          b[18]:long = d[0]:long@4;
+          d = 3915820[0]:int;
+          if (eqz(d[29]:int)) { f_wmec(d) }
+          d = 3950656[0]:int;
+          e = b + 168;
+          e[0]:float = i;
+          b[11]:long = f[0];
+          b[26]:int = e[0]:int;
+          b[41]:float = l;
+          b[40]:float = j;
+          b[10]:long = b[18]:long;
+          b[12]:long = b[20]:long;
+          c = f_lrlb(c, b + 96, b + 80, d);
+          UnityEngine.Component.GetComponent<object>(UnityEngine.Transform.GetChild(UnityEngine.GameObject.get_transform(c, 0), 0, 0), 3944240[0]:int)[4]:int = a[8]:int;
+          UnityEngine.Transform.SetParent(UnityEngine.GameObject.get_transform(c, 0), (((3913824[0]:int)[23]:int)[0]:int)[4]:int, 0);
+          label B_f:
+          System.Collections.Generic.List<VisualTreeAsset.UsingEntry>.get_Item(b + 144, a[6]:int, a[14]:int, 3934736[0]:int);
+          g = g + 1;
+          i = f32_convert_i32_s(g);
+          if (i < b[38]:float) continue L_e;
+        }
+      }
+      System.Collections.Generic.List<VisualTreeAsset.UsingEntry>.get_Item(b + 144, a[6]:int, a[14]:int, 3934736[0]:int);
+      h = h + 1;
+      o = f32_convert_i32_s(h);
+      if (o < b[36]:float) continue L_c;
+    }
+  }
+  UnityEngine.Transform.get_position(b + 144, UnityEngine.Component.get_transform(a, 0), 0);
+  i = b[36]:float;
+  UnityEngine.Transform.get_position(b + 144, UnityEngine.Component.get_transform(a, 0), 0);
+  j = b[38]:float;
+  System.Collections.Generic.List<VisualTreeAsset.UsingEntry>.get_Item(b + 144, a[6]:int, a[14]:int, 3934736[0]:int);
+  g = a[13]:int;
+  c = b + 120;
+  c[0]:float = j + b[38]:float * a[7]:float;
+  b[2]:int = c[0]:int;
+  b[29]:int = 0;
+  b[28]:float = i;
+  b[0]:long = b[14]:long;
+  UnityEngine.Transform.set_position_Injected(g, b, 0);
+  UnityEngine.Transform.get_position(b + 144, a[13]:int, 0);
+  b[42]:int = b[38]:int;
+  b[20]:long = b[18]:long;
+  UnityEngine.MonoBehaviour.print(f_spb(3918660[0]:int, b + 160), 0);
+  a[14]:int = a[14]:int + 1;
+  g_a = b + 176;
+}

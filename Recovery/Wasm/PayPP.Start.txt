@@ -1,0 +1,7 @@
+function PayPP.Start(a:int, b:int) { // func51798
+  if (eqz(4743700[0]:ubyte)) {
+    f_epb(3948156);
+    4743700[0]:byte = 1;
+  }
+  UnityEngine.Collider.set_enabled(UnityEngine.GameObject.GetComponent<object>(UnityEngine.Component.get_gameObject(a, 0), 3948156[0]:int), 0, 0);
+}

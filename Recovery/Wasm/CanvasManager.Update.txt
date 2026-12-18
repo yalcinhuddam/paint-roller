@@ -1,0 +1,9 @@
+function CanvasManager.Update(a:int, b:int) { // func51725
+  if (eqz(4743653[0]:ubyte)) {
+    f_epb(3913824);
+    4743653[0]:byte = 1;
+  }
+  UnityEngine.UI.Image.set_fillAmount(a[4]:int,
+        (a = ((3913824[0]:int)[23]:int)[0]:int)[10]:float / a[9]:float,
+        0);
+}

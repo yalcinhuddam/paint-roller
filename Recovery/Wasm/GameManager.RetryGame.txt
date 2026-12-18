@@ -1,0 +1,20 @@
+function GameManager.RetryGame(a:int, b:{ a:long, b:long, c:long, d:long }) { // func51735
+  b = g_a - 32;
+  g_a = b;
+  if (eqz(4743660[0]:ubyte)) {
+    f_epb(3912312);
+    f_epb(3931024);
+    4743660[0]:byte = 1;
+  }
+  a[10]:int = 0;
+  var d:int_ptr = (((3912312[0]:int)[23]:int)[0]:int)[4]:int;
+  System.Collections.Generic.List<VisualTreeAsset.AssetEntry>.get_Item(b + 16, a[18]:int, a[21]:int, 3931024[0]:int);
+  var c:int_ptr = d[0];
+  var e:int = c[95];
+  c = c[94];
+  b.b = b.d;
+  b.a = b.c;
+  call_indirect(d, b, e, c);
+  a[52]:byte = 0;
+  g_a = b + 32;
+}

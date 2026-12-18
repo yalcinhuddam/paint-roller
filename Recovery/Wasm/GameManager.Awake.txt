@@ -1,0 +1,16 @@
+function GameManager.Awake(a:int, b:int) { // func51732
+  if (eqz(4743656[0]:ubyte)) {
+    f_epb(3913824);
+    f_epb(3931020);
+    f_epb(3915820);
+    4743656[0]:byte = 1;
+  }
+  b = ((3913824[0]:int)[23]:int)[0]:int;
+  var c:int_ptr = 3915820[0]:int;
+  if (eqz(c[29])) { f_wmec(c) }
+  if (eqz(UnityEngine.Object.op_Implicit(b, 0))) { ((3913824[0]:int)[23]:int)[0]:int = a }
+  a[5]:long@4 = 4575657222473777152L;
+  a[7]:long@4 = 4575657222473777152L;
+  UnityEngine.RenderSettings.set_fog(1, 0);
+  a[21]:int = UnityEngine.Random.RandomRangeInt(0, (a[16]:int)[3]:int, 0);
+}

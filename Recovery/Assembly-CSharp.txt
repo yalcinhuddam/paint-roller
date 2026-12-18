@@ -1,0 +1,5610 @@
+internal class <Module> // TypeDefIndex: 5164
+{}
+
+// Namespace: 
+public class GameDistribution : MonoBehaviour // TypeDefIndex: 5165
+{
+	// Fields
+	public static GameDistribution Instance; // 0x0
+	public string GAME_KEY; // 0x10
+	public static Action OnResumeGame; // 0x4
+	public static Action OnPauseGame; // 0x8
+	public static Action OnRewardGame; // 0xC
+	public static Action OnRewardedVideoSuccess; // 0x10
+	public static Action OnRewardedVideoFailure; // 0x14
+	public static Action<int> OnPreloadRewardedVideo; // 0x18
+	private bool _isRewardedVideoLoaded; // 0x14
+
+	// Methods
+
+	// RVA: 0x1DC8 Offset: 0x1DC8 VA: 0x1DC8
+	private static extern void SDK_Init(string gameKey) { }
+
+	// RVA: 0x1DC9 Offset: 0x1DC9 VA: 0x1DC9
+	private static extern void SDK_PreloadAd() { }
+
+	// RVA: 0x1DCA Offset: 0x1DCA VA: 0x1DCA
+	private static extern void SDK_ShowAd(string adType) { }
+
+	// RVA: 0x1DCB Offset: 0x1DCB VA: 0x1DCB
+	private static extern void SDK_SendEvent(string options) { }
+
+	// RVA: 0x1DCC Offset: 0x1DCC VA: 0x1DCC
+	private void Awake() { }
+
+	// RVA: 0x1DCD Offset: 0x1DCD VA: 0x1DCD
+	private void Init() { }
+
+	// RVA: 0x1DCE Offset: 0x1DCE VA: 0x1DCE
+	internal void ShowAd() { }
+
+	// RVA: 0x1DCF Offset: 0x1DCF VA: 0x1DCF
+	internal void ShowRewardedAd() { }
+
+	// RVA: 0x1DD0 Offset: 0x1DD0 VA: 0x1DD0
+	internal void PreloadRewardedAd() { }
+
+	// RVA: 0x1DD1 Offset: 0x1DD1 VA: 0x1DD1
+	internal void SendEvent(string options) { }
+
+	// RVA: 0x1DD2 Offset: 0x1DD2 VA: 0x1DD2
+	private void ResumeGameCallback() { }
+
+	// RVA: 0x1DD3 Offset: 0x1DD3 VA: 0x1DD3
+	private void PauseGameCallback() { }
+
+	// RVA: 0x1DD4 Offset: 0x1DD4 VA: 0x1DD4
+	private void RewardedCompleteCallback() { }
+
+	// RVA: 0x1DD5 Offset: 0x1DD5 VA: 0x1DD5
+	private void RewardedVideoSuccessCallback() { }
+
+	// RVA: 0x1DD6 Offset: 0x1DD6 VA: 0x1DD6
+	private void RewardedVideoFailureCallback() { }
+
+	// RVA: 0x1DD7 Offset: 0x1DD7 VA: 0x1DD7
+	private void PreloadRewardedVideoCallback(int loaded) { }
+
+	// RVA: 0x1DD8 Offset: 0x1DD8 VA: 0x1DD8
+	public bool IsRewardedVideoLoaded() { }
+
+	// RVA: 0x1DD9 Offset: 0x1DD9 VA: 0x1DD9
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class ParentedObjectStressTestMain : MonoBehaviour // TypeDefIndex: 5166
+{
+	// Fields
+	public GameObject Object; // 0x10
+	public Vector3 NumObjects; // 0x14
+	public Vector3 Spacing; // 0x20
+
+	// Methods
+
+	// RVA: 0x1DDA Offset: 0x1DDA VA: 0x1DDA
+	public void Start() { }
+
+	// RVA: 0x1DDB Offset: 0x1DDB VA: 0x1DDB
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class JellyfishUFOCamera : MonoBehaviour // TypeDefIndex: 5167
+{
+	// Fields
+	public Transform Target; // 0x10
+	private Vector3Spring m_spring; // 0x14
+
+	// Methods
+
+	// RVA: 0x1DDC Offset: 0x1DDC VA: 0x1DDC
+	private void Start() { }
+
+	// RVA: 0x1DDD Offset: 0x1DDD VA: 0x1DDD
+	private void FixedUpdate() { }
+
+	// RVA: 0x1DDE Offset: 0x1DDE VA: 0x1DDE
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class LengthStiffnessComparison : MonoBehaviour // TypeDefIndex: 5168
+{
+	// Fields
+	public float Run; // 0x10
+	public float Tilt; // 0x14
+	public float Period; // 0x18
+	public float Rest; // 0x1C
+	public Transform BonesA; // 0x20
+	public Transform BonesB; // 0x24
+	private float m_timer; // 0x28
+
+	// Methods
+
+	// RVA: 0x1DDF Offset: 0x1DDF VA: 0x1DDF
+	private void Start() { }
+
+	// RVA: 0x1DE0 Offset: 0x1DE0 VA: 0x1DE0
+	private void FixedUpdate() { }
+
+	// RVA: 0x1DE1 Offset: 0x1DE1 VA: 0x1DE1
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class PoseStiffnessComparison : MonoBehaviour // TypeDefIndex: 5169
+{
+	// Fields
+	public float Run; // 0x10
+	public float Tilt; // 0x14
+	public float Period; // 0x18
+	public float Rest; // 0x1C
+	public Transform BonesA; // 0x20
+	public Transform BonesB; // 0x24
+	private float m_yA; // 0x28
+	private float m_yB; // 0x2C
+	private float m_timer; // 0x30
+
+	// Methods
+
+	// RVA: 0x1DE2 Offset: 0x1DE2 VA: 0x1DE2
+	private void Start() { }
+
+	// RVA: 0x1DE3 Offset: 0x1DE3 VA: 0x1DE3
+	private void FixedUpdate() { }
+
+	// RVA: 0x1DE4 Offset: 0x1DE4 VA: 0x1DE4
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class SquashAndStretchComparison : MonoBehaviour // TypeDefIndex: 5170
+{
+	// Fields
+	public float Run; // 0x10
+	public float Period; // 0x14
+	public float Rest; // 0x18
+	public Transform BonesA; // 0x1C
+	public Transform BonesB; // 0x20
+	private float m_timer; // 0x24
+
+	// Methods
+
+	// RVA: 0x1DE5 Offset: 0x1DE5 VA: 0x1DE5
+	private void Start() { }
+
+	// RVA: 0x1DE6 Offset: 0x1DE6 VA: 0x1DE6
+	private void FixedUpdate() { }
+
+	// RVA: 0x1DE7 Offset: 0x1DE7 VA: 0x1DE7
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class ColliderSpinner : MonoBehaviour // TypeDefIndex: 5171
+{
+	// Fields
+	public Transform Target; // 0x10
+	private Vector3 m_targetOffset; // 0x14
+	private Vector3Spring m_spring; // 0x20
+
+	// Methods
+
+	// RVA: 0x1DE8 Offset: 0x1DE8 VA: 0x1DE8
+	private void Start() { }
+
+	// RVA: 0x1DE9 Offset: 0x1DE9 VA: 0x1DE9
+	private void FixedUpdate() { }
+
+	// RVA: 0x1DEA Offset: 0x1DEA VA: 0x1DEA
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class UFOCamera : MonoBehaviour // TypeDefIndex: 5172
+{
+	// Fields
+	public Transform Target; // 0x10
+	private Vector3 m_targetOffset; // 0x14
+	private Vector3Spring m_spring; // 0x20
+
+	// Methods
+
+	// RVA: 0x1DEB Offset: 0x1DEB VA: 0x1DEB
+	private void Start() { }
+
+	// RVA: 0x1DEC Offset: 0x1DEC VA: 0x1DEC
+	private void FixedUpdate() { }
+
+	// RVA: 0x1DED Offset: 0x1DED VA: 0x1DED
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class UFOEffector : MonoBehaviour // TypeDefIndex: 5173
+{
+	// Fields
+	private float m_radius; // 0x10
+	private float m_moveDistance; // 0x14
+	private float m_rotateAngle; // 0x18
+
+	// Methods
+
+	// RVA: 0x1DEE Offset: 0x1DEE VA: 0x1DEE
+	public void Start() { }
+
+	// RVA: 0x1DEF Offset: 0x1DEF VA: 0x1DEF
+	public void FixedUpdate() { }
+
+	// RVA: 0x1DF0 Offset: 0x1DF0 VA: 0x1DF0
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class CollectibleCoin : MonoBehaviour // TypeDefIndex: 5174
+{
+	// Fields
+	public float RespawnTime; // 0x10
+	private bool m_taken; // 0x14
+	private Vector3 m_respawnPosition; // 0x18
+	private float m_respawnTimerStartTime; // 0x24
+
+	// Methods
+
+	// RVA: 0x1DF1 Offset: 0x1DF1 VA: 0x1DF1
+	public void Update() { }
+
+	// RVA: 0x1DF2 Offset: 0x1DF2 VA: 0x1DF2
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class PlatformerCollectiblesMain : MonoBehaviour // TypeDefIndex: 5175
+{
+	// Fields
+	public GameObject Coin; // 0x10
+	public float CoinGridCount; // 0x14
+	public float CoinGridSize; // 0x18
+
+	// Methods
+
+	// RVA: 0x1DF3 Offset: 0x1DF3 VA: 0x1DF3
+	public void Start() { }
+
+	// RVA: 0x1DF4 Offset: 0x1DF4 VA: 0x1DF4
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class ImplosionExplosionMain : MonoBehaviour // TypeDefIndex: 5176
+{
+	// Fields
+	public BoingReactorField ReactorField; // 0x10
+	public GameObject Diamond; // 0x14
+	public int NumDiamonds; // 0x18
+	private static readonly int kNumInstancedBushesPerDrawCall; // 0x0
+	private Matrix4x4[][] m_aaInstancedDiamondMatrix; // 0x1C
+	private MaterialPropertyBlock m_diamondMaterialProps; // 0x20
+
+	// Methods
+
+	// RVA: 0x1DF5 Offset: 0x1DF5 VA: 0x1DF5
+	public void Start() { }
+
+	// RVA: 0x1DF6 Offset: 0x1DF6 VA: 0x1DF6
+	public void Update() { }
+
+	// RVA: 0x1DF7 Offset: 0x1DF7 VA: 0x1DF7
+	public void .ctor() { }
+
+	// RVA: 0x1DF8 Offset: 0x1DF8 VA: 0x1DF8
+	private static void .cctor() { }
+}
+
+// Namespace: 
+public class OrbitCamera : MonoBehaviour // TypeDefIndex: 5177
+{
+	// Fields
+	private static readonly float kOrbitSpeed; // 0x0
+	private float m_phase; // 0x10
+
+	// Methods
+
+	// RVA: 0x1DF9 Offset: 0x1DF9 VA: 0x1DF9
+	public void Start() { }
+
+	// RVA: 0x1DFA Offset: 0x1DFA VA: 0x1DFA
+	public void Update() { }
+
+	// RVA: 0x1DFB Offset: 0x1DFB VA: 0x1DFB
+	public void .ctor() { }
+
+	// RVA: 0x1DFC Offset: 0x1DFC VA: 0x1DFC
+	private static void .cctor() { }
+}
+
+// Namespace: 
+public class ScaleSpring : MonoBehaviour // TypeDefIndex: 5178
+{
+	// Fields
+	private static readonly float kInterval; // 0x0
+	private static readonly float kSmallScale; // 0x4
+	private static readonly float kLargeScale; // 0x8
+	private static readonly float kMoveDistance; // 0xC
+	private Vector3Spring m_spring; // 0x10
+	private float m_targetScale; // 0x30
+	private float m_lastTickTime; // 0x34
+
+	// Methods
+
+	// RVA: 0x1DFD Offset: 0x1DFD VA: 0x1DFD
+	public void Tick() { }
+
+	// RVA: 0x1DFE Offset: 0x1DFE VA: 0x1DFE
+	public void Start() { }
+
+	// RVA: 0x1DFF Offset: 0x1DFF VA: 0x1DFF
+	public void FixedUpdate() { }
+
+	// RVA: 0x1E00 Offset: 0x1E00 VA: 0x1E00
+	public void .ctor() { }
+
+	// RVA: 0x1E01 Offset: 0x1E01 VA: 0x1E01
+	private static void .cctor() { }
+}
+
+// Namespace: 
+public class LiquidMain : MonoBehaviour // TypeDefIndex: 5179
+{
+	// Fields
+	public Material PlaneMaterial; // 0x10
+	public BoingReactorField ReactorField; // 0x14
+	public GameObject Effector; // 0x18
+	private static readonly float kPlaneMeshCellSize; // 0x0
+	private static readonly int kNumInstancedPlaneCellPerDrawCall; // 0x4
+	private static readonly int kNumMovingEffectors; // 0x8
+	private static readonly float kMovingEffectorPhaseSpeed; // 0xC
+	private static int kNumPlaneCells; // 0x10
+	private static readonly int kPlaneMeshResolution; // 0x14
+	private Mesh m_planeMesh; // 0x1C
+	private Matrix4x4[][] m_aaInstancedPlaneCellMatrix; // 0x20
+	private GameObject[] m_aMovingEffector; // 0x24
+	private float[] m_aMovingEffectorPhase; // 0x28
+
+	// Methods
+
+	// RVA: 0x1E02 Offset: 0x1E02 VA: 0x1E02
+	private void ResetEffector(GameObject obj) { }
+
+	// RVA: 0x1E03 Offset: 0x1E03 VA: 0x1E03
+	public void Start() { }
+
+	// RVA: 0x1E04 Offset: 0x1E04 VA: 0x1E04
+	public void Update() { }
+
+	// RVA: 0x1E05 Offset: 0x1E05 VA: 0x1E05
+	public void .ctor() { }
+
+	// RVA: 0x1E06 Offset: 0x1E06 VA: 0x1E06
+	private static void .cctor() { }
+}
+
+// Namespace: 
+public class CurveBall : MonoBehaviour // TypeDefIndex: 5180
+{
+	// Fields
+	public float Interval; // 0x10
+	private float m_speedX; // 0x14
+	private float m_speedZ; // 0x18
+	private float m_timer; // 0x1C
+
+	// Methods
+
+	// RVA: 0x1E07 Offset: 0x1E07 VA: 0x1E07
+	public void Reset() { }
+
+	// RVA: 0x1E08 Offset: 0x1E08 VA: 0x1E08
+	public void Start() { }
+
+	// RVA: 0x1E09 Offset: 0x1E09 VA: 0x1E09
+	public void Update() { }
+
+	// RVA: 0x1E0A Offset: 0x1E0A VA: 0x1E0A
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class BushFieldReactorFieldMain : MonoBehaviour // TypeDefIndex: 5181
+{
+	// Fields
+	public GameObject Bush; // 0x10
+	public GameObject Blossom; // 0x14
+	public GameObject Sphere; // 0x18
+	public BoingReactorField ReactorField; // 0x1C
+	public int NumBushes; // 0x20
+	public Vector2 BushScaleRange; // 0x24
+	public int NumBlossoms; // 0x2C
+	public Vector2 BlossomScaleRange; // 0x30
+	public Vector2 FieldBounds; // 0x38
+	public int NumSpheresPerCircle; // 0x40
+	public int NumCircles; // 0x44
+	public float MaxCircleRadius; // 0x48
+	public float CircleSpeed; // 0x4C
+	private List<BoingEffector> m_aSphere; // 0x50
+	private float m_basePhase; // 0x54
+	private static readonly int kNumInstancedBushesPerDrawCall; // 0x0
+	private Matrix4x4[][] m_aaInstancedBushMatrix; // 0x58
+	private MaterialPropertyBlock m_bushMaterialProps; // 0x5C
+
+	// Methods
+
+	// RVA: 0x1E0B Offset: 0x1E0B VA: 0x1E0B
+	public void Start() { }
+
+	// RVA: 0x1E0C Offset: 0x1E0C VA: 0x1E0C
+	public void Update() { }
+
+	// RVA: 0x1E0D Offset: 0x1E0D VA: 0x1E0D
+	public void .ctor() { }
+
+	// RVA: 0x1E0E Offset: 0x1E0E VA: 0x1E0E
+	private static void .cctor() { }
+}
+
+// Namespace: 
+public class BushFieldReactorMain : MonoBehaviour // TypeDefIndex: 5182
+{
+	// Fields
+	public GameObject Bush; // 0x10
+	public GameObject Blossom; // 0x14
+	public GameObject Sphere; // 0x18
+	public int NumBushes; // 0x1C
+	public Vector2 BushScaleRange; // 0x20
+	public int NumBlossoms; // 0x28
+	public Vector2 BlossomScaleRange; // 0x2C
+	public Vector2 FieldBounds; // 0x34
+	public int NumSpheresPerCircle; // 0x3C
+	public int NumCircles; // 0x40
+	public float MaxCircleRadius; // 0x44
+	public float CircleSpeed; // 0x48
+	private List<GameObject> m_aSphere; // 0x4C
+	private float m_basePhase; // 0x50
+
+	// Methods
+
+	// RVA: 0x1E0F Offset: 0x1E0F VA: 0x1E0F
+	public void Start() { }
+
+	// RVA: 0x1E10 Offset: 0x1E10 VA: 0x1E10
+	public void Update() { }
+
+	// RVA: 0x1E11 Offset: 0x1E11 VA: 0x1E11
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class MousePositionDrag : MonoBehaviour // TypeDefIndex: 5183
+{
+	// Fields
+	private bool m_currFrameHasFocus; // 0x10
+	private bool m_prevFrameHasFocus; // 0x11
+	private Vector3 m_prevMousePosition; // 0x14
+
+	// Methods
+
+	// RVA: 0x1E12 Offset: 0x1E12 VA: 0x1E12
+	private void Start() { }
+
+	// RVA: 0x1E13 Offset: 0x1E13 VA: 0x1E13
+	private void Update() { }
+
+	// RVA: 0x1E14 Offset: 0x1E14 VA: 0x1E14
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class MouseRotationDrag : MonoBehaviour // TypeDefIndex: 5184
+{
+	// Fields
+	private bool m_currFrameHasFocus; // 0x10
+	private bool m_prevFrameHasFocus; // 0x11
+	private Vector3 m_prevMousePosition; // 0x14
+	private Vector3 m_euler; // 0x20
+
+	// Methods
+
+	// RVA: 0x1E15 Offset: 0x1E15 VA: 0x1E15
+	private void Start() { }
+
+	// RVA: 0x1E16 Offset: 0x1E16 VA: 0x1E16
+	private void Update() { }
+
+	// RVA: 0x1E17 Offset: 0x1E17 VA: 0x1E17
+	public void .ctor() { }
+}
+
+// Namespace: 
+public enum Oscillator.WaveTypeEnum // TypeDefIndex: 5185
+{
+	// Fields
+	public int value__; // 0x0
+	public const Oscillator.WaveTypeEnum Sine = 0;
+	public const Oscillator.WaveTypeEnum Square = 1;
+	public const Oscillator.WaveTypeEnum Triangle = 2;
+}
+
+// Namespace: 
+public class Oscillator : MonoBehaviour // TypeDefIndex: 5186
+{
+	// Fields
+	public Oscillator.WaveTypeEnum WaveType; // 0x10
+	private Vector3 m_initCenter; // 0x14
+	public bool UseCenter; // 0x20
+	public Vector3 Center; // 0x24
+	public Vector3 Radius; // 0x30
+	public Vector3 Frequency; // 0x3C
+	public Vector3 Phase; // 0x48
+
+	// Methods
+
+	// RVA: 0x1E18 Offset: 0x1E18 VA: 0x1E18
+	public void Init(Vector3 center, Vector3 radius, Vector3 frequency, Vector3 startPhase) { }
+
+	// RVA: 0x1E19 Offset: 0x1E19 VA: 0x1E19
+	private float SampleWave(float phase) { }
+
+	// RVA: 0x1E1A Offset: 0x1E1A VA: 0x1E1A
+	public void OnEnable() { }
+
+	// RVA: 0x1E1B Offset: 0x1E1B VA: 0x1E1B
+	public void Update() { }
+
+	// RVA: 0x1E1C Offset: 0x1E1C VA: 0x1E1C
+	public void .ctor() { }
+}
+
+// Namespace: 
+public enum RotationStepper.ModeEnum // TypeDefIndex: 5187
+{
+	// Fields
+	public int value__; // 0x0
+	public const RotationStepper.ModeEnum Fixed = 0;
+	public const RotationStepper.ModeEnum Random = 1;
+}
+
+// Namespace: 
+public class RotationStepper : MonoBehaviour // TypeDefIndex: 5188
+{
+	// Fields
+	public RotationStepper.ModeEnum Mode; // 0x10
+	[ConditionalField("Mode", 0, null, null, null, null, null)]
+	public float Angle; // 0x14
+	public float Frequency; // 0x18
+	private float m_phase; // 0x1C
+
+	// Methods
+
+	// RVA: 0x1E1D Offset: 0x1E1D VA: 0x1E1D
+	public void OnEnable() { }
+
+	// RVA: 0x1E1E Offset: 0x1E1E VA: 0x1E1E
+	public void Update() { }
+
+	// RVA: 0x1E1F Offset: 0x1E1F VA: 0x1E1F
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class Spinner : MonoBehaviour // TypeDefIndex: 5189
+{
+	// Fields
+	public float Speed; // 0x10
+	private float m_angle; // 0x14
+
+	// Methods
+
+	// RVA: 0x1E20 Offset: 0x1E20 VA: 0x1E20
+	public void OnEnable() { }
+
+	// RVA: 0x1E21 Offset: 0x1E21 VA: 0x1E21
+	public void Update() { }
+
+	// RVA: 0x1E22 Offset: 0x1E22 VA: 0x1E22
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class WASD : MonoBehaviour // TypeDefIndex: 5190
+{
+	// Fields
+	public float Speed; // 0x10
+	public Vector3 m_velocity; // 0x14
+
+	// Properties
+	public Vector3 Velocity { get; }
+
+	// Methods
+
+	// RVA: 0x1E23 Offset: 0x1E23 VA: 0x1E23
+	public Vector3 get_Velocity() { }
+
+	// RVA: 0x1E24 Offset: 0x1E24 VA: 0x1E24
+	public void Update() { }
+
+	// RVA: 0x1E25 Offset: 0x1E25 VA: 0x1E25
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class DanceFloor_ChangeSpeed : MonoBehaviour // TypeDefIndex: 5191
+{
+	// Fields
+	public float animSpeedValue; // 0x10
+	public static float animSpeed; // 0x0
+
+	// Methods
+
+	// RVA: 0x1E26 Offset: 0x1E26 VA: 0x1E26
+	private void Start() { }
+
+	// RVA: 0x1E27 Offset: 0x1E27 VA: 0x1E27
+	private void Update() { }
+
+	// RVA: 0x1E28 Offset: 0x1E28 VA: 0x1E28
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class DanceFloor_RandomColours : MonoBehaviour // TypeDefIndex: 5192
+{
+	// Fields
+	public int uvAnimationTileX; // 0x10
+	public int uvAnimationTileY; // 0x14
+	private float framesPerSecond; // 0x18
+	private int currentTimeInt; // 0x1C
+	private int randomNumX; // 0x20
+	private int randomNumY; // 0x24
+	private Vector2 offsetSquare; // 0x28
+	private Renderer _myRenderer; // 0x30
+
+	// Methods
+
+	// RVA: 0x1E29 Offset: 0x1E29 VA: 0x1E29
+	private void Start() { }
+
+	// RVA: 0x1E2A Offset: 0x1E2A VA: 0x1E2A
+	private void Update() { }
+
+	// RVA: 0x1E2B Offset: 0x1E2B VA: 0x1E2B
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class Flickering_Light : MonoBehaviour // TypeDefIndex: 5193
+{
+	// Fields
+	public Light flickerLight; // 0x10
+	public float flickerSpeed; // 0x14
+	private float[] smoothing; // 0x18
+
+	// Methods
+
+	// RVA: 0x1E2C Offset: 0x1E2C VA: 0x1E2C
+	private void Start() { }
+
+	// RVA: 0x1E2D Offset: 0x1E2D VA: 0x1E2D
+	private void Update() { }
+
+	// RVA: 0x1E2E Offset: 0x1E2E VA: 0x1E2E
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class ScrollUV_Spotlight : MonoBehaviour // TypeDefIndex: 5194
+{
+	// Fields
+	public float horizontalScrollSpeed; // 0x10
+	public float verticalScrollSpeed; // 0x14
+	private Renderer _myRenderer; // 0x18
+	private bool scroll; // 0x1C
+
+	// Methods
+
+	// RVA: 0x1E2F Offset: 0x1E2F VA: 0x1E2F
+	private void Start() { }
+
+	// RVA: 0x1E30 Offset: 0x1E30 VA: 0x1E30
+	public void FixedUpdate() { }
+
+	// RVA: 0x1E31 Offset: 0x1E31 VA: 0x1E31
+	public void DoActivateTrigger() { }
+
+	// RVA: 0x1E32 Offset: 0x1E32 VA: 0x1E32
+	public void .ctor() { }
+}
+
+// Namespace: 
+[AddComponentMenu("Camera-Control/Mouse drag Orbit with zoom")]
+public class PolygonOrbit : MonoBehaviour // TypeDefIndex: 5195
+{
+	// Fields
+	public Transform target; // 0x10
+	public float distance; // 0x14
+	public float xSpeed; // 0x18
+	public float ySpeed; // 0x1C
+	public float yMinLimit; // 0x20
+	public float yMaxLimit; // 0x24
+	public float distanceMin; // 0x28
+	public float distanceMax; // 0x2C
+	public float smoothTime; // 0x30
+	private float rotationYAxis; // 0x34
+	private float rotationXAxis; // 0x38
+	private float velocityX; // 0x3C
+	private float velocityY; // 0x40
+
+	// Methods
+
+	// RVA: 0x1E33 Offset: 0x1E33 VA: 0x1E33
+	private void Start() { }
+
+	// RVA: 0x1E34 Offset: 0x1E34 VA: 0x1E34
+	private void LateUpdate() { }
+
+	// RVA: 0x1E35 Offset: 0x1E35 VA: 0x1E35
+	public static float ClampAngle(float angle, float min, float max) { }
+
+	// RVA: 0x1E36 Offset: 0x1E36 VA: 0x1E36
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class PolygonLightFlicker : MonoBehaviour // TypeDefIndex: 5196
+{
+	// Fields
+	public string waveFunction; // 0x10
+	public float startValue; // 0x14
+	public float amplitude; // 0x18
+	public float phase; // 0x1C
+	public float frequency; // 0x20
+	private Color originalColor; // 0x24
+
+	// Methods
+
+	// RVA: 0x1E37 Offset: 0x1E37 VA: 0x1E37
+	private void Start() { }
+
+	// RVA: 0x1E38 Offset: 0x1E38 VA: 0x1E38
+	private void Update() { }
+
+	// RVA: 0x1E39 Offset: 0x1E39 VA: 0x1E39
+	private float EvalWave() { }
+
+	// RVA: 0x1E3A Offset: 0x1E3A VA: 0x1E3A
+	public void .ctor() { }
+}
+
+// Namespace: 
+public enum spawnObjects.spawnMethod // TypeDefIndex: 5197
+{
+	// Fields
+	public int value__; // 0x0
+	public const spawnObjects.spawnMethod Double = 0;
+	public const spawnObjects.spawnMethod Single = 1;
+}
+
+// Namespace: 
+public class spawnObjects : MonoBehaviour // TypeDefIndex: 5198
+{
+	// Fields
+	public GameObject itemsToSpawn; // 0x10
+	public GameObject cube; // 0x14
+	public List<Vector3> grids; // 0x18
+	public float gridSpacingOffset; // 0x1C
+	public BoingReactorField boingEffect; // 0x20
+	public Color bushColor; // 0x24
+	private Transform spawnPoint; // 0x34
+	private int count; // 0x38
+	private bool switchPos; // 0x3C
+	public spawnObjects.spawnMethod SpawnObj; // 0x40
+	public bool spawnObj; // 0x44
+	public Transform bushParent; // 0x48
+
+	// Methods
+
+	// RVA: 0x1E3B Offset: 0x1E3B VA: 0x1E3B
+	private void Start() { }
+
+	// RVA: 0x1E3C Offset: 0x1E3C VA: 0x1E3C
+	private void SpawnGrid() { }
+
+	// RVA: 0x1E3D Offset: 0x1E3D VA: 0x1E3D
+	public void .ctor() { }
+}
+
+// Namespace: 
+[Serializable]
+public class AdSettings.PlatformSettings // TypeDefIndex: 5199
+{
+	// Fields
+	public string appId; // 0x8
+	public string placementId; // 0xC
+	public string rewardedPlacementId; // 0x10
+	public float adTimeInterval; // 0x14
+	public bool isAutoAdLoad; // 0x18
+
+	// Methods
+
+	// RVA: 0x1E3F Offset: 0x1E3F VA: 0x1E3F
+	public void .ctor() { }
+}
+
+// Namespace: 
+[CreateAssetMenu(fileName = "AdSettings", menuName = "Ads/AdSettings")]
+public class AdSettings : ScriptableObject // TypeDefIndex: 5200
+{
+	// Fields
+	public AdSettings.PlatformSettings vungleSettings; // 0xC
+
+	// Methods
+
+	// RVA: 0x1E3E Offset: 0x1E3E VA: 0x1E3E
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class AdsManager : MonoBehaviour // TypeDefIndex: 5201
+{
+	// Fields
+	private static AdsManager instance; // 0x0
+	public AdSettings AdSettings; // 0x10
+
+	// Properties
+	public static AdsManager Instance { get; }
+
+	// Methods
+
+	// RVA: 0x1E40 Offset: 0x1E40 VA: 0x1E40
+	private void Awake() { }
+
+	// RVA: 0x1E41 Offset: 0x1E41 VA: 0x1E41
+	public static AdsManager get_Instance() { }
+
+	// RVA: 0x1E42 Offset: 0x1E42 VA: 0x1E42
+	private void Start() { }
+
+	// RVA: 0x1E43 Offset: 0x1E43 VA: 0x1E43
+	public void OnPreloadRewardedVideo(int loaded) { }
+
+	// RVA: 0x1E44 Offset: 0x1E44 VA: 0x1E44
+	public void OnRewardGame() { }
+
+	// RVA: 0x1E45 Offset: 0x1E45 VA: 0x1E45
+	public void OnRewarded() { }
+
+	// RVA: 0x1E46 Offset: 0x1E46 VA: 0x1E46
+	public void OnResumeGame() { }
+
+	// RVA: 0x1E47 Offset: 0x1E47 VA: 0x1E47
+	public void OnPauseGame() { }
+
+	// RVA: 0x1E48 Offset: 0x1E48 VA: 0x1E48
+	public void LoadInterstitialAd() { }
+
+	// RVA: 0x1E49 Offset: 0x1E49 VA: 0x1E49
+	public void LoadRewardedAd() { }
+
+	// RVA: 0x1E4A Offset: 0x1E4A VA: 0x1E4A
+	private void OnDestroy() { }
+
+	// RVA: 0x1E4B Offset: 0x1E4B VA: 0x1E4B
+	public void .ctor() { }
+}
+
+// Namespace: 
+public enum EditorTry.spawnMethod // TypeDefIndex: 5202
+{
+	// Fields
+	public int value__; // 0x0
+	public const EditorTry.spawnMethod Double = 0;
+	public const EditorTry.spawnMethod Single = 1;
+}
+
+// Namespace: 
+public class EditorTry : MonoBehaviour // TypeDefIndex: 5203
+{
+	// Fields
+	public GameObject itemsToSpawn; // 0x10
+	public GameObject cube; // 0x14
+	public List<Vector3> grids; // 0x18
+	public float gridSpacingOffset; // 0x1C
+	public Color bushColor; // 0x20
+	private Transform spawnPoint; // 0x30
+	private int count; // 0x34
+	private bool switchPos; // 0x38
+	public EditorTry.spawnMethod SpawnObj; // 0x3C
+
+	// Methods
+
+	// RVA: 0x1E4C Offset: 0x1E4C VA: 0x1E4C
+	private void Start() { }
+
+	// RVA: 0x1E4D Offset: 0x1E4D VA: 0x1E4D
+	private void Update() { }
+
+	// RVA: 0x1E4E Offset: 0x1E4E VA: 0x1E4E
+	private void SpawnGrid() { }
+
+	// RVA: 0x1E4F Offset: 0x1E4F VA: 0x1E4F
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class Lasteffect : MonoBehaviour // TypeDefIndex: 5204
+{
+	// Fields
+	public Transform movepos; // 0x10
+	public float speed; // 0x14
+
+	// Methods
+
+	// RVA: 0x1E50 Offset: 0x1E50 VA: 0x1E50
+	private void Start() { }
+
+	// RVA: 0x1E51 Offset: 0x1E51 VA: 0x1E51
+	private void Update() { }
+
+	// RVA: 0x1E52 Offset: 0x1E52 VA: 0x1E52
+	private void moveMethod() { }
+
+	// RVA: 0x1E53 Offset: 0x1E53 VA: 0x1E53
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class MakeHole : MonoBehaviour // TypeDefIndex: 5205
+{
+	// Methods
+
+	// RVA: 0x1E54 Offset: 0x1E54 VA: 0x1E54
+	private void Start() { }
+
+	// RVA: 0x1E55 Offset: 0x1E55 VA: 0x1E55
+	private void Update() { }
+
+	// RVA: 0x1E56 Offset: 0x1E56 VA: 0x1E56
+	private void OnTriggerEnter(Collider other) { }
+
+	// RVA: 0x1E57 Offset: 0x1E57 VA: 0x1E57
+	private void OnCollisionEnter(Collision collision) { }
+
+	// RVA: 0x1E58 Offset: 0x1E58 VA: 0x1E58
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class Audiomanager : MonoBehaviour // TypeDefIndex: 5206
+{
+	// Fields
+	public static Audiomanager Instance; // 0x0
+	public AudioSource AudioClip; // 0x10
+
+	// Methods
+
+	// RVA: 0x1E59 Offset: 0x1E59 VA: 0x1E59
+	private void Awake() { }
+
+	// RVA: 0x1E5A Offset: 0x1E5A VA: 0x1E5A
+	private void Update() { }
+
+	// RVA: 0x1E5B Offset: 0x1E5B VA: 0x1E5B
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class CanvasManager : MonoBehaviour // TypeDefIndex: 5207
+{
+	// Fields
+	public static CanvasManager Instance; // 0x0
+	public Image filler; // 0x10
+	public GameObject LevelWinPanel; // 0x14
+	public GameObject LevelFailPanel; // 0x18
+	private int levelNo; // 0x1C
+	private int levelShowNo; // 0x20
+	public TextMeshProUGUI leveltext; // 0x24
+	public LevelSpawner spawner; // 0x28
+
+	// Methods
+
+	// RVA: 0x1E5C Offset: 0x1E5C VA: 0x1E5C
+	private void Awake() { }
+
+	// RVA: 0x1E5D Offset: 0x1E5D VA: 0x1E5D
+	private void Update() { }
+
+	// RVA: 0x1E5E Offset: 0x1E5E VA: 0x1E5E
+	public void nextlevel() { }
+
+	// RVA: 0x1E5F Offset: 0x1E5F VA: 0x1E5F
+	public void ExitGame() { }
+
+	// RVA: 0x1E60 Offset: 0x1E60 VA: 0x1E60
+	public void retryMethod() { }
+
+	// RVA: 0x1E61 Offset: 0x1E61 VA: 0x1E61
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class GameManager : MonoBehaviour // TypeDefIndex: 5208
+{
+	// Fields
+	public static GameManager Instance; // 0x0
+	public Transform bushParent; // 0x10
+	public Color ParticleColor; // 0x14
+	public float totalCount; // 0x24
+	public float collected; // 0x28
+	public GameObject player; // 0x2C
+	public ParticleSystem[] colorEffect; // 0x30
+	public bool gameOver; // 0x34
+	public List<GameObject> _BGs; // 0x38
+	public int count; // 0x3C
+	public List<Color> startColor; // 0x40
+	public List<Color> platColor; // 0x44
+	public List<Color> lastColor; // 0x48
+	public List<Color> fogColor; // 0x4C
+	public Material[] playerMat; // 0x50
+	public int selectedNo; // 0x54
+	public BoingReactorField reactTransform; // 0x58
+	public ParticleSystem popEffect; // 0x5C
+
+	// Methods
+
+	// RVA: 0x1E62 Offset: 0x1E62 VA: 0x1E62
+	private void Awake() { }
+
+	// RVA: 0x1E63 Offset: 0x1E63 VA: 0x1E63
+	private void Start() { }
+
+	// RVA: 0x1E64 Offset: 0x1E64 VA: 0x1E64
+	public void DisableReactor(BoingReactorField bF, Transform spawnParent) { }
+
+	// RVA: 0x1E65 Offset: 0x1E65 VA: 0x1E65
+	public void StartGameMethod() { }
+
+	// RVA: 0x1E66 Offset: 0x1E66 VA: 0x1E66
+	public void RetryGame() { }
+
+	// RVA: 0x1E67 Offset: 0x1E67 VA: 0x1E67
+	public void SpawnBg() { }
+
+	// RVA: 0x1E68 Offset: 0x1E68 VA: 0x1E68
+	private void Update() { }
+
+	// RVA: 0x1E69 Offset: 0x1E69 VA: 0x1E69
+	private void CallAdd() { }
+
+	// RVA: 0x1E6A Offset: 0x1E6A VA: 0x1E6A
+	public void ColorMethod(Collider other) { }
+
+	// RVA: 0x1E6B Offset: 0x1E6B VA: 0x1E6B
+	public void .ctor() { }
+}
+
+// Namespace: 
+[CompilerGenerated]
+private sealed class levelloader.<LoadScene>d__4 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 5209
+{
+	// Fields
+	private int <>1__state; // 0x8
+	private object <>2__current; // 0xC
+	public levelloader <>4__this; // 0x10
+
+	// Properties
+	private object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	[DebuggerHidden]
+	// RVA: 0x1E71 Offset: 0x1E71 VA: 0x1E71
+	public void .ctor(int <>1__state) { }
+
+	[DebuggerHidden]
+	// RVA: 0x1E72 Offset: 0x1E72 VA: 0x1E72 Slot: 5
+	private void System.IDisposable.Dispose() { }
+
+	// RVA: 0x1E73 Offset: 0x1E73 VA: 0x1E73 Slot: 6
+	private bool MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1E74 Offset: 0x1E74 VA: 0x1E74 Slot: 4
+	private object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1E75 Offset: 0x1E75 VA: 0x1E75 Slot: 8
+	private void System.Collections.IEnumerator.Reset() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1E76 Offset: 0x1E76 VA: 0x1E76 Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+// Namespace: 
+[CompilerGenerated]
+private sealed class levelloader.<LoadingScreen>d__5 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 5210
+{
+	// Fields
+	private int <>1__state; // 0x8
+	private object <>2__current; // 0xC
+	public levelloader <>4__this; // 0x10
+	private AsyncOperation <Operation>5__2; // 0x14
+
+	// Properties
+	private object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	[DebuggerHidden]
+	// RVA: 0x1E77 Offset: 0x1E77 VA: 0x1E77
+	public void .ctor(int <>1__state) { }
+
+	[DebuggerHidden]
+	// RVA: 0x1E78 Offset: 0x1E78 VA: 0x1E78 Slot: 5
+	private void System.IDisposable.Dispose() { }
+
+	// RVA: 0x1E79 Offset: 0x1E79 VA: 0x1E79 Slot: 6
+	private bool MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1E7A Offset: 0x1E7A VA: 0x1E7A Slot: 4
+	private object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1E7B Offset: 0x1E7B VA: 0x1E7B Slot: 8
+	private void System.Collections.IEnumerator.Reset() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1E7C Offset: 0x1E7C VA: 0x1E7C Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+// Namespace: 
+public class levelloader : MonoBehaviour // TypeDefIndex: 5211
+{
+	// Fields
+	public int levelNo; // 0x10
+	public Slider slider; // 0x14
+
+	// Methods
+
+	// RVA: 0x1E6C Offset: 0x1E6C VA: 0x1E6C
+	private void Start() { }
+
+	// RVA: 0x1E6D Offset: 0x1E6D VA: 0x1E6D
+	private void Update() { }
+
+	[IteratorStateMachine(typeof(levelloader.<LoadScene>d__4))]
+	// RVA: 0x1E6E Offset: 0x1E6E VA: 0x1E6E
+	private IEnumerator LoadScene() { }
+
+	[IteratorStateMachine(typeof(levelloader.<LoadingScreen>d__5))]
+	// RVA: 0x1E6F Offset: 0x1E6F VA: 0x1E6F
+	private IEnumerator LoadingScreen(int index) { }
+
+	// RVA: 0x1E70 Offset: 0x1E70 VA: 0x1E70
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class LevelSpawner : MonoBehaviour // TypeDefIndex: 5212
+{
+	// Fields
+	public List<GameObject> levels; // 0x10
+	private GameObject PrevObj; // 0x14
+	public BoingReactorField reactor; // 0x18
+	private bool restarted; // 0x1C
+	private int levelName; // 0x20
+
+	// Methods
+
+	// RVA: 0x1E7D Offset: 0x1E7D VA: 0x1E7D
+	private void Awake() { }
+
+	// RVA: 0x1E7E Offset: 0x1E7E VA: 0x1E7E
+	public void retryMethod() { }
+
+	// RVA: 0x1E7F Offset: 0x1E7F VA: 0x1E7F
+	private void Start() { }
+
+	// RVA: 0x1E80 Offset: 0x1E80 VA: 0x1E80
+	public void NextLevel() { }
+
+	// RVA: 0x1E81 Offset: 0x1E81 VA: 0x1E81
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class MoveCoins : MonoBehaviour // TypeDefIndex: 5213
+{
+	// Fields
+	private Transform movepos; // 0x10
+	private Transform firstpos; // 0x14
+	public float speed; // 0x18
+	private bool change; // 0x1C
+
+	// Methods
+
+	// RVA: 0x1E82 Offset: 0x1E82 VA: 0x1E82
+	private void Start() { }
+
+	// RVA: 0x1E83 Offset: 0x1E83 VA: 0x1E83
+	private void Update() { }
+
+	// RVA: 0x1E84 Offset: 0x1E84 VA: 0x1E84
+	public void .ctor() { }
+}
+
+// Namespace: 
+public enum moveObject.axis // TypeDefIndex: 5214
+{
+	// Fields
+	public int value__; // 0x0
+	public const moveObject.axis X = 0;
+	public const moveObject.axis Z = 1;
+}
+
+// Namespace: 
+public class moveObject : MonoBehaviour // TypeDefIndex: 5215
+{
+	// Fields
+	public moveObject.axis moveAxis; // 0x10
+	public GameObject startPos; // 0x14
+	public GameObject EndPos; // 0x18
+	private bool switchPos; // 0x1C
+	public float moveSpeed; // 0x20
+	public float DistanceToMove; // 0x24
+
+	// Methods
+
+	// RVA: 0x1E85 Offset: 0x1E85 VA: 0x1E85
+	private void Start() { }
+
+	// RVA: 0x1E86 Offset: 0x1E86 VA: 0x1E86
+	private void Update() { }
+
+	// RVA: 0x1E87 Offset: 0x1E87 VA: 0x1E87
+	private void MoveMethod() { }
+
+	// RVA: 0x1E88 Offset: 0x1E88 VA: 0x1E88
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class RotateObject : MonoBehaviour // TypeDefIndex: 5216
+{
+	// Fields
+	public Transform ropeParent; // 0x10
+	public List<Vector3> cubepose; // 0x14
+	public GameObject spawner; // 0x18
+	public List<Transform> CubeTransform; // 0x1C
+	private int totalno; // 0x20
+	private bool levelcompleted; // 0x24
+	private int levelno; // 0x28
+	private GameObject levelwinpanel; // 0x2C
+	private float horizontalSpeed; // 0x30
+	private float verticalSpeed; // 0x34
+	public float timer; // 0x38
+	public float threshold; // 0x3C
+	private bool dragging; // 0x40
+	private Rope ropescript; // 0x44
+	public GameObject Coineffect; // 0x48
+	public GameObject StarEffect; // 0x4C
+
+	// Methods
+
+	// RVA: 0x1E89 Offset: 0x1E89 VA: 0x1E89
+	private void Start() { }
+
+	// RVA: 0x1E8A Offset: 0x1E8A VA: 0x1E8A
+	private void Update() { }
+
+	// RVA: 0x1E8B Offset: 0x1E8B VA: 0x1E8B
+	public void retrylevel() { }
+
+	// RVA: 0x1E8C Offset: 0x1E8C VA: 0x1E8C
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class RotateScript : MonoBehaviour // TypeDefIndex: 5217
+{
+	// Fields
+	public Transform Top; // 0x10
+	public Transform Bottom; // 0x14
+	public Transform Child; // 0x18
+	private bool SwitchParent; // 0x1C
+	private Transform rotateObj; // 0x20
+	public float rotSpeed; // 0x24
+	public bool start; // 0x28
+	private Transform ray; // 0x2C
+	public LayerMask layer; // 0x30
+	private BoingEffector TopEffector; // 0x34
+	private BoingEffector BottomEffector; // 0x38
+	public GameObject[] bubbleEffect; // 0x3C
+	public MeshRenderer[] playerColors; // 0x40
+	public ParticleSystem popeffects; // 0x44
+
+	// Methods
+
+	// RVA: 0x1E8D Offset: 0x1E8D VA: 0x1E8D
+	private void Start() { }
+
+	// RVA: 0x1E8E Offset: 0x1E8E VA: 0x1E8E
+	private void Update() { }
+
+	// RVA: 0x1E8F Offset: 0x1E8F VA: 0x1E8F
+	private void OnTriggerEnter(Collider other) { }
+
+	// RVA: 0x1E90 Offset: 0x1E90 VA: 0x1E90
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class sample : MonoBehaviour // TypeDefIndex: 5218
+{
+	// Fields
+	public Text Height; // 0x10
+	public Text Width; // 0x14
+
+	// Methods
+
+	// RVA: 0x1E91 Offset: 0x1E91 VA: 0x1E91
+	private void Start() { }
+
+	// RVA: 0x1E92 Offset: 0x1E92 VA: 0x1E92
+	private void DisplayInfo() { }
+
+	// RVA: 0x1E93 Offset: 0x1E93 VA: 0x1E93
+	private void Update() { }
+
+	// RVA: 0x1E94 Offset: 0x1E94 VA: 0x1E94
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class AnchoreMouse : MonoBehaviour // TypeDefIndex: 5219
+{
+	// Fields
+	private Vector3 screenPoint; // 0x10
+
+	// Methods
+
+	// RVA: 0x1E95 Offset: 0x1E95 VA: 0x1E95
+	private void Start() { }
+
+	// RVA: 0x1E96 Offset: 0x1E96 VA: 0x1E96
+	private void Update() { }
+
+	// RVA: 0x1E97 Offset: 0x1E97 VA: 0x1E97
+	private void OnMouseDown() { }
+
+	// RVA: 0x1E98 Offset: 0x1E98 VA: 0x1E98
+	private void OnMouseDrag() { }
+
+	// RVA: 0x1E99 Offset: 0x1E99 VA: 0x1E99
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class CutRopeManager : MonoBehaviour // TypeDefIndex: 5220
+{
+	// Fields
+	public GameObject RopeInstance; // 0x10
+	public GameObject RopeInstance1; // 0x14
+	public float MinYForDestroy; // 0x18
+	private Rope _sourceRope; // 0x1C
+	private List<Rope> _ropes; // 0x20
+	private bool _expandRope; // 0x24
+
+	// Methods
+
+	// RVA: 0x1E9A Offset: 0x1E9A VA: 0x1E9A
+	private void Start() { }
+
+	// RVA: 0x1E9B Offset: 0x1E9B VA: 0x1E9B
+	public void Rope_ObjectWrapping(RopeBase sender, ObjectWrapEventArgs args) { }
+
+	// RVA: 0x1E9C Offset: 0x1E9C VA: 0x1E9C
+	private void Update() { }
+
+	// RVA: 0x1E9D Offset: 0x1E9D VA: 0x1E9D
+	private void ManageInput() { }
+
+	// RVA: 0x1E9E Offset: 0x1E9E VA: 0x1E9E
+	private void ManageOutRopes() { }
+
+	// RVA: 0x1E9F Offset: 0x1E9F VA: 0x1E9F
+	private void FixedUpdate() { }
+
+	// RVA: 0x1EA0 Offset: 0x1EA0 VA: 0x1EA0
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class Emitter : MonoBehaviour // TypeDefIndex: 5221
+{
+	// Fields
+	public GameObject Projectile; // 0x10
+
+	// Methods
+
+	// RVA: 0x1EA1 Offset: 0x1EA1 VA: 0x1EA1
+	private void Start() { }
+
+	// RVA: 0x1EA2 Offset: 0x1EA2 VA: 0x1EA2
+	private void Update() { }
+
+	// RVA: 0x1EA3 Offset: 0x1EA3 VA: 0x1EA3
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class GUIAnch : MonoBehaviour // TypeDefIndex: 5222
+{
+	// Fields
+	public GameObject Rope; // 0x10
+	private Rope _ropeEntity; // 0x14
+	private bool[] flags; // 0x18
+
+	// Methods
+
+	// RVA: 0x1EA4 Offset: 0x1EA4 VA: 0x1EA4
+	private void Start() { }
+
+	// RVA: 0x1EA5 Offset: 0x1EA5 VA: 0x1EA5
+	private void Update() { }
+
+	// RVA: 0x1EA6 Offset: 0x1EA6 VA: 0x1EA6
+	private void FixedUpdate() { }
+
+	// RVA: 0x1EA7 Offset: 0x1EA7 VA: 0x1EA7
+	private void OnGUI() { }
+
+	// RVA: 0x1EA8 Offset: 0x1EA8 VA: 0x1EA8
+	private void TestControls() { }
+
+	// RVA: 0x1EA9 Offset: 0x1EA9 VA: 0x1EA9
+	private float GetRopeLength() { }
+
+	// RVA: 0x1EAA Offset: 0x1EAA VA: 0x1EAA
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class MouseCamera : MonoBehaviour // TypeDefIndex: 5223
+{
+	// Fields
+	public float distance; // 0x10
+	private Vector2 _startPosition; // 0x14
+	private Vector2 _currentPosition; // 0x1C
+
+	// Methods
+
+	// RVA: 0x1EAB Offset: 0x1EAB VA: 0x1EAB
+	private void Update() { }
+
+	// RVA: 0x1EAC Offset: 0x1EAC VA: 0x1EAC
+	private void Start() { }
+
+	// RVA: 0x1EAD Offset: 0x1EAD VA: 0x1EAD
+	private void LateUpdate() { }
+
+	// RVA: 0x1EAE Offset: 0x1EAE VA: 0x1EAE
+	private void FixedUpdate() { }
+
+	// RVA: 0x1EAF Offset: 0x1EAF VA: 0x1EAF
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class MovementManager : Singleton<MovementManager> // TypeDefIndex: 5224
+{
+	// Fields
+	public const float XSPEED = 0,4;
+	public const float YSPEED = 0,4;
+	public const float MAXXDERIVATIVE = 2;
+	public const float MAXYDERIVATIVE = 2;
+	private Vector2 _currentPosition; // 0x10
+
+	// Properties
+	public Vector2 CurrentPosition { get; }
+
+	// Methods
+
+	// RVA: 0x1EB0 Offset: 0x1EB0 VA: 0x1EB0
+	protected void .ctor() { }
+
+	// RVA: 0x1EB1 Offset: 0x1EB1 VA: 0x1EB1
+	public Vector2 get_CurrentPosition() { }
+
+	// RVA: 0x1EB2 Offset: 0x1EB2 VA: 0x1EB2
+	private void Start() { }
+
+	// RVA: 0x1EB3 Offset: 0x1EB3 VA: 0x1EB3
+	private void FixedUpdate() { }
+}
+
+// Namespace: 
+public class OutDestroyer : MonoBehaviour // TypeDefIndex: 5225
+{
+	// Methods
+
+	// RVA: 0x1EB4 Offset: 0x1EB4 VA: 0x1EB4
+	private void Start() { }
+
+	// RVA: 0x1EB5 Offset: 0x1EB5 VA: 0x1EB5
+	private void Update() { }
+
+	// RVA: 0x1EB6 Offset: 0x1EB6 VA: 0x1EB6
+	public void .ctor() { }
+}
+
+// Namespace: 
+public enum Roll.RollDirection // TypeDefIndex: 5226
+{
+	// Fields
+	public int value__; // 0x0
+	public const Roll.RollDirection X = 0;
+	public const Roll.RollDirection Y = 1;
+	public const Roll.RollDirection Z = 2;
+}
+
+// Namespace: 
+public class Roll : MonoBehaviour // TypeDefIndex: 5227
+{
+	// Fields
+	private Rigidbody rb; // 0x10
+	public Roll.RollDirection Direction; // 0x14
+	private float velocity; // 0x18
+	public bool Invert; // 0x1C
+
+	// Methods
+
+	// RVA: 0x1EB7 Offset: 0x1EB7 VA: 0x1EB7
+	private void Start() { }
+
+	// RVA: 0x1EB8 Offset: 0x1EB8 VA: 0x1EB8
+	private void Update() { }
+
+	// RVA: 0x1EB9 Offset: 0x1EB9 VA: 0x1EB9
+	public void FixedUpdate() { }
+
+	// RVA: 0x1EBA Offset: 0x1EBA VA: 0x1EBA
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class RopeEnd : MonoBehaviour // TypeDefIndex: 5228
+{
+	// Fields
+	private Rigidbody _rigidBody; // 0x10
+
+	// Methods
+
+	// RVA: 0x1EBB Offset: 0x1EBB VA: 0x1EBB
+	private void Start() { }
+
+	// RVA: 0x1EBC Offset: 0x1EBC VA: 0x1EBC
+	private void Update() { }
+
+	// RVA: 0x1EBD Offset: 0x1EBD VA: 0x1EBD
+	private void FixedUpdate() { }
+
+	// RVA: 0x1EBE Offset: 0x1EBE VA: 0x1EBE
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class RopeIgnoreLayerResetter : MonoBehaviour // TypeDefIndex: 5229
+{
+	// Methods
+
+	// RVA: 0x1EBF Offset: 0x1EBF VA: 0x1EBF
+	private void Start() { }
+
+	// RVA: 0x1EC0 Offset: 0x1EC0 VA: 0x1EC0
+	private void Update() { }
+
+	// RVA: 0x1EC1 Offset: 0x1EC1 VA: 0x1EC1
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class RotateCamera : MonoBehaviour // TypeDefIndex: 5230
+{
+	// Fields
+	public Transform target; // 0x10
+	public float distance; // 0x14
+	private Vector2 _startPosition; // 0x18
+
+	// Methods
+
+	// RVA: 0x1EC2 Offset: 0x1EC2 VA: 0x1EC2
+	private void Start() { }
+
+	// RVA: 0x1EC3 Offset: 0x1EC3 VA: 0x1EC3
+	private void LateUpdate() { }
+
+	// RVA: 0x1EC4 Offset: 0x1EC4 VA: 0x1EC4
+	private void FixedUpdate() { }
+
+	// RVA: 0x1EC5 Offset: 0x1EC5 VA: 0x1EC5
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class Singleton<T> : MonoBehaviour // TypeDefIndex: 5231
+{
+	// Fields
+	private static T _instance; // 0x0
+	private static object _lock; // 0x0
+	private static bool applicationIsQuitting; // 0x0
+
+	// Properties
+	public static T Instance { get; }
+
+	// Methods
+
+	// RVA: -1 Offset: -1
+	public static T get_Instance() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x13791 Offset: 0x13791 VA: 0x13791
+	|-Singleton<object>.get_Instance
+	*/
+
+	// RVA: -1 Offset: -1
+	public void OnDestroy() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x13790 Offset: 0x13790 VA: 0x13790
+	|-Singleton<object>.OnDestroy
+	*/
+
+	// RVA: -1 Offset: -1
+	public void .ctor() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x1378F Offset: 0x1378F VA: 0x1378F
+	|-Singleton<object>..ctor
+	*/
+
+	// RVA: -1 Offset: -1
+	private static void .cctor() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x1378E Offset: 0x1378E VA: 0x1378E
+	|-Singleton<object>..cctor
+	*/
+}
+
+// Namespace: 
+public class PayPP : MonoBehaviour // TypeDefIndex: 5232
+{
+	// Fields
+	public bool once; // 0x10
+	public bool COLLECTED; // 0x11
+
+	// Methods
+
+	// RVA: 0x1EC6 Offset: 0x1EC6 VA: 0x1EC6
+	private void Start() { }
+
+	// RVA: 0x1EC7 Offset: 0x1EC7 VA: 0x1EC7
+	private void Update() { }
+
+	// RVA: 0x1EC8 Offset: 0x1EC8 VA: 0x1EC8
+	private void OnTriggerEnter(Collider other) { }
+
+	// RVA: 0x1EC9 Offset: 0x1EC9 VA: 0x1EC9
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class AdFinishedEventArgs : EventArgs // TypeDefIndex: 5233
+{
+	// Fields
+	[CompilerGenerated]
+	private bool <WasCallToActionClicked>k__BackingField; // 0x8
+	[CompilerGenerated]
+	private bool <IsCompletedView>k__BackingField; // 0x9
+	[CompilerGenerated]
+	private double <TimeWatched>k__BackingField; // 0x10
+
+	// Properties
+	public bool WasCallToActionClicked { get; set; }
+	public bool IsCompletedView { get; set; }
+	public double TimeWatched { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x1ECA Offset: 0x1ECA VA: 0x1ECA
+	public bool get_WasCallToActionClicked() { }
+
+	[CompilerGenerated]
+	// RVA: 0x1ECB Offset: 0x1ECB VA: 0x1ECB
+	public void set_WasCallToActionClicked(bool value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x1ECC Offset: 0x1ECC VA: 0x1ECC
+	public bool get_IsCompletedView() { }
+
+	[CompilerGenerated]
+	// RVA: 0x1ECD Offset: 0x1ECD VA: 0x1ECD
+	public void set_IsCompletedView(bool value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x1ECE Offset: 0x1ECE VA: 0x1ECE
+	public double get_TimeWatched() { }
+
+	[CompilerGenerated]
+	// RVA: 0x1ECF Offset: 0x1ECF VA: 0x1ECF
+	public void set_TimeWatched(double value) { }
+
+	// RVA: 0x1ED0 Offset: 0x1ED0 VA: 0x1ED0
+	public void .ctor() { }
+}
+
+// Namespace: 
+public interface IVungleHelper // TypeDefIndex: 5234
+{
+	// Properties
+	public abstract string SdkVersion { get; }
+	public abstract string VersionInfo { get; }
+
+	// Methods
+
+	// RVA: -1 Offset: -1 Slot: 0
+	public abstract string get_SdkVersion();
+
+	// RVA: -1 Offset: -1 Slot: 1
+	public abstract string get_VersionInfo();
+
+	// RVA: -1 Offset: -1 Slot: 2
+	public abstract void OnResume();
+
+	// RVA: -1 Offset: -1 Slot: 3
+	public abstract void OnPause();
+
+	// RVA: -1 Offset: -1 Slot: 4
+	public abstract bool IsSoundEnabled();
+
+	// RVA: -1 Offset: -1 Slot: 5
+	public abstract void SetSoundEnabled(bool isEnabled);
+
+	// RVA: -1 Offset: -1 Slot: 6
+	public abstract void Init(string appId);
+
+	// RVA: -1 Offset: -1 Slot: 7
+	public abstract bool IsInitialized();
+
+	// RVA: -1 Offset: -1 Slot: 8
+	public abstract bool IsAdvertAvailable(string placementID);
+
+	// RVA: -1 Offset: -1 Slot: 9
+	public abstract void LoadAd(string placementID);
+
+	// RVA: -1 Offset: -1 Slot: 10
+	public abstract void PlayAd(string placementID);
+
+	// RVA: -1 Offset: -1 Slot: 11
+	public abstract void PlayAd(Dictionary<string, object> options, string placementID);
+
+	// RVA: -1 Offset: -1 Slot: 12
+	public abstract bool IsAdvertAvailable(string placementID, Vungle.VungleBannerSize adSize);
+
+	// RVA: -1 Offset: -1 Slot: 13
+	public abstract void LoadBanner(string placementID, Vungle.VungleBannerSize adSize, Vungle.VungleBannerPosition adPosition);
+
+	// RVA: -1 Offset: -1 Slot: 14
+	public abstract void SetBannerOffset(string placementID, int x, int y);
+
+	// RVA: -1 Offset: -1 Slot: 15
+	public abstract void ShowBanner(string placementID);
+
+	// RVA: -1 Offset: -1 Slot: 16
+	public abstract void ShowBanner(string placementID, Dictionary<string, object> options);
+
+	// RVA: -1 Offset: -1 Slot: 17
+	public abstract void CloseBanner(string placementID);
+
+	// RVA: -1 Offset: -1 Slot: 18
+	public abstract void UpdateConsentStatus(Vungle.Consent consent, string version = "1.0");
+
+	// RVA: -1 Offset: -1 Slot: 19
+	public abstract Vungle.Consent GetConsentStatus();
+
+	// RVA: -1 Offset: -1 Slot: 20
+	public abstract void UpdateCCPAStatus(Vungle.Consent consent);
+
+	// RVA: -1 Offset: -1 Slot: 21
+	public abstract Vungle.Consent GetCCPAStatus();
+
+	// RVA: -1 Offset: -1 Slot: 22
+	public abstract void UpdateCoppaStatus(bool isUserCoppa);
+
+	// RVA: -1 Offset: -1 Slot: 23
+	public abstract void RequestTrackingAuthorization();
+
+	// RVA: -1 Offset: -1 Slot: 24
+	public abstract void SetLogEnable(bool enable);
+}
+
+// Namespace: 
+public enum VungleLog.Level // TypeDefIndex: 5235
+{
+	// Fields
+	public int value__; // 0x0
+	public const VungleLog.Level None = 0;
+	public const VungleLog.Level Debug = 10000;
+	public const VungleLog.Level Info = 10001;
+	public const VungleLog.Level Warning = 10002;
+	public const VungleLog.Level Error = 10003;
+}
+
+// Namespace: 
+public static class VungleLog.Context // TypeDefIndex: 5236
+{
+	// Fields
+	public const string SDKInitialization = "SDK Initialization";
+	public const string AdLifecycle = "Ad Lifecycle";
+	public const string ConsentStatus = "Consent Status";
+	public const string LogEvent = "Log Event";
+}
+
+// Namespace: 
+public static class VungleLog // TypeDefIndex: 5237
+{
+	// Methods
+
+	// RVA: 0x1ED1 Offset: 0x1ED1 VA: 0x1ED1
+	public static void Log(VungleLog.Level logLevel, string logContext, string callerMethod, string logMessage) { }
+}
+
+// Namespace: 
+public enum Vungle.Consent // TypeDefIndex: 5238
+{
+	// Fields
+	public int value__; // 0x0
+	public const Vungle.Consent Undefined = 0;
+	public const Vungle.Consent Accepted = 1;
+	public const Vungle.Consent Denied = 2;
+}
+
+// Namespace: 
+public enum Vungle.VungleBannerPosition // TypeDefIndex: 5239
+{
+	// Fields
+	public int value__; // 0x0
+	public const Vungle.VungleBannerPosition TopLeft = 0;
+	public const Vungle.VungleBannerPosition TopCenter = 1;
+	public const Vungle.VungleBannerPosition TopRight = 2;
+	public const Vungle.VungleBannerPosition Centered = 3;
+	public const Vungle.VungleBannerPosition BottomLeft = 4;
+	public const Vungle.VungleBannerPosition BottomCenter = 5;
+	public const Vungle.VungleBannerPosition BottomRight = 6;
+}
+
+// Namespace: 
+public enum Vungle.VungleBannerSize // TypeDefIndex: 5240
+{
+	// Fields
+	public int value__; // 0x0
+	public const Vungle.VungleBannerSize VungleAdSizeBanner = 0;
+	public const Vungle.VungleBannerSize VungleAdSizeBannerShort = 1;
+	public const Vungle.VungleBannerSize VungleAdSizeBannerMedium = 2;
+	public const Vungle.VungleBannerSize VungleAdSizeBannerLeaderboard = 3;
+}
+
+// Namespace: 
+public enum Vungle.AppTrackingStatus // TypeDefIndex: 5241
+{
+	// Fields
+	public int value__; // 0x0
+	public const Vungle.AppTrackingStatus NOT_DETERMINED = 0;
+	public const Vungle.AppTrackingStatus RESTRICTED = 1;
+	public const Vungle.AppTrackingStatus DENIED = 2;
+	public const Vungle.AppTrackingStatus AUTHORIZED = 3;
+}
+
+// Namespace: 
+public static class Vungle // TypeDefIndex: 5242
+{
+	// Fields
+	public const string PluginVersion = "6.11.0.1";
+	private static IVungleHelper helper; // 0x0
+	public static Action onInitializeEvent; // 0x4
+	public static Action<string, bool> adPlayableEvent; // 0x8
+	public static Action<string> onAdStartedEvent; // 0xC
+	public static Action<string, AdFinishedEventArgs> onAdFinishedEvent; // 0x10
+	public static Action<string> onAdEndEvent; // 0x14
+	public static Action<string> onAdClickEvent; // 0x18
+	public static Action<string> onAdRewardedEvent; // 0x1C
+	public static Action<string> onAdLeftApplicationEvent; // 0x20
+	public static Action<string> onLogEvent; // 0x24
+	public static Action<string, string> onPlacementPreparedEvent; // 0x28
+	public static Action<string, string> onVungleCreativeEvent; // 0x2C
+	public static Action<string> onErrorEvent; // 0x30
+	public static Action<string> onWarningEvent; // 0x34
+	public static Action<Vungle.AppTrackingStatus> onAppTrackingEvent; // 0x38
+	public static Nullable<long> minimumDiskSpaceForInitialization; // 0x40
+	public static Nullable<long> minimumDiskSpaceForAd; // 0x50
+	public static Nullable<bool> enableHardwareIdPrivacy; // 0x60
+	[CompilerGenerated]
+	private static VungleLog.Level <logLevel>k__BackingField; // 0x64
+
+	// Properties
+	public static VungleLog.Level logLevel { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x1ED2 Offset: 0x1ED2 VA: 0x1ED2
+	public static VungleLog.Level get_logLevel() { }
+
+	[CompilerGenerated]
+	// RVA: 0x1ED3 Offset: 0x1ED3 VA: 0x1ED3
+	public static void set_logLevel(VungleLog.Level value) { }
+
+	// RVA: 0x1ED4 Offset: 0x1ED4 VA: 0x1ED4
+	private static void .cctor() { }
+
+	// RVA: 0x1ED5 Offset: 0x1ED5 VA: 0x1ED5
+	public static void RequestTrackingAuthorization() { }
+
+	// RVA: 0x1ED6 Offset: 0x1ED6 VA: 0x1ED6
+	public static void SetMinimumDiskSpaceForInitialization(long minimumDiskSpace) { }
+
+	// RVA: 0x1ED7 Offset: 0x1ED7 VA: 0x1ED7
+	public static void SetMinimumDiskSpaceForAd(long minimumDiskSpace) { }
+
+	// RVA: 0x1ED8 Offset: 0x1ED8 VA: 0x1ED8
+	public static void EnableHardwareIdPrivacy(bool dontSendHardwareId) { }
+
+	// RVA: 0x1ED9 Offset: 0x1ED9 VA: 0x1ED9
+	public static void updateConsentStatus(Vungle.Consent consent, string version = "1.0") { }
+
+	// RVA: 0x1EDA Offset: 0x1EDA VA: 0x1EDA
+	public static Vungle.Consent getConsentStatus() { }
+
+	// RVA: 0x1EDB Offset: 0x1EDB VA: 0x1EDB
+	public static void updateCCPAStatus(Vungle.Consent consent) { }
+
+	// RVA: 0x1EDC Offset: 0x1EDC VA: 0x1EDC
+	public static Vungle.Consent getCCPAStatus() { }
+
+	// RVA: 0x1EDD Offset: 0x1EDD VA: 0x1EDD
+	public static void updateCoppaStatus(bool isUserCoppa) { }
+
+	// RVA: 0x1EDE Offset: 0x1EDE VA: 0x1EDE
+	public static void init(string appId) { }
+
+	[Obsolete("This method is no longer supported. Please use init(appId).")]
+	// RVA: 0x1EDF Offset: 0x1EDF VA: 0x1EDF
+	public static void init(string appId, bool initHeaderBiddingDelegate) { }
+
+	// RVA: 0x1EE0 Offset: 0x1EE0 VA: 0x1EE0
+	public static bool isInitialized() { }
+
+	// RVA: 0x1EE1 Offset: 0x1EE1 VA: 0x1EE1
+	public static bool isAdvertAvailable(string placementId) { }
+
+	// RVA: 0x1EE2 Offset: 0x1EE2 VA: 0x1EE2
+	public static void loadAd(string placementId) { }
+
+	// RVA: 0x1EE3 Offset: 0x1EE3 VA: 0x1EE3
+	public static void playAd(string placementId) { }
+
+	// RVA: 0x1EE4 Offset: 0x1EE4 VA: 0x1EE4
+	public static void playAd(Dictionary<string, object> options, string placementId) { }
+
+	[Obsolete("closeAd was used for flex feed ads. The ad template is no longer supported.")]
+	// RVA: 0x1EE5 Offset: 0x1EE5 VA: 0x1EE5
+	public static bool closeAd(string placementId) { }
+
+	// RVA: 0x1EE6 Offset: 0x1EE6 VA: 0x1EE6
+	public static bool isAdvertAvailable(string placementId, Vungle.VungleBannerSize adSize) { }
+
+	// RVA: 0x1EE7 Offset: 0x1EE7 VA: 0x1EE7
+	public static void loadBanner(string placementId, Vungle.VungleBannerSize adSize, Vungle.VungleBannerPosition adPosition) { }
+
+	// RVA: 0x1EE8 Offset: 0x1EE8 VA: 0x1EE8
+	public static void setBannerOffset(string placementID, int x, int y) { }
+
+	// RVA: 0x1EE9 Offset: 0x1EE9 VA: 0x1EE9
+	public static void showBanner(string placementId) { }
+
+	// RVA: 0x1EEA Offset: 0x1EEA VA: 0x1EEA
+	public static void showBanner(string placementId, Dictionary<string, object> options) { }
+
+	// RVA: 0x1EEB Offset: 0x1EEB VA: 0x1EEB
+	public static void closeBanner(string placementId) { }
+
+	// RVA: 0x1EEC Offset: 0x1EEC VA: 0x1EEC
+	private static string GetLogMessage(string context, string placementId) { }
+
+	// RVA: 0x1EED Offset: 0x1EED VA: 0x1EED
+	public static bool isSoundEnabled() { }
+
+	// RVA: 0x1EEE Offset: 0x1EEE VA: 0x1EEE
+	public static void setSoundEnabled(bool isEnabled) { }
+
+	// RVA: 0x1EEF Offset: 0x1EEF VA: 0x1EEF
+	public static void onResume() { }
+
+	// RVA: 0x1EF0 Offset: 0x1EF0 VA: 0x1EF0
+	public static void onPause() { }
+
+	// RVA: 0x1EF1 Offset: 0x1EF1 VA: 0x1EF1
+	public static void setLogEnable(bool enable) { }
+}
+
+// Namespace: 
+public class VungleManager : MonoBehaviour // TypeDefIndex: 5243
+{
+	// Fields
+	private static VungleManager instance; // 0x0
+
+	// Properties
+	public static VungleManager Instance { get; }
+
+	// Methods
+
+	// RVA: 0x1EF2 Offset: 0x1EF2 VA: 0x1EF2
+	public static VungleManager get_Instance() { }
+
+	// RVA: 0x1EF3 Offset: 0x1EF3 VA: 0x1EF3
+	private static void .cctor() { }
+
+	// RVA: 0x1EF4 Offset: 0x1EF4 VA: 0x1EF4
+	public static void noop() { }
+
+	// RVA: 0x1EF5 Offset: 0x1EF5 VA: 0x1EF5
+	public void OnInitialize(string arg) { }
+
+	// RVA: 0x1EF6 Offset: 0x1EF6 VA: 0x1EF6
+	public void OnAdPlayable(string json) { }
+
+	// RVA: 0x1EF7 Offset: 0x1EF7 VA: 0x1EF7
+	public void OnAdStart(string placementID) { }
+
+	// RVA: 0x1EF8 Offset: 0x1EF8 VA: 0x1EF8
+	public void OnAdEnd(string json) { }
+
+	// RVA: 0x1EF9 Offset: 0x1EF9 VA: 0x1EF9
+	public void OnAdClick(string json) { }
+
+	// RVA: 0x1EFA Offset: 0x1EFA VA: 0x1EFA
+	public void OnAdRewarded(string json) { }
+
+	// RVA: 0x1EFB Offset: 0x1EFB VA: 0x1EFB
+	public void OnPlacementPrepared(string json) { }
+
+	// RVA: 0x1EFC Offset: 0x1EFC VA: 0x1EFC
+	public void OnVungleCreative(string json) { }
+
+	// RVA: 0x1EFD Offset: 0x1EFD VA: 0x1EFD
+	public void TrackingCallback(string trackingValue) { }
+
+	// RVA: 0x1EFE Offset: 0x1EFE VA: 0x1EFE
+	public void OnSDKLog(string log) { }
+
+	// RVA: 0x1EFF Offset: 0x1EFF VA: 0x1EFF
+	public void OnWarning(string warning) { }
+
+	// RVA: 0x1F00 Offset: 0x1F00 VA: 0x1F00
+	public void OnError(string error) { }
+
+	// RVA: 0x1F01 Offset: 0x1F01 VA: 0x1F01
+	public void OnAdLeftApplication(string json) { }
+
+	// RVA: 0x1F02 Offset: 0x1F02 VA: 0x1F02
+	private void Initialize() { }
+
+	// RVA: 0x1F03 Offset: 0x1F03 VA: 0x1F03
+	private void AdPlayable(string placementId, bool playable) { }
+
+	// RVA: 0x1F04 Offset: 0x1F04 VA: 0x1F04
+	private void AdStarted(string placementId) { }
+
+	// RVA: 0x1F05 Offset: 0x1F05 VA: 0x1F05
+	private void AdFinished(string placementId) { }
+
+	// RVA: 0x1F06 Offset: 0x1F06 VA: 0x1F06
+	private void AdFinished(string placementId, AdFinishedEventArgs args) { }
+
+	// RVA: 0x1F07 Offset: 0x1F07 VA: 0x1F07
+	private void PlacementPrepared(string placementId, string bidToken) { }
+
+	// RVA: 0x1F08 Offset: 0x1F08 VA: 0x1F08
+	private void VungleCreative(string placementId, string creativeID) { }
+
+	// RVA: 0x1F09 Offset: 0x1F09 VA: 0x1F09
+	private void Log(string log) { }
+
+	// RVA: 0x1F0A Offset: 0x1F0A VA: 0x1F0A
+	private bool ExtractBoolValue(Dictionary<string, object> attrs, string key) { }
+
+	// RVA: 0x1F0B Offset: 0x1F0B VA: 0x1F0B
+	private string ExtractStringValue(Dictionary<string, object> attrs, string key) { }
+
+	// RVA: 0x1F0C Offset: 0x1F0C VA: 0x1F0C
+	private double ExtractDoubleValue(Dictionary<string, object> attrs, string key) { }
+
+	// RVA: 0x1F0D Offset: 0x1F0D VA: 0x1F0D
+	private void OnApplicationPause(bool pauseStatus) { }
+
+	// RVA: 0x1F0E Offset: 0x1F0E VA: 0x1F0E
+	public void .ctor() { }
+}
+
+// Namespace: 
+public interface VungleSceneLoom.ILoom // TypeDefIndex: 5244
+{
+	// Methods
+
+	// RVA: -1 Offset: -1 Slot: 0
+	public abstract void QueueOnMainThread(Action action);
+}
+
+// Namespace: 
+private class VungleSceneLoom.NullLoom : VungleSceneLoom.ILoom // TypeDefIndex: 5245
+{
+	// Methods
+
+	// RVA: 0x1F18 Offset: 0x1F18 VA: 0x1F18 Slot: 4
+	public void QueueOnMainThread(Action action) { }
+
+	// RVA: 0x1F19 Offset: 0x1F19 VA: 0x1F19
+	public void .ctor() { }
+}
+
+// Namespace: 
+private class VungleSceneLoom.LoomDispatcher : VungleSceneLoom.ILoom // TypeDefIndex: 5246
+{
+	// Fields
+	private readonly List<Action> actions; // 0x8
+
+	// Methods
+
+	// RVA: 0x1F1A Offset: 0x1F1A VA: 0x1F1A Slot: 4
+	public void QueueOnMainThread(Action action) { }
+
+	// RVA: 0x1F1B Offset: 0x1F1B VA: 0x1F1B
+	public void Update() { }
+
+	// RVA: 0x1F1C Offset: 0x1F1C VA: 0x1F1C
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class VungleSceneLoom : MonoBehaviour // TypeDefIndex: 5247
+{
+	// Fields
+	private static VungleSceneLoom.NullLoom nullLoom; // 0x0
+	private static VungleSceneLoom.LoomDispatcher loom; // 0x4
+	private static VungleSceneLoom instance; // 0x8
+	private static bool initialized; // 0xC
+
+	// Properties
+	public static VungleSceneLoom.ILoom Loom { get; }
+	public static VungleSceneLoom Instance { get; }
+
+	// Methods
+
+	// RVA: 0x1F0F Offset: 0x1F0F VA: 0x1F0F
+	public static VungleSceneLoom.ILoom get_Loom() { }
+
+	// RVA: 0x1F10 Offset: 0x1F10 VA: 0x1F10
+	private void Awake() { }
+
+	// RVA: 0x1F11 Offset: 0x1F11 VA: 0x1F11
+	public static void Initialize() { }
+
+	// RVA: 0x1F12 Offset: 0x1F12 VA: 0x1F12
+	private void OnDestroy() { }
+
+	// RVA: 0x1F13 Offset: 0x1F13 VA: 0x1F13
+	private void Update() { }
+
+	// RVA: 0x1F14 Offset: 0x1F14 VA: 0x1F14
+	public static VungleSceneLoom get_Instance() { }
+
+	// RVA: 0x1F15 Offset: 0x1F15 VA: 0x1F15
+	public void GetSwapChainPanel(Action<object> callback) { }
+
+	// RVA: 0x1F16 Offset: 0x1F16 VA: 0x1F16
+	public void .ctor() { }
+
+	// RVA: 0x1F17 Offset: 0x1F17 VA: 0x1F17
+	private static void .cctor() { }
+}
+
+// Namespace: 
+private struct UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData // TypeDefIndex: 5248
+{
+	// Fields
+	public byte[] FilePathsData; // 0x0
+	public byte[] TypesData; // 0x4
+	public int TotalTypes; // 0x8
+	public int TotalFiles; // 0xC
+	public bool IsEditorOnly; // 0x10
+}
+
+// Namespace: 
+[GeneratedCode("Unity.MonoScriptGenerator.MonoScriptInfoGenerator", null)]
+[EditorBrowsable(1)]
+[CompilerGenerated]
+internal class UnitySourceGeneratedAssemblyMonoScriptTypes_v1 // TypeDefIndex: 5249
+{
+	// Methods
+
+	// RVA: 0x1F1D Offset: 0x1F1D VA: 0x1F1D
+	private static UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData Get() { }
+
+	// RVA: 0x1F1E Offset: 0x1F1E VA: 0x1F1E
+	public void .ctor() { }
+}
+
+// Namespace: 
+private enum Json.Parser.TOKEN // TypeDefIndex: 5250
+{
+	// Fields
+	public int value__; // 0x0
+	public const Json.Parser.TOKEN NONE = 0;
+	public const Json.Parser.TOKEN CURLY_OPEN = 1;
+	public const Json.Parser.TOKEN CURLY_CLOSE = 2;
+	public const Json.Parser.TOKEN SQUARED_OPEN = 3;
+	public const Json.Parser.TOKEN SQUARED_CLOSE = 4;
+	public const Json.Parser.TOKEN COLON = 5;
+	public const Json.Parser.TOKEN COMMA = 6;
+	public const Json.Parser.TOKEN STRING = 7;
+	public const Json.Parser.TOKEN NUMBER = 8;
+	public const Json.Parser.TOKEN TRUE = 9;
+	public const Json.Parser.TOKEN FALSE = 10;
+	public const Json.Parser.TOKEN NULL = 11;
+}
+
+// Namespace: 
+private sealed class Json.Parser : IDisposable // TypeDefIndex: 5251
+{
+	// Fields
+	private const string WORD_BREAK = "{}[],:\"";
+	private StringReader json; // 0x8
+
+	// Properties
+	private char PeekChar { get; }
+	private char NextChar { get; }
+	private string NextWord { get; }
+	private Json.Parser.TOKEN NextToken { get; }
+
+	// Methods
+
+	// RVA: 0x1F21 Offset: 0x1F21 VA: 0x1F21
+	public static bool IsWordBreak(char c) { }
+
+	// RVA: 0x1F22 Offset: 0x1F22 VA: 0x1F22
+	private void .ctor(string jsonString) { }
+
+	// RVA: 0x1F23 Offset: 0x1F23 VA: 0x1F23
+	public static object Parse(string jsonString) { }
+
+	// RVA: 0x1F24 Offset: 0x1F24 VA: 0x1F24 Slot: 4
+	public void Dispose() { }
+
+	// RVA: 0x1F25 Offset: 0x1F25 VA: 0x1F25
+	private Dictionary<string, object> ParseObject() { }
+
+	// RVA: 0x1F26 Offset: 0x1F26 VA: 0x1F26
+	private List<object> ParseArray() { }
+
+	// RVA: 0x1F27 Offset: 0x1F27 VA: 0x1F27
+	private object ParseValue() { }
+
+	// RVA: 0x1DBF Offset: 0x1DBF VA: 0x1DBF
+	private object ParseByToken(Json.Parser.TOKEN token) { }
+
+	// RVA: 0x1F28 Offset: 0x1F28 VA: 0x1F28
+	private string ParseString() { }
+
+	// RVA: 0x1F29 Offset: 0x1F29 VA: 0x1F29
+	private object ParseNumber() { }
+
+	// RVA: 0x1F2A Offset: 0x1F2A VA: 0x1F2A
+	private void EatWhitespace() { }
+
+	// RVA: 0x1F2B Offset: 0x1F2B VA: 0x1F2B
+	private char get_PeekChar() { }
+
+	// RVA: 0x1F2C Offset: 0x1F2C VA: 0x1F2C
+	private char get_NextChar() { }
+
+	// RVA: 0x1F2D Offset: 0x1F2D VA: 0x1F2D
+	private string get_NextWord() { }
+
+	// RVA: 0x1DBE Offset: 0x1DBE VA: 0x1DBE
+	private Json.Parser.TOKEN get_NextToken() { }
+}
+
+// Namespace: 
+private sealed class Json.Serializer // TypeDefIndex: 5252
+{
+	// Fields
+	private StringBuilder builder; // 0x8
+
+	// Methods
+
+	// RVA: 0x1F2E Offset: 0x1F2E VA: 0x1F2E
+	private void .ctor() { }
+
+	// RVA: 0x1F2F Offset: 0x1F2F VA: 0x1F2F
+	public static string Serialize(object obj) { }
+
+	// RVA: 0x1DC3 Offset: 0x1DC3 VA: 0x1DC3
+	private void SerializeValue(object value) { }
+
+	// RVA: 0x1F30 Offset: 0x1F30 VA: 0x1F30
+	private void SerializeObject(IDictionary obj) { }
+
+	// RVA: 0x1F31 Offset: 0x1F31 VA: 0x1F31
+	private void SerializeArray(IList anArray) { }
+
+	// RVA: 0x1DC5 Offset: 0x1DC5 VA: 0x1DC5
+	private void SerializeString(string str) { }
+
+	// RVA: 0x1F32 Offset: 0x1F32 VA: 0x1F32
+	private void SerializeOther(object value) { }
+}
+
+// Namespace: MiniJSONV
+public static class Json // TypeDefIndex: 5253
+{
+	// Methods
+
+	// RVA: 0x1F1F Offset: 0x1F1F VA: 0x1F1F
+	public static object Deserialize(string json) { }
+
+	// RVA: 0x1F20 Offset: 0x1F20 VA: 0x1F20
+	public static string Serialize(object obj) { }
+}
+
+// Namespace: WrappingRopeLibrary.Scripts
+public class Rope : RopeBase // TypeDefIndex: 5254
+{
+	// Methods
+
+	// RVA: 0x1F33 Offset: 0x1F33 VA: 0x1F33
+	private void FixedUpdate() { }
+
+	// RVA: 0x1F34 Offset: 0x1F34 VA: 0x1F34
+	private void Update() { }
+
+	// RVA: 0x1F35 Offset: 0x1F35 VA: 0x1F35
+	protected bool CheckAndUpdateByChanges() { }
+
+	// RVA: 0x1F36 Offset: 0x1F36 VA: 0x1F36
+	public void .ctor() { }
+}
+
+// Namespace: WrappingRopeLibrary.Customization
+[ExecuteInEditMode]
+public class DefaultRopeInteraction : MonoBehaviour, IRopeInteraction // TypeDefIndex: 5255
+{
+	// Fields
+	private Quaternion _prevRotation; // 0x10
+	private Vector3 _prevPosition; // 0x20
+
+	// Methods
+
+	// RVA: 0x1F37 Offset: 0x1F37 VA: 0x1F37
+	private void Start() { }
+
+	// RVA: 0x1F38 Offset: 0x1F38 VA: 0x1F38
+	private void Update() { }
+
+	// RVA: 0x1F39 Offset: 0x1F39 VA: 0x1F39
+	private void FixedUpdate() { }
+
+	// RVA: 0x1F3A Offset: 0x1F3A VA: 0x1F3A Slot: 4
+	public Vector3 GetPointVelocity(Vector3 point) { }
+
+	// RVA: 0x1F3B Offset: 0x1F3B VA: 0x1F3B Slot: 6
+	public virtual void AddForceAtPosition(Vector3 force, Vector3 position, ForceMode mode) { }
+
+	// RVA: 0x1F3C Offset: 0x1F3C VA: 0x1F3C
+	public void .ctor() { }
+}
+
+// Namespace: WrappingRope.Demo
+public class CharacterRopeInteraction : DefaultRopeInteraction // TypeDefIndex: 5256
+{
+	// Fields
+	public Man1Controller _manController; // 0x2C
+	public float _strengthOfForce; // 0x30
+
+	// Methods
+
+	// RVA: 0x1F3D Offset: 0x1F3D VA: 0x1F3D Slot: 6
+	public override void AddForceAtPosition(Vector3 force, Vector3 position, ForceMode mode) { }
+
+	// RVA: 0x1F3E Offset: 0x1F3E VA: 0x1F3E
+	public void .ctor() { }
+}
+
+// Namespace: WrappingRope.Demo
+public class Man1Controller : MonoBehaviour // TypeDefIndex: 5257
+{
+	// Fields
+	public float stepSpeed; // 0x10
+	public float rotateSpeed; // 0x14
+	private CharacterController _controller; // 0x18
+	private Animator _anim; // 0x1C
+	private float g; // 0x20
+	private float jf; // 0x24
+	private float vv; // 0x28
+	private List<Vector3> _externalForces; // 0x2C
+
+	// Methods
+
+	// RVA: 0x1F3F Offset: 0x1F3F VA: 0x1F3F
+	private void Start() { }
+
+	// RVA: 0x1F40 Offset: 0x1F40 VA: 0x1F40
+	private void Update() { }
+
+	// RVA: 0x1F41 Offset: 0x1F41 VA: 0x1F41
+	private void FixedUpdate() { }
+
+	// RVA: 0x1F42 Offset: 0x1F42 VA: 0x1F42
+	private Vector3 GetSuperpositionOfExternalForces() { }
+
+	// RVA: 0x1F43 Offset: 0x1F43 VA: 0x1F43
+	public void AddForce(Vector3 force) { }
+
+	// RVA: 0x1F44 Offset: 0x1F44 VA: 0x1F44
+	public void .ctor() { }
+}
+
+// Namespace: WrappingRope.Demo
+public class GUICharacter : MonoBehaviour // TypeDefIndex: 5258
+{
+	// Methods
+
+	// RVA: 0x1F45 Offset: 0x1F45 VA: 0x1F45
+	private void Start() { }
+
+	// RVA: 0x1F46 Offset: 0x1F46 VA: 0x1F46
+	private void Update() { }
+
+	// RVA: 0x1F47 Offset: 0x1F47 VA: 0x1F47
+	private void OnGUI() { }
+
+	// RVA: 0x1F48 Offset: 0x1F48 VA: 0x1F48
+	public void .ctor() { }
+}
+
+// Namespace: WrappingRope.Demo
+public class GUIElastic : MonoBehaviour // TypeDefIndex: 5259
+{
+	// Fields
+	public GameObject Rope; // 0x10
+	private GameObject _rope; // 0x14
+	private Rope _ropeEntity; // 0x18
+
+	// Methods
+
+	// RVA: 0x1F49 Offset: 0x1F49 VA: 0x1F49
+	private void Start() { }
+
+	// RVA: 0x1F4A Offset: 0x1F4A VA: 0x1F4A
+	private void Update() { }
+
+	// RVA: 0x1F4B Offset: 0x1F4B VA: 0x1F4B
+	private void OnGUI() { }
+
+	// RVA: 0x1F4C Offset: 0x1F4C VA: 0x1F4C
+	private void TestControls() { }
+
+	// RVA: 0x1F4D Offset: 0x1F4D VA: 0x1F4D
+	private void NewObject(PrimitiveType primitive) { }
+
+	// RVA: 0x1F4E Offset: 0x1F4E VA: 0x1F4E
+	public void .ctor() { }
+}
+
+// Namespace: WrappingRope.Demo
+public class GUIPanel : MonoBehaviour // TypeDefIndex: 5260
+{
+	// Fields
+	public GameObject Rope; // 0x10
+	private GameObject _rope; // 0x14
+	private Rope _ropeEntity; // 0x18
+	private bool _isRope; // 0x1C
+
+	// Methods
+
+	// RVA: 0x1F4F Offset: 0x1F4F VA: 0x1F4F
+	private void Start() { }
+
+	// RVA: 0x1F50 Offset: 0x1F50 VA: 0x1F50
+	private void OnGUI() { }
+
+	// RVA: 0x1F51 Offset: 0x1F51 VA: 0x1F51
+	private void TestControls() { }
+
+	// RVA: 0x1F52 Offset: 0x1F52 VA: 0x1F52
+	private void Update() { }
+
+	// RVA: 0x1F53 Offset: 0x1F53 VA: 0x1F53
+	public void .ctor() { }
+}
+
+// Namespace: WrappingRope.Demo
+public class TargetCamera : MonoBehaviour // TypeDefIndex: 5261
+{
+	// Fields
+	public Transform target; // 0x10
+
+	// Methods
+
+	// RVA: 0x1F54 Offset: 0x1F54 VA: 0x1F54
+	private void Update() { }
+
+	// RVA: 0x1F55 Offset: 0x1F55 VA: 0x1F55
+	public void .ctor() { }
+}
+
+// Namespace: 
+private class SimpleCameraController.CameraState // TypeDefIndex: 5262
+{
+	// Fields
+	public float yaw; // 0x8
+	public float pitch; // 0xC
+	public float roll; // 0x10
+	public float x; // 0x14
+	public float y; // 0x18
+	public float z; // 0x1C
+
+	// Methods
+
+	// RVA: 0x1F5A Offset: 0x1F5A VA: 0x1F5A
+	public void SetFromTransform(Transform t) { }
+
+	// RVA: 0x1F5B Offset: 0x1F5B VA: 0x1F5B
+	public void Translate(Vector3 translation) { }
+
+	// RVA: 0x1F5C Offset: 0x1F5C VA: 0x1F5C
+	public void LerpTowards(SimpleCameraController.CameraState target, float positionLerpPct, float rotationLerpPct) { }
+
+	// RVA: 0x1F5D Offset: 0x1F5D VA: 0x1F5D
+	public void UpdateTransform(Transform t) { }
+
+	// RVA: 0x1F5E Offset: 0x1F5E VA: 0x1F5E
+	public void .ctor() { }
+}
+
+// Namespace: UnityTemplateProjects
+public class SimpleCameraController : MonoBehaviour // TypeDefIndex: 5263
+{
+	// Fields
+	private SimpleCameraController.CameraState m_TargetCameraState; // 0x10
+	private SimpleCameraController.CameraState m_InterpolatingCameraState; // 0x14
+	[Tooltip("Exponential boost factor on translation, controllable by mouse wheel.")]
+	[Header("Movement Settings")]
+	public float boost; // 0x18
+	[Tooltip("Time it takes to interpolate camera position 99% of the way to the target.")]
+	[Range(0,001, 1)]
+	public float positionLerpTime; // 0x1C
+	[Header("Rotation Settings")]
+	[Tooltip("X = Change in mouse position.
+Y = Multiplicative factor for camera rotation.")]
+	public AnimationCurve mouseSensitivityCurve; // 0x20
+	[Tooltip("Time it takes to interpolate camera rotation 99% of the way to the target.")]
+	[Range(0,001, 1)]
+	public float rotationLerpTime; // 0x24
+	[Tooltip("Whether or not to invert our Y axis for mouse input to rotation.")]
+	public bool invertY; // 0x28
+
+	// Methods
+
+	// RVA: 0x1F56 Offset: 0x1F56 VA: 0x1F56
+	private void OnEnable() { }
+
+	// RVA: 0x1F57 Offset: 0x1F57 VA: 0x1F57
+	private Vector3 GetInputTranslationDirection() { }
+
+	// RVA: 0x1F58 Offset: 0x1F58 VA: 0x1F58
+	private void Update() { }
+
+	// RVA: 0x1F59 Offset: 0x1F59 VA: 0x1F59
+	public void .ctor() { }
+}
+
+// Namespace: PolygonArsenal
+public class PolygonBeamScript : MonoBehaviour // TypeDefIndex: 5264
+{
+	// Fields
+	[Header("Prefabs")]
+	public GameObject[] beamLineRendererPrefab; // 0x10
+	public GameObject[] beamStartPrefab; // 0x14
+	public GameObject[] beamEndPrefab; // 0x18
+	private int currentBeam; // 0x1C
+	private GameObject beamStart; // 0x20
+	private GameObject beamEnd; // 0x24
+	private GameObject beam; // 0x28
+	private LineRenderer line; // 0x2C
+	[Header("Adjustable Variables")]
+	public float beamEndOffset; // 0x30
+	public float textureScrollSpeed; // 0x34
+	public float textureLengthScale; // 0x38
+	[Header("Put Sliders here (Optional)")]
+	public Slider endOffSetSlider; // 0x3C
+	public Slider scrollSpeedSlider; // 0x40
+	[Header("Put UI Text object here to show beam name")]
+	public Text textBeamName; // 0x44
+
+	// Methods
+
+	// RVA: 0x1F5F Offset: 0x1F5F VA: 0x1F5F
+	private void Start() { }
+
+	// RVA: 0x1F60 Offset: 0x1F60 VA: 0x1F60
+	private void Update() { }
+
+	// RVA: 0x1F61 Offset: 0x1F61 VA: 0x1F61
+	public void nextBeam() { }
+
+	// RVA: 0x1F62 Offset: 0x1F62 VA: 0x1F62
+	public void previousBeam() { }
+
+	// RVA: 0x1F63 Offset: 0x1F63 VA: 0x1F63
+	public void UpdateEndOffset() { }
+
+	// RVA: 0x1F64 Offset: 0x1F64 VA: 0x1F64
+	public void UpdateScrollSpeed() { }
+
+	// RVA: 0x1F65 Offset: 0x1F65 VA: 0x1F65
+	private void ShootBeamInDir(Vector3 start, Vector3 dir) { }
+
+	// RVA: 0x1F66 Offset: 0x1F66 VA: 0x1F66
+	public void .ctor() { }
+}
+
+// Namespace: PolygonArsenal
+public class PolygonButtonScript : MonoBehaviour // TypeDefIndex: 5265
+{
+	// Fields
+	public GameObject Button; // 0x10
+	private Text MyButtonText; // 0x14
+	private string projectileParticleName; // 0x18
+	private PolygonFireProjectile effectScript; // 0x1C
+	private PolygonProjectileScript projectileScript; // 0x20
+	public float buttonsX; // 0x24
+	public float buttonsY; // 0x28
+	public float buttonsSizeX; // 0x2C
+	public float buttonsSizeY; // 0x30
+	public float buttonsDistance; // 0x34
+
+	// Methods
+
+	// RVA: 0x1F67 Offset: 0x1F67 VA: 0x1F67
+	private void Start() { }
+
+	// RVA: 0x1F68 Offset: 0x1F68 VA: 0x1F68
+	private void Update() { }
+
+	// RVA: 0x1F69 Offset: 0x1F69 VA: 0x1F69
+	public void getProjectileNames() { }
+
+	// RVA: 0x1F6A Offset: 0x1F6A VA: 0x1F6A
+	public bool overButton() { }
+
+	// RVA: 0x1F6B Offset: 0x1F6B VA: 0x1F6B
+	public void .ctor() { }
+}
+
+// Namespace: PolygonArsenal
+public class PolygonFireProjectile : MonoBehaviour // TypeDefIndex: 5266
+{
+	// Fields
+	private RaycastHit hit; // 0x10
+	public GameObject[] projectiles; // 0x3C
+	public Transform spawnPosition; // 0x40
+	[HideInInspector]
+	public int currentProjectile; // 0x44
+	public float speed; // 0x48
+	private PolygonButtonScript selectedProjectileButton; // 0x4C
+
+	// Methods
+
+	// RVA: 0x1F6C Offset: 0x1F6C VA: 0x1F6C
+	private void Start() { }
+
+	// RVA: 0x1F6D Offset: 0x1F6D VA: 0x1F6D
+	private void Update() { }
+
+	// RVA: 0x1F6E Offset: 0x1F6E VA: 0x1F6E
+	public void nextEffect() { }
+
+	// RVA: 0x1F6F Offset: 0x1F6F VA: 0x1F6F
+	public void previousEffect() { }
+
+	// RVA: 0x1F70 Offset: 0x1F70 VA: 0x1F70
+	public void AdjustSpeed(float newSpeed) { }
+
+	// RVA: 0x1F71 Offset: 0x1F71 VA: 0x1F71
+	public void .ctor() { }
+}
+
+// Namespace: 
+[CompilerGenerated]
+private sealed class PolygonLoopScript.<EffectLoop>d__4 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 5267
+{
+	// Fields
+	private int <>1__state; // 0x8
+	private object <>2__current; // 0xC
+	public PolygonLoopScript <>4__this; // 0x10
+	private GameObject <effectPlayer>5__2; // 0x14
+
+	// Properties
+	private object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	[DebuggerHidden]
+	// RVA: 0x1F76 Offset: 0x1F76 VA: 0x1F76
+	public void .ctor(int <>1__state) { }
+
+	[DebuggerHidden]
+	// RVA: 0x1F77 Offset: 0x1F77 VA: 0x1F77 Slot: 5
+	private void System.IDisposable.Dispose() { }
+
+	// RVA: 0x1F78 Offset: 0x1F78 VA: 0x1F78 Slot: 6
+	private bool MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1F79 Offset: 0x1F79 VA: 0x1F79 Slot: 4
+	private object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1F7A Offset: 0x1F7A VA: 0x1F7A Slot: 8
+	private void System.Collections.IEnumerator.Reset() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1F7B Offset: 0x1F7B VA: 0x1F7B Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+// Namespace: PolygonArsenal
+public class PolygonLoopScript : MonoBehaviour // TypeDefIndex: 5268
+{
+	// Fields
+	public GameObject chosenEffect; // 0x10
+	public float loopTimeLimit; // 0x14
+
+	// Methods
+
+	// RVA: 0x1F72 Offset: 0x1F72 VA: 0x1F72
+	private void Start() { }
+
+	// RVA: 0x1F73 Offset: 0x1F73 VA: 0x1F73
+	public void PlayEffect() { }
+
+	[IteratorStateMachine(typeof(PolygonLoopScript.<EffectLoop>d__4))]
+	// RVA: 0x1F74 Offset: 0x1F74 VA: 0x1F74
+	private IEnumerator EffectLoop() { }
+
+	// RVA: 0x1F75 Offset: 0x1F75 VA: 0x1F75
+	public void .ctor() { }
+}
+
+// Namespace: PolygonArsenal
+public class PolygonProjectileScript : MonoBehaviour // TypeDefIndex: 5269
+{
+	// Fields
+	public GameObject impactParticle; // 0x10
+	public GameObject projectileParticle; // 0x14
+	public GameObject muzzleParticle; // 0x18
+	public GameObject[] trailParticles; // 0x1C
+	[Header("Adjust if not using Sphere Collider")]
+	public float colliderRadius; // 0x20
+	[Range(0, 1)]
+	public float collideOffset; // 0x24
+
+	// Methods
+
+	// RVA: 0x1F7C Offset: 0x1F7C VA: 0x1F7C
+	private void Start() { }
+
+	// RVA: 0x1F7D Offset: 0x1F7D VA: 0x1F7D
+	private void FixedUpdate() { }
+
+	// RVA: 0x1F7E Offset: 0x1F7E VA: 0x1F7E
+	public void .ctor() { }
+}
+
+// Namespace: PolygonArsenal
+public class PolygonSceneSelect : MonoBehaviour // TypeDefIndex: 5270
+{
+	// Fields
+	public bool GUIHide; // 0x10
+	public bool GUIHide2; // 0x11
+	public bool GUIHide3; // 0x12
+
+	// Methods
+
+	// RVA: 0x1F7F Offset: 0x1F7F VA: 0x1F7F
+	public void LoadSceneDemoMissiles() { }
+
+	// RVA: 0x1F80 Offset: 0x1F80 VA: 0x1F80
+	public void LoadSceneDemoBeams() { }
+
+	// RVA: 0x1F81 Offset: 0x1F81 VA: 0x1F81
+	public void LoadSceneDemo01() { }
+
+	// RVA: 0x1F82 Offset: 0x1F82 VA: 0x1F82
+	public void LoadSceneDemo02() { }
+
+	// RVA: 0x1F83 Offset: 0x1F83 VA: 0x1F83
+	public void LoadSceneDemo03() { }
+
+	// RVA: 0x1F84 Offset: 0x1F84 VA: 0x1F84
+	public void LoadSceneDemo04() { }
+
+	// RVA: 0x1F85 Offset: 0x1F85 VA: 0x1F85
+	public void LoadSceneDemo05() { }
+
+	// RVA: 0x1F86 Offset: 0x1F86 VA: 0x1F86
+	public void LoadSceneDemo06() { }
+
+	// RVA: 0x1F87 Offset: 0x1F87 VA: 0x1F87
+	public void LoadSceneDemo07() { }
+
+	// RVA: 0x1F88 Offset: 0x1F88 VA: 0x1F88
+	public void LoadSceneDemo08() { }
+
+	// RVA: 0x1F89 Offset: 0x1F89 VA: 0x1F89
+	public void LoadSceneDemo09() { }
+
+	// RVA: 0x1F8A Offset: 0x1F8A VA: 0x1F8A
+	public void LoadSceneDemo10() { }
+
+	// RVA: 0x1F8B Offset: 0x1F8B VA: 0x1F8B
+	public void LoadSceneDemo11() { }
+
+	// RVA: 0x1F8C Offset: 0x1F8C VA: 0x1F8C
+	public void LoadSceneDemo12() { }
+
+	// RVA: 0x1F8D Offset: 0x1F8D VA: 0x1F8D
+	public void LoadSceneDemo13() { }
+
+	// RVA: 0x1F8E Offset: 0x1F8E VA: 0x1F8E
+	public void LoadSceneDemo14() { }
+
+	// RVA: 0x1F8F Offset: 0x1F8F VA: 0x1F8F
+	public void LoadSceneDemo15() { }
+
+	// RVA: 0x1F90 Offset: 0x1F90 VA: 0x1F90
+	public void LoadSceneDemo16() { }
+
+	// RVA: 0x1F91 Offset: 0x1F91 VA: 0x1F91
+	public void LoadSceneDemo17() { }
+
+	// RVA: 0x1F92 Offset: 0x1F92 VA: 0x1F92
+	public void LoadSceneDemo18() { }
+
+	// RVA: 0x1F93 Offset: 0x1F93 VA: 0x1F93
+	public void LoadSceneDemo19() { }
+
+	// RVA: 0x1F94 Offset: 0x1F94 VA: 0x1F94
+	public void LoadSceneDemo20() { }
+
+	// RVA: 0x1F95 Offset: 0x1F95 VA: 0x1F95
+	public void LoadSceneDemo21() { }
+
+	// RVA: 0x1F96 Offset: 0x1F96 VA: 0x1F96
+	public void LoadSceneDemo22() { }
+
+	// RVA: 0x1F97 Offset: 0x1F97 VA: 0x1F97
+	public void LoadSceneDemo23() { }
+
+	// RVA: 0x1F98 Offset: 0x1F98 VA: 0x1F98
+	private void Update() { }
+
+	// RVA: 0x1F99 Offset: 0x1F99 VA: 0x1F99
+	public void .ctor() { }
+}
+
+// Namespace: PolygonArsenal
+public class PolygonLightFade : MonoBehaviour // TypeDefIndex: 5271
+{
+	// Fields
+	[Header("Seconds to dim the light")]
+	public float life; // 0x10
+	public bool killAfterLife; // 0x14
+	private Light li; // 0x18
+	private float initIntensity; // 0x1C
+
+	// Methods
+
+	// RVA: 0x1F9A Offset: 0x1F9A VA: 0x1F9A
+	private void Start() { }
+
+	// RVA: 0x1F9B Offset: 0x1F9B VA: 0x1F9B
+	private void Update() { }
+
+	// RVA: 0x1F9C Offset: 0x1F9C VA: 0x1F9C
+	public void .ctor() { }
+}
+
+// Namespace: 
+public enum PolygonRotation.spaceEnum // TypeDefIndex: 5272
+{
+	// Fields
+	public int value__; // 0x0
+	public const PolygonRotation.spaceEnum Local = 0;
+	public const PolygonRotation.spaceEnum World = 1;
+}
+
+// Namespace: PolygonArsenal
+public class PolygonRotation : MonoBehaviour // TypeDefIndex: 5273
+{
+	// Fields
+	[Header("Rotate axises by degrees per second")]
+	public Vector3 rotateVector; // 0x10
+	public PolygonRotation.spaceEnum rotateSpace; // 0x1C
+
+	// Methods
+
+	// RVA: 0x1F9D Offset: 0x1F9D VA: 0x1F9D
+	private void Start() { }
+
+	// RVA: 0x1F9E Offset: 0x1F9E VA: 0x1F9E
+	private void Update() { }
+
+	// RVA: 0x1F9F Offset: 0x1F9F VA: 0x1F9F
+	public void .ctor() { }
+}
+
+// Namespace: PolygonArsenal
+public class PolygonSoundSpawn : MonoBehaviour // TypeDefIndex: 5274
+{
+	// Fields
+	public GameObject prefabSound; // 0x10
+	public bool destroyWhenDone; // 0x14
+	public bool soundPrefabIsChild; // 0x15
+	[Range(0,01, 10)]
+	public float pitchRandomMultiplier; // 0x18
+
+	// Methods
+
+	// RVA: 0x1FA0 Offset: 0x1FA0 VA: 0x1FA0
+	private void Start() { }
+
+	// RVA: 0x1FA1 Offset: 0x1FA1 VA: 0x1FA1
+	public void .ctor() { }
+}
+
+// Namespace: 
+private enum AutoBlink.Status // TypeDefIndex: 5275
+{
+	// Fields
+	public int value__; // 0x0
+	public const AutoBlink.Status Close = 0;
+	public const AutoBlink.Status HalfClose = 1;
+	public const AutoBlink.Status Open = 2;
+}
+
+// Namespace: 
+[CompilerGenerated]
+private sealed class AutoBlink.<RandomChange>d__22 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 5276
+{
+	// Fields
+	private int <>1__state; // 0x8
+	private object <>2__current; // 0xC
+	public AutoBlink <>4__this; // 0x10
+
+	// Properties
+	private object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	[DebuggerHidden]
+	// RVA: 0x1FAC Offset: 0x1FAC VA: 0x1FAC
+	public void .ctor(int <>1__state) { }
+
+	[DebuggerHidden]
+	// RVA: 0x1FAD Offset: 0x1FAD VA: 0x1FAD Slot: 5
+	private void System.IDisposable.Dispose() { }
+
+	// RVA: 0x1FAE Offset: 0x1FAE VA: 0x1FAE Slot: 6
+	private bool MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1FAF Offset: 0x1FAF VA: 0x1FAF Slot: 4
+	private object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1FB0 Offset: 0x1FB0 VA: 0x1FB0 Slot: 8
+	private void System.Collections.IEnumerator.Reset() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1FB1 Offset: 0x1FB1 VA: 0x1FB1 Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+// Namespace: UnityChan
+public class AutoBlink : MonoBehaviour // TypeDefIndex: 5277
+{
+	// Fields
+	public bool isActive; // 0x10
+	public SkinnedMeshRenderer ref_SMR_EYE_DEF; // 0x14
+	public SkinnedMeshRenderer ref_SMR_EL_DEF; // 0x18
+	public float ratio_Close; // 0x1C
+	public float ratio_HalfClose; // 0x20
+	[HideInInspector]
+	public float ratio_Open; // 0x24
+	private bool timerStarted; // 0x28
+	private bool isBlink; // 0x29
+	public float timeBlink; // 0x2C
+	private float timeRemining; // 0x30
+	public float threshold; // 0x34
+	public float interval; // 0x38
+	private AutoBlink.Status eyeStatus; // 0x3C
+
+	// Methods
+
+	// RVA: 0x1FA2 Offset: 0x1FA2 VA: 0x1FA2
+	private void Awake() { }
+
+	// RVA: 0x1FA3 Offset: 0x1FA3 VA: 0x1FA3
+	private void Start() { }
+
+	// RVA: 0x1FA4 Offset: 0x1FA4 VA: 0x1FA4
+	private void ResetTimer() { }
+
+	// RVA: 0x1FA5 Offset: 0x1FA5 VA: 0x1FA5
+	private void Update() { }
+
+	// RVA: 0x1FA6 Offset: 0x1FA6 VA: 0x1FA6
+	private void LateUpdate() { }
+
+	// RVA: 0x1FA7 Offset: 0x1FA7 VA: 0x1FA7
+	private void SetCloseEyes() { }
+
+	// RVA: 0x1FA8 Offset: 0x1FA8 VA: 0x1FA8
+	private void SetHalfCloseEyes() { }
+
+	// RVA: 0x1FA9 Offset: 0x1FA9 VA: 0x1FA9
+	private void SetOpenEyes() { }
+
+	[IteratorStateMachine(typeof(AutoBlink.<RandomChange>d__22))]
+	// RVA: 0x1FAA Offset: 0x1FAA VA: 0x1FAA
+	private IEnumerator RandomChange() { }
+
+	// RVA: 0x1FAB Offset: 0x1FAB VA: 0x1FAB
+	public void .ctor() { }
+}
+
+// Namespace: 
+[CompilerGenerated]
+private sealed class IdleChanger.<RandomChange>d__11 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 5278
+{
+	// Fields
+	private int <>1__state; // 0x8
+	private object <>2__current; // 0xC
+	public IdleChanger <>4__this; // 0x10
+
+	// Properties
+	private object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	[DebuggerHidden]
+	// RVA: 0x1FB7 Offset: 0x1FB7 VA: 0x1FB7
+	public void .ctor(int <>1__state) { }
+
+	[DebuggerHidden]
+	// RVA: 0x1FB8 Offset: 0x1FB8 VA: 0x1FB8 Slot: 5
+	private void System.IDisposable.Dispose() { }
+
+	// RVA: 0x1FB9 Offset: 0x1FB9 VA: 0x1FB9 Slot: 6
+	private bool MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1FBA Offset: 0x1FBA VA: 0x1FBA Slot: 4
+	private object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1FBB Offset: 0x1FBB VA: 0x1FBB Slot: 8
+	private void System.Collections.IEnumerator.Reset() { }
+
+	[DebuggerHidden]
+	// RVA: 0x1FBC Offset: 0x1FBC VA: 0x1FBC Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+// Namespace: UnityChan
+public class IdleChanger : MonoBehaviour // TypeDefIndex: 5279
+{
+	// Fields
+	private AnimatorStateInfo currentState; // 0x10
+	private AnimatorStateInfo previousState; // 0x34
+	public bool _random; // 0x58
+	public float _threshold; // 0x5C
+	public float _interval; // 0x60
+	public bool isGUI; // 0x64
+	public Animator UnityChanA; // 0x68
+	public Animator UnityChanB; // 0x6C
+
+	// Methods
+
+	// RVA: 0x1FB2 Offset: 0x1FB2 VA: 0x1FB2
+	private void Start() { }
+
+	// RVA: 0x1FB3 Offset: 0x1FB3 VA: 0x1FB3
+	private void Update() { }
+
+	// RVA: 0x1FB4 Offset: 0x1FB4 VA: 0x1FB4
+	private void OnGUI() { }
+
+	[IteratorStateMachine(typeof(IdleChanger.<RandomChange>d__11))]
+	// RVA: 0x1FB5 Offset: 0x1FB5 VA: 0x1FB5
+	private IEnumerator RandomChange() { }
+
+	// RVA: 0x1FB6 Offset: 0x1FB6 VA: 0x1FB6
+	public void .ctor() { }
+}
+
+// Namespace: BoingKit
+public class UFOController : MonoBehaviour // TypeDefIndex: 5280
+{
+	// Fields
+	public float LinearThrust; // 0x10
+	public float MaxLinearSpeed; // 0x14
+	public float LinearDrag; // 0x18
+	public float Tilt; // 0x1C
+	public float AngularThrust; // 0x20
+	public float MaxAngularSpeed; // 0x24
+	public float AngularDrag; // 0x28
+	[Range(0, 1)]
+	public float Hover; // 0x2C
+	public Transform Eyes; // 0x30
+	public float BlinkInterval; // 0x34
+	private float m_blinkTimer; // 0x38
+	private bool m_lastBlinkWasDouble; // 0x3C
+	private Vector3 m_eyeInitScale; // 0x40
+	private Vector3 m_eyeInitPositionLs; // 0x4C
+	private Vector3Spring m_eyeScaleSpring; // 0x58
+	private Vector3Spring m_eyePositionLsSpring; // 0x78
+	public Transform Motor; // 0x98
+	public float MotorBaseAngularSpeed; // 0x9C
+	public float MotorMaxAngularSpeed; // 0xA0
+	public ParticleSystem BubbleEmitter; // 0xA4
+	public float BubbleBaseEmissionRate; // 0xA8
+	public float BubbleMaxEmissionRate; // 0xAC
+	private Vector3 m_linearVelocity; // 0xB0
+	private float m_angularVelocity; // 0xBC
+	private float m_yawAngle; // 0xC0
+	private Vector3 m_hoverCenter; // 0xC4
+	private float m_hoverPhase; // 0xD0
+	private float m_motorAngle; // 0xD4
+
+	// Methods
+
+	// RVA: 0x1FBD Offset: 0x1FBD VA: 0x1FBD
+	private void Start() { }
+
+	// RVA: 0x1FBE Offset: 0x1FBE VA: 0x1FBE
+	private void OnEnable() { }
+
+	// RVA: 0x1FBF Offset: 0x1FBF VA: 0x1FBF
+	private void FixedUpdate() { }
+
+	// RVA: 0x1FC0 Offset: 0x1FC0 VA: 0x1FC0
+	public void .ctor() { }
+}
+
+// Namespace: BoingKit
+public class BoingBehavior : MonoBehaviour // TypeDefIndex: 5281
+{
+	// Fields
+	public bool TwoDDistanceCheck; // 0x10
+	public bool TwoDPositionInfluence; // 0x11
+	public bool TwoDRotationInfluence; // 0x12
+	public bool EnablePositionEffect; // 0x13
+	public bool EnableRotationEffect; // 0x14
+	public bool GlobalReactionUpVector; // 0x15
+	public BoingWork.Params Params; // 0x18
+	public SharedBoingParams SharedParams; // 0x138
+	internal bool PositionSpringDirty; // 0x13C
+	internal bool RotationSpringDirty; // 0x13D
+	internal Vector3 CachedPosition; // 0x140
+	internal Quaternion CachedRotation; // 0x14C
+	internal bool InitRebooted; // 0x15C
+
+	// Properties
+	public Vector3Spring PositionSpring { get; set; }
+	public QuaternionSpring RotationSpring { get; set; }
+
+	// Methods
+
+	// RVA: 0x1FC1 Offset: 0x1FC1 VA: 0x1FC1
+	public Vector3Spring get_PositionSpring() { }
+
+	// RVA: 0x1FC2 Offset: 0x1FC2 VA: 0x1FC2
+	public void set_PositionSpring(Vector3Spring value) { }
+
+	// RVA: 0x1FC3 Offset: 0x1FC3 VA: 0x1FC3
+	public QuaternionSpring get_RotationSpring() { }
+
+	// RVA: 0x1FC4 Offset: 0x1FC4 VA: 0x1FC4
+	public void set_RotationSpring(QuaternionSpring value) { }
+
+	// RVA: 0x1FC5 Offset: 0x1FC5 VA: 0x1FC5
+	public void .ctor() { }
+
+	// RVA: 0x1FC6 Offset: 0x1FC6 VA: 0x1FC6 Slot: 4
+	public virtual void Reboot() { }
+
+	// RVA: 0x1FC7 Offset: 0x1FC7 VA: 0x1FC7 Slot: 5
+	public virtual void OnEnable() { }
+
+	// RVA: 0x1FC8 Offset: 0x1FC8 VA: 0x1FC8
+	public void Start() { }
+
+	// RVA: 0x1FC9 Offset: 0x1FC9 VA: 0x1FC9
+	public void OnDisable() { }
+
+	// RVA: 0x1FCA Offset: 0x1FCA VA: 0x1FCA Slot: 6
+	protected virtual void Register() { }
+
+	// RVA: 0x1FCB Offset: 0x1FCB VA: 0x1FCB Slot: 7
+	protected virtual void Unregister() { }
+
+	// RVA: 0x1FCC Offset: 0x1FCC VA: 0x1FCC
+	public void UpdateFlags() { }
+
+	// RVA: 0x1FCD Offset: 0x1FCD VA: 0x1FCD Slot: 8
+	public virtual void PrepareExecute() { }
+
+	// RVA: 0x1FCE Offset: 0x1FCE VA: 0x1FCE
+	protected void PrepareExecute(bool accumulateEffectors) { }
+
+	// RVA: 0x19E9 Offset: 0x19E9 VA: 0x19E9
+	public void Execute(float dt) { }
+
+	// RVA: 0x1FCF Offset: 0x1FCF VA: 0x1FCF
+	public void PullResults() { }
+
+	// RVA: 0x1FD0 Offset: 0x1FD0 VA: 0x1FD0
+	public void GatherOutput(ref BoingWork.Output o) { }
+
+	// RVA: 0x196B Offset: 0x196B VA: 0x196B
+	private void PullResults(ref BoingWork.Params p) { }
+
+	// RVA: 0x1FD1 Offset: 0x1FD1 VA: 0x1FD1
+	public void Restore() { }
+}
+
+// Namespace: 
+public enum BoingBoneCollider.Type // TypeDefIndex: 5282
+{
+	// Fields
+	public int value__; // 0x0
+	public const BoingBoneCollider.Type Sphere = 0;
+	public const BoingBoneCollider.Type Capsule = 1;
+	public const BoingBoneCollider.Type Box = 2;
+}
+
+// Namespace: BoingKit
+public class BoingBoneCollider : MonoBehaviour // TypeDefIndex: 5283
+{
+	// Fields
+	public BoingBoneCollider.Type Shape; // 0x10
+	public float Radius; // 0x14
+	public float Height; // 0x18
+	public Vector3 Dimensions; // 0x1C
+
+	// Properties
+	public Bounds Bounds { get; }
+
+	// Methods
+
+	// RVA: 0x1FD2 Offset: 0x1FD2 VA: 0x1FD2
+	public Bounds get_Bounds() { }
+
+	// RVA: 0x1FD3 Offset: 0x1FD3 VA: 0x1FD3
+	public bool Collide(Vector3 boneCenter, float boneRadius, out Vector3 push) { }
+
+	// RVA: 0x1FD4 Offset: 0x1FD4 VA: 0x1FD4
+	public void OnValidate() { }
+
+	// RVA: 0x1FD5 Offset: 0x1FD5 VA: 0x1FD5
+	public void OnDrawGizmos() { }
+
+	// RVA: 0x1FD6 Offset: 0x1FD6 VA: 0x1FD6
+	public void DrawGizmos() { }
+
+	// RVA: 0x1FD7 Offset: 0x1FD7 VA: 0x1FD7
+	public void .ctor() { }
+}
+
+// Namespace: 
+[Serializable]
+public class BoingBones.Bone // TypeDefIndex: 5284
+{
+	// Fields
+	internal BoingWork.Params.InstanceData Instance; // 0x8
+	internal Transform Transform; // 0xC8
+	internal Vector3 ScaleWs; // 0xCC
+	internal Vector3 CachedScaleLs; // 0xD8
+	internal Vector3 BlendedPositionWs; // 0xE4
+	internal Vector3 BlendedScaleLs; // 0xF0
+	internal Vector3 CachedPositionWs; // 0xFC
+	internal Vector3 CachedPositionLs; // 0x108
+	internal Bounds Bounds; // 0x114
+	internal Quaternion RotationInverseWs; // 0x12C
+	internal Quaternion SpringRotationWs; // 0x13C
+	internal Quaternion SpringRotationInverseWs; // 0x14C
+	internal Quaternion CachedRotationWs; // 0x15C
+	internal Quaternion CachedRotationLs; // 0x16C
+	internal Quaternion BlendedRotationWs; // 0x17C
+	internal Quaternion RotationBackPropDeltaPs; // 0x18C
+	internal int ParentIndex; // 0x19C
+	internal int[] ChildIndices; // 0x1A0
+	internal float LengthFromRoot; // 0x1A4
+	internal float AnimationBlend; // 0x1A8
+	internal float LengthStiffness; // 0x1AC
+	internal float PoseStiffness; // 0x1B0
+	internal float BendAngleCap; // 0x1B4
+	internal float CollisionRadius; // 0x1B8
+	internal float SquashAndStretch; // 0x1BC
+
+	// Methods
+
+	// RVA: 0x1FE3 Offset: 0x1FE3 VA: 0x1FE3
+	internal void UpdateBounds() { }
+
+	// RVA: 0x1FE4 Offset: 0x1FE4 VA: 0x1FE4
+	internal void .ctor(Transform transform, int iParent, float lengthFromRoot) { }
+}
+
+// Namespace: 
+public enum BoingBones.Chain.CurveType // TypeDefIndex: 5285
+{
+	// Fields
+	public int value__; // 0x0
+	public const BoingBones.Chain.CurveType ConstantOne = 0;
+	public const BoingBones.Chain.CurveType ConstantHalf = 1;
+	public const BoingBones.Chain.CurveType ConstantZero = 2;
+	public const BoingBones.Chain.CurveType RootOneTailHalf = 3;
+	public const BoingBones.Chain.CurveType RootOneTailZero = 4;
+	public const BoingBones.Chain.CurveType RootHalfTailOne = 5;
+	public const BoingBones.Chain.CurveType RootZeroTailOne = 6;
+	public const BoingBones.Chain.CurveType Custom = 7;
+}
+
+// Namespace: 
+[Serializable]
+public class BoingBones.Chain // TypeDefIndex: 5286
+{
+	// Fields
+	[Tooltip("Root Transform object from which to build a chain (or tree if a bone has multiple children) of bouncy boing bones.")]
+	public Transform Root; // 0x8
+	[Tooltip("List of Transform objects to exclude from chain building.")]
+	public Transform[] Exclusion; // 0xC
+	[Tooltip("Enable to allow reaction to boing effectors.")]
+	public bool EffectorReaction; // 0x10
+	[Tooltip("Enable to allow root Transform object to be sprung around as well. Otherwise, no effects will be applied to the root Transform object.")]
+	public bool LooseRoot; // 0x11
+	[Tooltip("Assign a SharedParamsOverride asset to override the parameters for this chain. Useful for chains using different parameters than that of the BoingBones component.")]
+	public SharedBoingParams ParamsOverride; // 0x14
+	[ConditionalField(null, null, null, null, null, null, null, Label = "Animation Blend", Tooltip = "Animation blend determines each bone's final transform between the original raw transform and its corresponding boing bone. 1.0 means 100% contribution from raw (or animated) transform. 0.0 means 100% contribution from boing bone.
+
+Each curve type provides a type of mapping for each bone's percentage down the chain (0.0 at root & 1.0 at maximum chain length) to the bone's animation blend:
+
+ - Constant One: 1.0 all the way.
+ - Constant Half: 0.5 all the way.
+ - Constant Zero: 0.0 all the way.
+ - Root One Tail Half: 1.0 at 0% chain length and 0.5 at 100% chain length.
+ - Root One Tail Zero: 1.0 at 0% chain length and 0.0 at 100% chain length.
+ - Root Half Tail One: 0.5 at 0% chain length and 1.0 at 100% chain length.
+ - Root Zero Tail One: 0.0 at 0% chain length and 1.0 at 100% chain length.
+ - Custom: Custom curve.")]
+	public BoingBones.Chain.CurveType AnimationBlendCurveType; // 0x18
+	[ConditionalField("AnimationBlendCurveType", 7, null, null, null, null, null, Label = "  Custom Curve")]
+	public AnimationCurve AnimationBlendCustomCurve; // 0x1C
+	[ConditionalField(null, null, null, null, null, null, null, Label = "Length Stiffness", Tooltip = "Length stiffness determines how much each target bone (target transform each boing bone is sprung towards) tries to maintain original distance from its parent. 1.0 means 100% distance maintenance. 0.0 means 0% distance maintenance.
+
+Each curve type provides a type of mapping for each bone's percentage down the chain (0.0 at root & 1.0 at maximum chain length) to the bone's length stiffness:
+
+ - Constant One: 1.0 all the way.
+ - Constant Half: 0.5 all the way.
+ - Constant Zero: 0.0 all the way.
+ - Root One Tail Half: 1.0 at 0% chain length and 0.5 at 100% chain length.
+ - Root One Tail Zero: 1.0 at 0% chain length and 0.0 at 100% chain length.
+ - Root Half Tail One: 0.5 at 0% chain length and 1.0 at 100% chain length.
+ - Root Zero Tail One: 0.0 at 0% chain length and 1.0 at 100% chain length.
+ - Custom: Custom curve.")]
+	public BoingBones.Chain.CurveType LengthStiffnessCurveType; // 0x20
+	[ConditionalField("LengthStiffnessCurveType", 7, null, null, null, null, null, Label = "  Custom Curve")]
+	public AnimationCurve LengthStiffnessCustomCurve; // 0x24
+	[ConditionalField(null, null, null, null, null, null, null, Label = "Pose Stiffness", Tooltip = "Pose stiffness determines how much each target bone (target transform each boing bone is sprung towards) tries to maintain original transform. 1.0 means 100% original transform maintenance. 0.0 means 0% original transform maintenance.
+
+Each curve type provides a type of mapping for each bone's percentage down the chain (0.0 at root & 1.0 at maximum chain length) to the bone's pose stiffness:
+
+ - Constant One: 1.0 all the way.
+ - Constant Half: 0.5 all the way.
+ - Constant Zero: 0.0 all the way.
+ - Root One Tail Half: 1.0 at 0% chain length and 0.5 at 100% chain length.
+ - Root One Tail Zero: 1.0 at 0% chain length and 0.0 at 100% chain length.
+ - Root Half Tail One: 0.5 at 0% chain length and 1.0 at 100% chain length.
+ - Root Zero Tail One: 0.0 at 0% chain length and 1.0 at 100% chain length.
+ - Custom: Custom curve.")]
+	public BoingBones.Chain.CurveType PoseStiffnessCurveType; // 0x28
+	[ConditionalField("PoseStiffnessCurveType", 7, null, null, null, null, null, Label = "  Custom Curve")]
+	public AnimationCurve PoseStiffnessCustomCurve; // 0x2C
+	[ConditionalField(null, null, null, null, null, null, null, Label = "Bend Angle Cap", Tooltip = "Maximum bone bend angle cap.", Min = 0, Max = 180)]
+	public float MaxBendAngleCap; // 0x30
+	[ConditionalField(null, null, null, null, null, null, null, Label = "  Curve Type", Tooltip = "Percentage(0.0 = 0 %; 1.0 = 100 %) of maximum bone bend angle cap.Bend angle cap limits how much each bone can bend relative to the root (in degrees). 1.0 means 100% maximum bend angle cap. 0.0 means 0% maximum bend angle cap.
+
+Each curve type provides a type of mapping for each bone's percentage down the chain (0.0 at root & 1.0 at maximum chain length) to the bone's pose stiffness:
+
+ - Constant One: 1.0 all the way.
+ - Constant Half: 0.5 all the way.
+ - Constant Zero: 0.0 all the way.
+ - Root One Tail Half: 1.0 at 0% chain length and 0.5 at 100% chain length.
+ - Root One Tail Zero: 1.0 at 0% chain length and 0.0 at 100% chain length.
+ - Root Half Tail One: 0.5 at 0% chain length and 1.0 at 100% chain length.
+ - Root Zero Tail One: 0.0 at 0% chain length and 1.0 at 100% chain length.
+ - Custom: Custom curve.")]
+	public BoingBones.Chain.CurveType BendAngleCapCurveType; // 0x34
+	[ConditionalField("BendAngleCapCurveType", 7, null, null, null, null, null, Label = "    Custom Curve")]
+	public AnimationCurve BendAngleCapCustomCurve; // 0x38
+	[ConditionalField(null, null, null, null, null, null, null, Label = "Collision Radius", Tooltip = "Maximum bone collision radius.")]
+	public float MaxCollisionRadius; // 0x3C
+	[ConditionalField(null, null, null, null, null, null, null, Label = "  Curve Type", Tooltip = "Percentage (0.0 = 0%; 1.0 = 100%) of maximum bone collision radius.
+
+Each curve type provides a type of mapping for each bone's percentage down the chain (0.0 at root & 1.0 at maximum chain length) to the bone's collision radius:
+
+ - Constant One: 1.0 all the way.
+ - Constant Half: 0.5 all the way.
+ - Constant Zero: 0.0 all the way.
+ - Root One Tail Half: 1.0 at 0% chain length and 0.5 at 100% chain length.
+ - Root One Tail Zero: 1.0 at 0% chain length and 0.0 at 100% chain length.
+ - Root Half Tail One: 0.5 at 0% chain length and 1.0 at 100% chain length.
+ - Root Zero Tail One: 0.0 at 0% chain length and 1.0 at 100% chain length.
+ - Custom: Custom curve.")]
+	public BoingBones.Chain.CurveType CollisionRadiusCurveType; // 0x40
+	[ConditionalField("CollisionRadiusCurveType", 7, null, null, null, null, null, Label = "    Custom Curve")]
+	public AnimationCurve CollisionRadiusCustomCurve; // 0x44
+	[ConditionalField(null, null, null, null, null, null, null, Label = "Boing Kit Collision", Tooltip = "Enable to allow this chain to collide with Boing Kit's own implementation of lightweight colliders")]
+	public bool EnableBoingKitCollision; // 0x48
+	[ConditionalField(null, null, null, null, null, null, null, Label = "Unity Collision", Tooltip = "Enable to allow this chain to collide with Unity colliders.")]
+	public bool EnableUnityCollision; // 0x49
+	[ConditionalField(null, null, null, null, null, null, null, Label = "Inter-Chain Collision", Tooltip = "Enable to allow this chain to collide with other chain (under the same BoingBones component) with inter-chain collision enabled.")]
+	public bool EnableInterChainCollision; // 0x4A
+	public Vector3 Gravity; // 0x4C
+	internal Bounds Bounds; // 0x58
+	[ConditionalField(null, null, null, null, null, null, null, Label = "Squash & Stretch", Tooltip = "Percentage (0.0 = 0%; 1.0 = 100%) of each bone's squash & stretch effect. Squash & stretch is the effect of volume preservation by scaling bones based on how compressed or stretched the distances between bones become.
+
+Each curve type provides a type of mapping for each bone's percentage down the chain (0.0 at root & 1.0 at maximum chain length) to the bone's squash & stretch effect amount:
+
+ - Constant One: 1.0 all the way.
+ - Constant Half: 0.5 all the way.
+ - Constant Zero: 0.0 all the way.
+ - Root One Tail Half: 1.0 at 0% chain length and 0.5 at 100% chain length.
+ - Root One Tail Zero: 1.0 at 0% chain length and 0.0 at 100% chain length.
+ - Root Half Tail One: 0.5 at 0% chain length and 1.0 at 100% chain length.
+ - Root Zero Tail One: 0.0 at 0% chain length and 1.0 at 100% chain length.
+ - Custom: Custom curve.")]
+	public BoingBones.Chain.CurveType SquashAndStretchCurveType; // 0x70
+	[ConditionalField("SquashAndStretchCurveType", 7, null, null, null, null, null, Label = "  Custom Curve")]
+	public AnimationCurve SquashAndStretchCustomCurve; // 0x74
+	[ConditionalField(null, null, null, null, null, null, null, Label = "  Max Squash", Tooltip = "Maximum squash amount. For example, 2.0 means a maximum scale of 200% when squashed.", Min = 1, Max = 5)]
+	public float MaxSquash; // 0x78
+	[ConditionalField(null, null, null, null, null, null, null, Label = "  Max Stretch", Tooltip = "Maximum stretch amount. For example, 2.0 means a minimum scale of 50% when stretched (200% stretched).", Min = 1, Max = 5)]
+	public float MaxStretch; // 0x7C
+	internal Transform m_scannedRoot; // 0x80
+	internal Transform[] m_scannedExclusion; // 0x84
+	internal float MaxLengthFromRoot; // 0x88
+
+	// Methods
+
+	// RVA: 0x1FE5 Offset: 0x1FE5 VA: 0x1FE5
+	public static float EvaluateCurve(BoingBones.Chain.CurveType type, float t, AnimationCurve curve) { }
+
+	// RVA: 0x1FE6 Offset: 0x1FE6 VA: 0x1FE6
+	public void .ctor() { }
+}
+
+// Namespace: 
+private class BoingBones.RescanEntry // TypeDefIndex: 5287
+{
+	// Fields
+	internal Transform Transform; // 0x8
+	internal int ParentIndex; // 0xC
+	internal float LengthFromRoot; // 0x10
+
+	// Methods
+
+	// RVA: 0x1FE7 Offset: 0x1FE7 VA: 0x1FE7
+	internal void .ctor(Transform transform, int iParent, float lengthFromRoot) { }
+}
+
+// Namespace: BoingKit
+public class BoingBones : BoingReactor // TypeDefIndex: 5288
+{
+	// Fields
+	[SerializeField]
+	internal BoingBones.Bone[][] BoneData; // 0x160
+	public BoingBones.Chain[] BoneChains; // 0x164
+	[Range(0,1, 20)]
+	public float MaxCollisionResolutionSpeed; // 0x168
+	public BoingBoneCollider[] BoingColliders; // 0x16C
+	public Collider[] UnityColliders; // 0x170
+	public bool DebugDrawRawBones; // 0x174
+	public bool DebugDrawTargetBones; // 0x175
+	public bool DebugDrawBoingBones; // 0x176
+	public bool DebugDrawFinalBones; // 0x177
+	public bool DebugDrawColliders; // 0x178
+	public bool DebugDrawChainBounds; // 0x179
+	public bool DebugDrawBoneNames; // 0x17A
+	public bool DebugDrawLengthFromRoot; // 0x17B
+	private float m_minScale; // 0x17C
+
+	// Properties
+	internal float MinScale { get; }
+
+	// Methods
+
+	// RVA: 0x1FD8 Offset: 0x1FD8 VA: 0x1FD8 Slot: 6
+	protected override void Register() { }
+
+	// RVA: 0x1FD9 Offset: 0x1FD9 VA: 0x1FD9 Slot: 7
+	protected override void Unregister() { }
+
+	// RVA: 0x1FDA Offset: 0x1FDA VA: 0x1FDA
+	public void OnValidate() { }
+
+	// RVA: 0x1FDB Offset: 0x1FDB VA: 0x1FDB Slot: 5
+	public override void OnEnable() { }
+
+	// RVA: 0x1FDC Offset: 0x1FDC VA: 0x1FDC
+	public void RescanBoneChains() { }
+
+	// RVA: 0x1FDD Offset: 0x1FDD VA: 0x1FDD
+	private void UpdateCollisionRadius() { }
+
+	// RVA: 0x1FDE Offset: 0x1FDE VA: 0x1FDE Slot: 4
+	public override void Reboot() { }
+
+	// RVA: 0x1FDF Offset: 0x1FDF VA: 0x1FDF
+	public void Reboot(int iChain) { }
+
+	// RVA: 0x1FE0 Offset: 0x1FE0 VA: 0x1FE0
+	internal float get_MinScale() { }
+
+	// RVA: 0x1FE1 Offset: 0x1FE1 VA: 0x1FE1 Slot: 8
+	public override void PrepareExecute() { }
+
+	// RVA: 0x19E3 Offset: 0x19E3 VA: 0x19E3
+	public void AccumulateTarget(ref BoingEffector.Params effector) { }
+
+	// RVA: 0x19E4 Offset: 0x19E4 VA: 0x19E4
+	public void EndAccumulateTargets() { }
+
+	// RVA: 0x1976 Offset: 0x1976 VA: 0x1976
+	public void Restore() { }
+
+	// RVA: 0x1FE2 Offset: 0x1FE2 VA: 0x1FE2
+	public void .ctor() { }
+}
+
+// Namespace: 
+public struct BoingEffector.Params // TypeDefIndex: 5289
+{
+	// Fields
+	public static readonly int Stride; // 0x0
+	public Vector3 PrevPosition; // 0x0
+	private float m_padding0; // 0xC
+	public Vector3 CurrPosition; // 0x10
+	private float m_padding1; // 0x1C
+	public Vector3 LinearVelocityDir; // 0x20
+	private float m_padding2; // 0x2C
+	public float Radius; // 0x30
+	public float FullEffectRadius; // 0x34
+	public float MoveDistance; // 0x38
+	public float LinearImpulse; // 0x3C
+	public float RotateAngle; // 0x40
+	public float AngularImpulse; // 0x44
+	public Bits32 Bits; // 0x48
+	private int m_padding3; // 0x4C
+
+	// Methods
+
+	// RVA: 0x1966 Offset: 0x1966 VA: 0x1966
+	public void .ctor(BoingEffector effector) { }
+
+	// RVA: 0x19DD Offset: 0x19DD VA: 0x19DD
+	public void Fill(BoingEffector effector) { }
+
+	// RVA: 0x1FEF Offset: 0x1FEF VA: 0x1FEF
+	private void SuppressWarnings() { }
+
+	// RVA: 0x1FF0 Offset: 0x1FF0 VA: 0x1FF0
+	private static void .cctor() { }
+}
+
+// Namespace: BoingKit
+public class BoingEffector : MonoBehaviour // TypeDefIndex: 5290
+{
+	// Fields
+	[Range(0, 20)]
+	[Tooltip("Maximum radius of influence.")]
+	[Header("Metrics")]
+	public float Radius; // 0x10
+	[Range(0, 1)]
+	[Tooltip("Fraction of Radius past which influence begins decaying gradually to zero exactly at Radius.
+
+e.g. With a Radius of 10.0 and FullEffectRadiusRatio of 0.5, reactors within distance of 5.0 will be fully influenced, reactors at distance of 7.5 will experience 50% influence, and reactors past distance of 10.0 will not be influenced at all.")]
+	public float FullEffectRadiusRatio; // 0x14
+	[Header("Dynamics")]
+	[Range(0, 100)]
+	[Tooltip("Speed of this effector at which impulse effects will be at maximum strength.
+
+e.g. With a MaxImpulseSpeed of 10.0 and an effector traveling at speed of 4.0, impulse effects will be at 40% maximum strength.")]
+	public float MaxImpulseSpeed; // 0x18
+	[Tooltip("This affects impulse-related effects.
+
+If checked, continuous motion will be simulated between frames. This means even if an effector "teleports" by moving a huge distance between frames, the effector will still affect all reactors caught on the effector's path in between frames, not just the reactors around the effector's discrete positions at different frames.")]
+	public bool ContinuousMotion; // 0x1C
+	[Tooltip("Distance to push away reactors at maximum influence.
+
+e.g. With a MoveDistance of 2.0, a Radius of 10.0, a FullEffectRadiusRatio of 0.5, and a reactor at distance of 7.5 away from effector, the reactor will be pushed away to 50% of maximum influence, i.e. 50% of MoveDistance, which is a distance of 1.0 away from the effector.")]
+	[Range(-10, 10)]
+	[Header("Position Effect")]
+	public float MoveDistance; // 0x20
+	[Tooltip("Under maximum impulse influence (within distance of Radius * FullEffectRadiusRatio and with effector moving at speed faster or equal to MaxImpulaseSpeed), a reactor's movement speed will be maintained to be at least as fast as LinearImpulse (unit: distance per second) in the direction of effector's movement direction.
+
+e.g. With a LinearImpulse of 2.0, a Radius of 10.0, a FullEffectRadiusRatio of 0.5, and a reactor at distance of 7.5 away from effector, the reactor's movement speed in the direction of effector's movement direction will be maintained to be at least 50% of LinearImpulse, which is 1.0 per second.")]
+	[Range(-200, 200)]
+	public float LinearImpulse; // 0x24
+	[Header("Rotation Effect")]
+	[Tooltip("Angle (in degrees) to rotate reactors at maximum influence. The rotation will point reactors' up vectors (defined individually in the reactor component) away from the effector.
+
+e.g. With a RotationAngle of 20.0, a Radius of 10.0, a FullEffectRadiusRatio of 0.5, and a reactor at distance of 7.5 away from effector, the reactor will be rotated to 50% of maximum influence, i.e. 50% of RotationAngle, which is 10 degrees.")]
+	[Range(-180, 180)]
+	public float RotationAngle; // 0x28
+	[Range(-2000, 2000)]
+	[Tooltip("Under maximum impulse influence (within distance of Radius * FullEffectRadiusRatio and with effector moving at speed faster or equal to MaxImpulaseSpeed), a reactor's rotation speed will be maintained to be at least as fast as AngularImpulse (unit: degrees per second) in the direction of effector's movement direction, i.e. the reactor's up vector will be pulled in the direction of effector's movement direction.
+
+e.g. With a AngularImpulse of 20.0, a Radius of 10.0, a FullEffectRadiusRatio of 0.5, and a reactor at distance of 7.5 away from effector, the reactor's rotation speed in the direction of effector's movement direction will be maintained to be at least 50% of AngularImpulse, which is 10.0 degrees per second.")]
+	public float AngularImpulse; // 0x2C
+	[Header("Debug")]
+	[Tooltip("If checked, gizmos of reactor fields affected by this effector will be drawn.")]
+	public bool DrawAffectedReactorFieldGizmos; // 0x30
+	private Vector3 m_currPosition; // 0x34
+	private Vector3 m_prevPosition; // 0x40
+	private Vector3 m_linearVelocity; // 0x4C
+
+	// Properties
+	public Vector3 LinearVelocity { get; }
+	public float LinearSpeed { get; }
+
+	// Methods
+
+	// RVA: 0x1FE8 Offset: 0x1FE8 VA: 0x1FE8
+	public Vector3 get_LinearVelocity() { }
+
+	// RVA: 0x1FE9 Offset: 0x1FE9 VA: 0x1FE9
+	public float get_LinearSpeed() { }
+
+	// RVA: 0x1FEA Offset: 0x1FEA VA: 0x1FEA
+	public void OnEnable() { }
+
+	// RVA: 0x1FEB Offset: 0x1FEB VA: 0x1FEB
+	public void OnDisable() { }
+
+	// RVA: 0x1FEC Offset: 0x1FEC VA: 0x1FEC
+	public void Update() { }
+
+	// RVA: 0x1FED Offset: 0x1FED VA: 0x1FED
+	public void OnDrawGizmosSelected() { }
+
+	// RVA: 0x1FEE Offset: 0x1FEE VA: 0x1FEE
+	public void .ctor() { }
+}
+
+// Namespace: BoingKit
+public static class BoingKit // TypeDefIndex: 5291
+{
+	// Fields
+	public static readonly int MajorVersion; // 0x0
+	public static readonly int MinorVersion; // 0x4
+	public static readonly int Revision; // 0x8
+
+	// Properties
+	public static string Version { get; }
+
+	// Methods
+
+	// RVA: 0x1FF1 Offset: 0x1FF1 VA: 0x1FF1
+	public static string get_Version() { }
+
+	// RVA: 0x1FF2 Offset: 0x1FF2 VA: 0x1FF2
+	private static void .cctor() { }
+}
+
+// Namespace: 
+public sealed class BoingManager.BehaviorRegisterDelegate : MulticastDelegate // TypeDefIndex: 5292
+{
+	// Methods
+
+	// RVA: 0x202A Offset: 0x202A VA: 0x202A
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x202B Offset: 0x202B VA: 0x202B Slot: 12
+	public virtual void Invoke(BoingBehavior behavior) { }
+
+	// RVA: 0x202C Offset: 0x202C VA: 0x202C Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingBehavior behavior, AsyncCallback callback, object object) { }
+
+	// RVA: 0x202D Offset: 0x202D VA: 0x202D Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.BehaviorUnregisterDelegate : MulticastDelegate // TypeDefIndex: 5293
+{
+	// Methods
+
+	// RVA: 0x202E Offset: 0x202E VA: 0x202E
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x202F Offset: 0x202F VA: 0x202F Slot: 12
+	public virtual void Invoke(BoingBehavior behavior) { }
+
+	// RVA: 0x2030 Offset: 0x2030 VA: 0x2030 Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingBehavior behavior, AsyncCallback callback, object object) { }
+
+	// RVA: 0x2031 Offset: 0x2031 VA: 0x2031 Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.EffectorRegisterDelegate : MulticastDelegate // TypeDefIndex: 5294
+{
+	// Methods
+
+	// RVA: 0x2032 Offset: 0x2032 VA: 0x2032
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x2033 Offset: 0x2033 VA: 0x2033 Slot: 12
+	public virtual void Invoke(BoingEffector effector) { }
+
+	// RVA: 0x2034 Offset: 0x2034 VA: 0x2034 Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingEffector effector, AsyncCallback callback, object object) { }
+
+	// RVA: 0x2035 Offset: 0x2035 VA: 0x2035 Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.EffectorUnregisterDelegate : MulticastDelegate // TypeDefIndex: 5295
+{
+	// Methods
+
+	// RVA: 0x2036 Offset: 0x2036 VA: 0x2036
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x2037 Offset: 0x2037 VA: 0x2037 Slot: 12
+	public virtual void Invoke(BoingEffector effector) { }
+
+	// RVA: 0x2038 Offset: 0x2038 VA: 0x2038 Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingEffector effector, AsyncCallback callback, object object) { }
+
+	// RVA: 0x2039 Offset: 0x2039 VA: 0x2039 Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.ReactorRegisterDelegate : MulticastDelegate // TypeDefIndex: 5296
+{
+	// Methods
+
+	// RVA: 0x203A Offset: 0x203A VA: 0x203A
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x203B Offset: 0x203B VA: 0x203B Slot: 12
+	public virtual void Invoke(BoingReactor reactor) { }
+
+	// RVA: 0x203C Offset: 0x203C VA: 0x203C Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingReactor reactor, AsyncCallback callback, object object) { }
+
+	// RVA: 0x203D Offset: 0x203D VA: 0x203D Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.ReactorUnregisterDelegate : MulticastDelegate // TypeDefIndex: 5297
+{
+	// Methods
+
+	// RVA: 0x203E Offset: 0x203E VA: 0x203E
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x203F Offset: 0x203F VA: 0x203F Slot: 12
+	public virtual void Invoke(BoingReactor reactor) { }
+
+	// RVA: 0x2040 Offset: 0x2040 VA: 0x2040 Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingReactor reactor, AsyncCallback callback, object object) { }
+
+	// RVA: 0x2041 Offset: 0x2041 VA: 0x2041 Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.ReactorFieldRegisterDelegate : MulticastDelegate // TypeDefIndex: 5298
+{
+	// Methods
+
+	// RVA: 0x2042 Offset: 0x2042 VA: 0x2042
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x2043 Offset: 0x2043 VA: 0x2043 Slot: 12
+	public virtual void Invoke(BoingReactorField field) { }
+
+	// RVA: 0x2044 Offset: 0x2044 VA: 0x2044 Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingReactorField field, AsyncCallback callback, object object) { }
+
+	// RVA: 0x2045 Offset: 0x2045 VA: 0x2045 Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.ReactorFieldUnregisterDelegate : MulticastDelegate // TypeDefIndex: 5299
+{
+	// Methods
+
+	// RVA: 0x2046 Offset: 0x2046 VA: 0x2046
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x2047 Offset: 0x2047 VA: 0x2047 Slot: 12
+	public virtual void Invoke(BoingReactorField field) { }
+
+	// RVA: 0x2048 Offset: 0x2048 VA: 0x2048 Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingReactorField field, AsyncCallback callback, object object) { }
+
+	// RVA: 0x2049 Offset: 0x2049 VA: 0x2049 Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.ReactorFieldCPUSamplerRegisterDelegate : MulticastDelegate // TypeDefIndex: 5300
+{
+	// Methods
+
+	// RVA: 0x204A Offset: 0x204A VA: 0x204A
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x204B Offset: 0x204B VA: 0x204B Slot: 12
+	public virtual void Invoke(BoingReactorFieldCPUSampler sampler) { }
+
+	// RVA: 0x204C Offset: 0x204C VA: 0x204C Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingReactorFieldCPUSampler sampler, AsyncCallback callback, object object) { }
+
+	// RVA: 0x204D Offset: 0x204D VA: 0x204D Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.ReactorFieldCPUSamplerUnregisterDelegate : MulticastDelegate // TypeDefIndex: 5301
+{
+	// Methods
+
+	// RVA: 0x204E Offset: 0x204E VA: 0x204E
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x204F Offset: 0x204F VA: 0x204F Slot: 12
+	public virtual void Invoke(BoingReactorFieldCPUSampler sampler) { }
+
+	// RVA: 0x2050 Offset: 0x2050 VA: 0x2050 Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingReactorFieldCPUSampler sampler, AsyncCallback callback, object object) { }
+
+	// RVA: 0x2051 Offset: 0x2051 VA: 0x2051 Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.ReactorFieldGPUSamplerRegisterDelegate : MulticastDelegate // TypeDefIndex: 5302
+{
+	// Methods
+
+	// RVA: 0x2052 Offset: 0x2052 VA: 0x2052
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x2053 Offset: 0x2053 VA: 0x2053 Slot: 12
+	public virtual void Invoke(BoingReactorFieldGPUSampler sampler) { }
+
+	// RVA: 0x2054 Offset: 0x2054 VA: 0x2054 Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingReactorFieldGPUSampler sampler, AsyncCallback callback, object object) { }
+
+	// RVA: 0x2055 Offset: 0x2055 VA: 0x2055 Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.ReactorFieldGPUSamplerUnregisterDelegate : MulticastDelegate // TypeDefIndex: 5303
+{
+	// Methods
+
+	// RVA: 0x2056 Offset: 0x2056 VA: 0x2056
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x2057 Offset: 0x2057 VA: 0x2057 Slot: 12
+	public virtual void Invoke(BoingReactorFieldGPUSampler sampler) { }
+
+	// RVA: 0x2058 Offset: 0x2058 VA: 0x2058 Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingReactorFieldGPUSampler sampler, AsyncCallback callback, object object) { }
+
+	// RVA: 0x2059 Offset: 0x2059 VA: 0x2059 Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.BonesRegisterDelegate : MulticastDelegate // TypeDefIndex: 5304
+{
+	// Methods
+
+	// RVA: 0x205A Offset: 0x205A VA: 0x205A
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x205B Offset: 0x205B VA: 0x205B Slot: 12
+	public virtual void Invoke(BoingBones bones) { }
+
+	// RVA: 0x205C Offset: 0x205C VA: 0x205C Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingBones bones, AsyncCallback callback, object object) { }
+
+	// RVA: 0x205D Offset: 0x205D VA: 0x205D Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+public sealed class BoingManager.BonesUnregisterDelegate : MulticastDelegate // TypeDefIndex: 5305
+{
+	// Methods
+
+	// RVA: 0x205E Offset: 0x205E VA: 0x205E
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x205F Offset: 0x205F VA: 0x205F Slot: 12
+	public virtual void Invoke(BoingBones bones) { }
+
+	// RVA: 0x2060 Offset: 0x2060 VA: 0x2060 Slot: 13
+	public virtual IAsyncResult BeginInvoke(BoingBones bones, AsyncCallback callback, object object) { }
+
+	// RVA: 0x2061 Offset: 0x2061 VA: 0x2061 Slot: 14
+	public virtual void EndInvoke(IAsyncResult result) { }
+}
+
+// Namespace: 
+private enum BoingManager.NextRenderCallback // TypeDefIndex: 5306
+{
+	// Fields
+	public int value__; // 0x0
+	public const BoingManager.NextRenderCallback PreRender = 0;
+	public const BoingManager.NextRenderCallback PostRender = 1;
+}
+
+// Namespace: BoingKit
+public static class BoingManager // TypeDefIndex: 5307
+{
+	// Fields
+	public static BoingManager.BehaviorRegisterDelegate OnBehaviorRegister; // 0x0
+	public static BoingManager.BehaviorUnregisterDelegate OnBehaviorUnregister; // 0x4
+	public static BoingManager.EffectorRegisterDelegate OnEffectorRegister; // 0x8
+	public static BoingManager.EffectorUnregisterDelegate OnEffectorUnregister; // 0xC
+	public static BoingManager.ReactorRegisterDelegate OnReactorRegister; // 0x10
+	public static BoingManager.ReactorUnregisterDelegate OnReactorUnregister; // 0x14
+	public static BoingManager.ReactorFieldRegisterDelegate OnReactorFieldRegister; // 0x18
+	public static BoingManager.ReactorFieldUnregisterDelegate OnReactorFieldUnregister; // 0x1C
+	public static BoingManager.ReactorFieldCPUSamplerRegisterDelegate OnReactorFieldCPUSamplerRegister; // 0x20
+	public static BoingManager.ReactorFieldCPUSamplerUnregisterDelegate OnReactorFieldCPUSamplerUnregister; // 0x24
+	public static BoingManager.ReactorFieldGPUSamplerRegisterDelegate OnReactorFieldGPUSamplerRegister; // 0x28
+	public static BoingManager.ReactorFieldGPUSamplerUnregisterDelegate OnFieldGPUSamplerUnregister; // 0x2C
+	public static BoingManager.BonesRegisterDelegate OnBonesRegister; // 0x30
+	public static BoingManager.BonesUnregisterDelegate OnBonesUnregister; // 0x34
+	private static float s_fixedUpdateTimer; // 0x38
+	private static float s_fixedUpdateInterpolationT; // 0x3C
+	private static float s_fixedDeltaTime; // 0x40
+	private static int s_numFixedUpdateIterations; // 0x44
+	private static readonly int kMaxFixedTimeSteps; // 0x48
+	private static Dictionary<int, BoingBehavior> s_behaviorMap; // 0x4C
+	private static Dictionary<int, BoingEffector> s_effectorMap; // 0x50
+	private static Dictionary<int, BoingReactor> s_reactorMap; // 0x54
+	private static Dictionary<int, BoingReactorField> s_fieldMap; // 0x58
+	private static Dictionary<int, BoingReactorFieldCPUSampler> s_cpuSamplerMap; // 0x5C
+	private static Dictionary<int, BoingReactorFieldGPUSampler> s_gpuSamplerMap; // 0x60
+	private static Dictionary<int, BoingBones> s_bonesMap; // 0x64
+	private static readonly int kEffectorParamsIncrement; // 0x68
+	private static List<BoingEffector.Params> s_effectorParamsList; // 0x6C
+	private static BoingEffector.Params[] s_aEffectorParams; // 0x70
+	private static ComputeBuffer s_effectorParamsBuffer; // 0x74
+	private static Dictionary<int, int> s_effectorParamsIndexMap; // 0x78
+	internal static readonly bool UseAsynchronousJobs; // 0x7C
+	internal static GameObject s_managerGo; // 0x80
+	private static bool s_renderEventsSubscribed; // 0x84
+	private static int s_lastUpdateFrame; // 0x88
+	private static HashSet<Camera> s_preRenderHandledCameras; // 0x8C
+	private static HashSet<Camera> s_postRenderHandledCameras; // 0x90
+	private static BoingManager.NextRenderCallback s_nextRenderCallback; // 0x94
+	private static int s_lastReactorFieldDispatchedFrame; // 0x98
+	private static int s_lastPreRenderUpdateFrame; // 0x9C
+
+	// Properties
+	public static IEnumerable<BoingBehavior> Behaviors { get; }
+	public static IEnumerable<BoingReactor> Reactors { get; }
+	public static IEnumerable<BoingEffector> Effectors { get; }
+	public static IEnumerable<BoingReactorField> ReactorFields { get; }
+	public static IEnumerable<BoingReactorFieldCPUSampler> ReactorFieldCPUSamlers { get; }
+	public static IEnumerable<BoingReactorFieldGPUSampler> ReactorFieldGPUSampler { get; }
+	public static float FixedUpdateInterpolationT { get; }
+	public static float FixedDeltaTime { get; }
+	public static int NumFixedUpdateIterations { get; }
+	internal static int NumBehaviors { get; }
+	internal static int NumEffectors { get; }
+	internal static int NumReactors { get; }
+	internal static int NumFields { get; }
+	internal static int NumCPUFieldSamplers { get; }
+	internal static int NumGPUFieldSamplers { get; }
+	internal static SphereCollider SharedSphereCollider { get; }
+
+	// Methods
+
+	// RVA: 0x1FF3 Offset: 0x1FF3 VA: 0x1FF3
+	public static IEnumerable<BoingBehavior> get_Behaviors() { }
+
+	// RVA: 0x1FF4 Offset: 0x1FF4 VA: 0x1FF4
+	public static IEnumerable<BoingReactor> get_Reactors() { }
+
+	// RVA: 0x1FF5 Offset: 0x1FF5 VA: 0x1FF5
+	public static IEnumerable<BoingEffector> get_Effectors() { }
+
+	// RVA: 0x1FF6 Offset: 0x1FF6 VA: 0x1FF6
+	public static IEnumerable<BoingReactorField> get_ReactorFields() { }
+
+	// RVA: 0x1FF7 Offset: 0x1FF7 VA: 0x1FF7
+	public static IEnumerable<BoingReactorFieldCPUSampler> get_ReactorFieldCPUSamlers() { }
+
+	// RVA: 0x1FF8 Offset: 0x1FF8 VA: 0x1FF8
+	public static IEnumerable<BoingReactorFieldGPUSampler> get_ReactorFieldGPUSampler() { }
+
+	// RVA: 0x1FF9 Offset: 0x1FF9 VA: 0x1FF9
+	public static float get_FixedUpdateInterpolationT() { }
+
+	// RVA: 0x1FFA Offset: 0x1FFA VA: 0x1FFA
+	public static float get_FixedDeltaTime() { }
+
+	// RVA: 0x1FFB Offset: 0x1FFB VA: 0x1FFB
+	public static int get_NumFixedUpdateIterations() { }
+
+	// RVA: 0x1FFC Offset: 0x1FFC VA: 0x1FFC
+	internal static void LateUpdateFixedUpdateTimer() { }
+
+	// RVA: 0x1FFD Offset: 0x1FFD VA: 0x1FFD
+	internal static int get_NumBehaviors() { }
+
+	// RVA: 0x1FFE Offset: 0x1FFE VA: 0x1FFE
+	internal static int get_NumEffectors() { }
+
+	// RVA: 0x1FFF Offset: 0x1FFF VA: 0x1FFF
+	internal static int get_NumReactors() { }
+
+	// RVA: 0x2000 Offset: 0x2000 VA: 0x2000
+	internal static int get_NumFields() { }
+
+	// RVA: 0x2001 Offset: 0x2001 VA: 0x2001
+	internal static int get_NumCPUFieldSamplers() { }
+
+	// RVA: 0x2002 Offset: 0x2002 VA: 0x2002
+	internal static int get_NumGPUFieldSamplers() { }
+
+	// RVA: 0x2003 Offset: 0x2003 VA: 0x2003
+	private static void ValidateManager() { }
+
+	// RVA: 0x2004 Offset: 0x2004 VA: 0x2004
+	internal static SphereCollider get_SharedSphereCollider() { }
+
+	// RVA: 0x2005 Offset: 0x2005 VA: 0x2005
+	internal static void Register(BoingBehavior behavior) { }
+
+	// RVA: 0x2006 Offset: 0x2006 VA: 0x2006
+	internal static void Unregister(BoingBehavior behavior) { }
+
+	// RVA: 0x2007 Offset: 0x2007 VA: 0x2007
+	internal static void Register(BoingEffector effector) { }
+
+	// RVA: 0x2008 Offset: 0x2008 VA: 0x2008
+	internal static void Unregister(BoingEffector effector) { }
+
+	// RVA: 0x2009 Offset: 0x2009 VA: 0x2009
+	internal static void Register(BoingReactor reactor) { }
+
+	// RVA: 0x200A Offset: 0x200A VA: 0x200A
+	internal static void Unregister(BoingReactor reactor) { }
+
+	// RVA: 0x200B Offset: 0x200B VA: 0x200B
+	internal static void Register(BoingReactorField field) { }
+
+	// RVA: 0x200C Offset: 0x200C VA: 0x200C
+	internal static void Unregister(BoingReactorField field) { }
+
+	// RVA: 0x200D Offset: 0x200D VA: 0x200D
+	internal static void Register(BoingReactorFieldCPUSampler sampler) { }
+
+	// RVA: 0x200E Offset: 0x200E VA: 0x200E
+	internal static void Unregister(BoingReactorFieldCPUSampler sampler) { }
+
+	// RVA: 0x200F Offset: 0x200F VA: 0x200F
+	internal static void Register(BoingReactorFieldGPUSampler sampler) { }
+
+	// RVA: 0x2010 Offset: 0x2010 VA: 0x2010
+	internal static void Unregister(BoingReactorFieldGPUSampler sampler) { }
+
+	// RVA: 0x2011 Offset: 0x2011 VA: 0x2011
+	internal static void Register(BoingBones bones) { }
+
+	// RVA: 0x2012 Offset: 0x2012 VA: 0x2012
+	internal static void Unregister(BoingBones bones) { }
+
+	// RVA: 0x2013 Offset: 0x2013 VA: 0x2013
+	private static void PreRegisterBehavior() { }
+
+	// RVA: 0x2014 Offset: 0x2014 VA: 0x2014
+	private static void PostUnregisterBehavior() { }
+
+	// RVA: 0x2015 Offset: 0x2015 VA: 0x2015
+	private static void PreRegisterEffectorReactor() { }
+
+	// RVA: 0x2016 Offset: 0x2016 VA: 0x2016
+	private static void PostUnregisterEffectorReactor() { }
+
+	// RVA: 0x2017 Offset: 0x2017 VA: 0x2017
+	private static void PreRegisterBones() { }
+
+	// RVA: 0x2018 Offset: 0x2018 VA: 0x2018
+	private static void PostUnregisterBones() { }
+
+	// RVA: 0x2019 Offset: 0x2019 VA: 0x2019
+	internal static void LateUpdate() { }
+
+	// RVA: 0x201A Offset: 0x201A VA: 0x201A
+	private static void BoingManagerPreRender(Camera camera) { }
+
+	// RVA: 0x201B Offset: 0x201B VA: 0x201B
+	private static void BoingManagerPostRender(Camera camera) { }
+
+	// RVA: 0x201C Offset: 0x201C VA: 0x201C
+	internal static void BoingManagerPreRender(ScriptableRenderContext context, Camera[] camera) { }
+
+	// RVA: 0x201D Offset: 0x201D VA: 0x201D
+	internal static void BoingManagerPostRender(ScriptableRenderContext context, Camera[] camera) { }
+
+	// RVA: 0x201E Offset: 0x201E VA: 0x201E
+	internal static void LateUpdateBehaviors() { }
+
+	// RVA: 0x201F Offset: 0x201F VA: 0x201F
+	internal static void PullBehaviorResults() { }
+
+	// RVA: 0x2020 Offset: 0x2020 VA: 0x2020
+	internal static void RestoreBehaviors() { }
+
+	// RVA: 0x2021 Offset: 0x2021 VA: 0x2021
+	internal static void RefreshEffectorParams() { }
+
+	// RVA: 0x2022 Offset: 0x2022 VA: 0x2022
+	internal static void LateUpdateReactors() { }
+
+	// RVA: 0x2023 Offset: 0x2023 VA: 0x2023
+	internal static void PullReactorResults() { }
+
+	// RVA: 0x2024 Offset: 0x2024 VA: 0x2024
+	internal static void RestoreReactors() { }
+
+	// RVA: 0x2025 Offset: 0x2025 VA: 0x2025
+	private static void DispatchReactorFieldCompute() { }
+
+	// RVA: 0x2026 Offset: 0x2026 VA: 0x2026
+	internal static void LateUpdateBonesExecute() { }
+
+	// RVA: 0x2027 Offset: 0x2027 VA: 0x2027
+	internal static void PullBonesResults() { }
+
+	// RVA: 0x2028 Offset: 0x2028 VA: 0x2028
+	internal static void RestoreBones() { }
+
+	// RVA: 0x2029 Offset: 0x2029 VA: 0x2029
+	private static void .cctor() { }
+}
+
+// Namespace: BoingKit
+public class BoingManagerUpdatePump : MonoBehaviour // TypeDefIndex: 5308
+{
+	// Methods
+
+	// RVA: 0x2062 Offset: 0x2062 VA: 0x2062
+	public void LateUpdate() { }
+
+	// RVA: 0x2063 Offset: 0x2063 VA: 0x2063
+	public void .ctor() { }
+}
+
+// Namespace: BoingKit
+public class BoingReactor : BoingBehavior // TypeDefIndex: 5309
+{
+	// Methods
+
+	// RVA: 0x2064 Offset: 0x2064 VA: 0x2064 Slot: 6
+	protected override void Register() { }
+
+	// RVA: 0x2065 Offset: 0x2065 VA: 0x2065 Slot: 7
+	protected override void Unregister() { }
+
+	// RVA: 0x2066 Offset: 0x2066 VA: 0x2066 Slot: 8
+	public override void PrepareExecute() { }
+
+	// RVA: 0x2067 Offset: 0x2067 VA: 0x2067
+	public void .ctor() { }
+}
+
+// Namespace: 
+public enum BoingReactorField.HardwareModeEnum // TypeDefIndex: 5310
+{
+	// Fields
+	public int value__; // 0x0
+	public const BoingReactorField.HardwareModeEnum CPU = 0;
+	public const BoingReactorField.HardwareModeEnum GPU = 1;
+}
+
+// Namespace: 
+public enum BoingReactorField.CellMoveModeEnum // TypeDefIndex: 5311
+{
+	// Fields
+	public int value__; // 0x0
+	public const BoingReactorField.CellMoveModeEnum Follow = 0;
+	public const BoingReactorField.CellMoveModeEnum WrapAround = 1;
+}
+
+// Namespace: 
+public enum BoingReactorField.FalloffModeEnum // TypeDefIndex: 5312
+{
+	// Fields
+	public int value__; // 0x0
+	public const BoingReactorField.FalloffModeEnum None = 0;
+	public const BoingReactorField.FalloffModeEnum Circle = 1;
+	public const BoingReactorField.FalloffModeEnum Square = 2;
+}
+
+// Namespace: 
+public enum BoingReactorField.FalloffDimensionsEnum // TypeDefIndex: 5313
+{
+	// Fields
+	public int value__; // 0x0
+	public const BoingReactorField.FalloffDimensionsEnum XYZ = 0;
+	public const BoingReactorField.FalloffDimensionsEnum XY = 1;
+	public const BoingReactorField.FalloffDimensionsEnum XZ = 2;
+	public const BoingReactorField.FalloffDimensionsEnum YZ = 3;
+}
+
+// Namespace: 
+public class BoingReactorField.ShaderPropertyIdSet // TypeDefIndex: 5314
+{
+	// Fields
+	public int MoveParams; // 0x8
+	public int WrapParams; // 0xC
+	public int Effectors; // 0x10
+	public int EffectorIndices; // 0x14
+	public int ReactorParams; // 0x18
+	public int ComputeFieldParams; // 0x1C
+	public int ComputeCells; // 0x20
+	public int RenderFieldParams; // 0x24
+	public int RenderCells; // 0x28
+	public int PositionSampleMultiplier; // 0x2C
+	public int RotationSampleMultiplier; // 0x30
+	public int PropagationParams; // 0x34
+
+	// Methods
+
+	// RVA: 0x208F Offset: 0x208F VA: 0x208F
+	public void .ctor() { }
+}
+
+// Namespace: 
+private struct BoingReactorField.FieldParams // TypeDefIndex: 5315
+{
+	// Fields
+	public static readonly int Stride; // 0x0
+	public int CellsX; // 0x0
+	public int CellsY; // 0x4
+	public int CellsZ; // 0x8
+	public int NumEffectors; // 0xC
+	public int iCellBaseX; // 0x10
+	public int iCellBaseY; // 0x14
+	public int iCellBaseZ; // 0x18
+	public int m_padding0; // 0x1C
+	public int FalloffMode; // 0x20
+	public int FalloffDimensions; // 0x24
+	public int PropagationDepth; // 0x28
+	public int m_padding1; // 0x2C
+	public Vector3 GridCenter; // 0x30
+	private float m_padding3; // 0x3C
+	public Vector3 UpWs; // 0x40
+	private float m_padding2; // 0x4C
+	public Vector3 FieldPosition; // 0x50
+	public float m_padding4; // 0x5C
+	public float FalloffRatio; // 0x60
+	public float CellSize; // 0x64
+	public float DeltaTime; // 0x68
+	private float m_padding5; // 0x6C
+
+	// Methods
+
+	// RVA: 0x2090 Offset: 0x2090 VA: 0x2090
+	private void SuppressWarnings() { }
+
+	// RVA: 0x2091 Offset: 0x2091 VA: 0x2091
+	private static void .cctor() { }
+}
+
+// Namespace: 
+private class BoingReactorField.ComputeKernelId // TypeDefIndex: 5316
+{
+	// Fields
+	public int InitKernel; // 0x8
+	public int MoveKernel; // 0xC
+	public int WrapXKernel; // 0x10
+	public int WrapYKernel; // 0x14
+	public int WrapZKernel; // 0x18
+	public int ExecuteKernel; // 0x1C
+
+	// Methods
+
+	// RVA: 0x2092 Offset: 0x2092 VA: 0x2092
+	public void .ctor() { }
+}
+
+// Namespace: BoingKit
+public class BoingReactorField : MonoBehaviour // TypeDefIndex: 5317
+{
+	// Fields
+	private static BoingReactorField.ShaderPropertyIdSet s_shaderPropertyId; // 0x0
+	private BoingReactorField.FieldParams m_fieldParams; // 0x10
+	public BoingReactorField.HardwareModeEnum HardwareMode; // 0x80
+	private BoingReactorField.HardwareModeEnum m_hardwareMode; // 0x84
+	public BoingReactorField.CellMoveModeEnum CellMoveMode; // 0x88
+	private BoingReactorField.CellMoveModeEnum m_cellMoveMode; // 0x8C
+	[Range(0,1, 10)]
+	public float CellSize; // 0x90
+	public int CellsX; // 0x94
+	public int CellsY; // 0x98
+	public int CellsZ; // 0x9C
+	private int m_cellsX; // 0xA0
+	private int m_cellsY; // 0xA4
+	private int m_cellsZ; // 0xA8
+	private int m_iCellBaseX; // 0xAC
+	private int m_iCellBaseY; // 0xB0
+	private int m_iCellBaseZ; // 0xB4
+	public BoingReactorField.FalloffModeEnum FalloffMode; // 0xB8
+	[Range(0, 1)]
+	public float FalloffRatio; // 0xBC
+	public BoingReactorField.FalloffDimensionsEnum FalloffDimensions; // 0xC0
+	public BoingEffector[] Effectors; // 0xC4
+	private int m_numEffectors; // 0xC8
+	private Aabb m_bounds; // 0xCC
+	public bool TwoDDistanceCheck; // 0xE4
+	public bool TwoDPositionInfluence; // 0xE5
+	public bool TwoDRotationInfluence; // 0xE6
+	public bool EnablePositionEffect; // 0xE7
+	public bool EnableRotationEffect; // 0xE8
+	public bool GlobalReactionUpVector; // 0xE9
+	public BoingWork.Params Params; // 0xEC
+	public SharedBoingParams SharedParams; // 0x20C
+	public bool EnablePropagation; // 0x210
+	[Range(0, 1)]
+	public float PositionPropagation; // 0x214
+	[Range(0, 1)]
+	public float RotationPropagation; // 0x218
+	[Range(1, 3)]
+	public int PropagationDepth; // 0x21C
+	public bool AnchorPropagationAtBorder; // 0x220
+	private static readonly float kPropagationFactor; // 0x4
+	private BoingWork.Params.InstanceData[,,] m_aCpuCell; // 0x224
+	private ComputeShader m_shader; // 0x228
+	private ComputeBuffer m_effectorIndexBuffer; // 0x22C
+	private ComputeBuffer m_reactorParamsBuffer; // 0x230
+	private ComputeBuffer m_fieldParamsBuffer; // 0x234
+	private ComputeBuffer m_cellsBuffer; // 0x238
+	private int m_gpuResourceSetId; // 0x23C
+	private static BoingReactorField.ComputeKernelId s_computeKernelId; // 0x8
+	private bool m_init; // 0x240
+	private Vector3 m_gridCenter; // 0x244
+	private Vector3 m_qPrevGridCenterNorm; // 0x250
+	private static Vector3[] s_aCellOffset; // 0xC
+	private bool m_cellBufferNeedsReset; // 0x25C
+	private static float[] s_aSqrtInv; // 0x10
+	private BoingWork.Params[] s_aReactorParams; // 0x260
+
+	// Properties
+	public static BoingReactorField.ShaderPropertyIdSet ShaderPropertyId { get; }
+	public int GpuResourceSetId { get; }
+
+	// Methods
+
+	// RVA: 0x2068 Offset: 0x2068 VA: 0x2068
+	public static BoingReactorField.ShaderPropertyIdSet get_ShaderPropertyId() { }
+
+	// RVA: 0x2069 Offset: 0x2069 VA: 0x2069
+	public bool UpdateShaderConstants(MaterialPropertyBlock props, float positionSampleMultiplier = 1, float rotationSampleMultiplier = 1) { }
+
+	// RVA: 0x206A Offset: 0x206A VA: 0x206A
+	public bool UpdateShaderConstants(Material material, float positionSampleMultiplier = 1, float rotationSampleMultiplier = 1) { }
+
+	// RVA: 0x206B Offset: 0x206B VA: 0x206B
+	public int get_GpuResourceSetId() { }
+
+	// RVA: 0x206C Offset: 0x206C VA: 0x206C
+	public void .ctor() { }
+
+	// RVA: 0x206D Offset: 0x206D VA: 0x206D
+	public void Reboot() { }
+
+	// RVA: 0x206E Offset: 0x206E VA: 0x206E
+	public void OnEnable() { }
+
+	// RVA: 0x206F Offset: 0x206F VA: 0x206F
+	public void Start() { }
+
+	// RVA: 0x2070 Offset: 0x2070 VA: 0x2070
+	public void OnDisable() { }
+
+	// RVA: 0x2071 Offset: 0x2071 VA: 0x2071
+	public void DisposeCpuResources() { }
+
+	// RVA: 0x2072 Offset: 0x2072 VA: 0x2072
+	public void DisposeGpuResources() { }
+
+	// RVA: 0x2073 Offset: 0x2073 VA: 0x2073
+	public bool SampleCpuGrid(Vector3 p, out Vector3 positionOffset, out Vector4 rotationOffset) { }
+
+	// RVA: 0x2074 Offset: 0x2074 VA: 0x2074
+	private void UpdateFieldParamsGpu() { }
+
+	// RVA: 0x2075 Offset: 0x2075 VA: 0x2075
+	private void UpdateFlags() { }
+
+	// RVA: 0x2076 Offset: 0x2076 VA: 0x2076
+	public void UpdateBounds() { }
+
+	// RVA: 0x2077 Offset: 0x2077 VA: 0x2077
+	public void PrepareExecute() { }
+
+	// RVA: 0x2078 Offset: 0x2078 VA: 0x2078
+	private void ValidateCpuResources() { }
+
+	// RVA: 0x2079 Offset: 0x2079 VA: 0x2079
+	private void ValidateGpuResources() { }
+
+	// RVA: 0x207A Offset: 0x207A VA: 0x207A
+	private void FinishPrepareExecuteCpu() { }
+
+	// RVA: 0x207B Offset: 0x207B VA: 0x207B
+	private void FinishPrepareExecuteGpu() { }
+
+	// RVA: 0x207C Offset: 0x207C VA: 0x207C
+	public void Init() { }
+
+	// RVA: 0x207D Offset: 0x207D VA: 0x207D
+	public void Sanitize() { }
+
+	// RVA: 0x207E Offset: 0x207E VA: 0x207E
+	public void HandleCellMove() { }
+
+	// RVA: 0x207F Offset: 0x207F VA: 0x207F
+	private void InitPropagationCpu(ref BoingWork.Params.InstanceData data) { }
+
+	// RVA: 0x2080 Offset: 0x2080 VA: 0x2080
+	private void PropagateSpringCpu(ref BoingWork.Params.InstanceData data, float dt) { }
+
+	// RVA: 0x2081 Offset: 0x2081 VA: 0x2081
+	private void ExtendPropagationBorder(ref BoingWork.Params.InstanceData data, float weight, int adjDeltaX, int adjDeltaY, int adjDeltaZ) { }
+
+	// RVA: 0x2082 Offset: 0x2082 VA: 0x2082
+	private void AccumulatePropagationWeightedNeighbor(ref BoingWork.Params.InstanceData data, ref BoingWork.Params.InstanceData neighbor, float weight) { }
+
+	// RVA: 0x2083 Offset: 0x2083 VA: 0x2083
+	private void GatherPropagation(ref BoingWork.Params.InstanceData data, float weightSum) { }
+
+	// RVA: 0x2084 Offset: 0x2084 VA: 0x2084
+	private void AnchorPropagationBorder(ref BoingWork.Params.InstanceData data) { }
+
+	// RVA: 0x2085 Offset: 0x2085 VA: 0x2085
+	private void PropagateCpu(float dt) { }
+
+	// RVA: 0x2086 Offset: 0x2086 VA: 0x2086
+	private void WrapCpu(int deltaX, int deltaY, int deltaZ) { }
+
+	// RVA: 0x2087 Offset: 0x2087 VA: 0x2087
+	private void WrapGpu(int deltaX, int deltaY, int deltaZ) { }
+
+	// RVA: 0x19E0 Offset: 0x19E0 VA: 0x19E0
+	public void ExecuteCpu(float dt) { }
+
+	// RVA: 0x1978 Offset: 0x1978 VA: 0x1978
+	public void ExecuteGpu(float dt, ComputeBuffer effectorParamsBuffer, Dictionary<int, int> effectorParamsIndexMap) { }
+
+	// RVA: 0x2088 Offset: 0x2088 VA: 0x2088
+	public void OnDrawGizmosSelected() { }
+
+	// RVA: 0x2089 Offset: 0x2089 VA: 0x2089
+	private void DrawGizmos(bool drawEffectors) { }
+
+	// RVA: 0x208A Offset: 0x208A VA: 0x208A
+	private Vector3 GetGridCenter() { }
+
+	// RVA: 0x208B Offset: 0x208B VA: 0x208B
+	private Vector3 QuantizeNorm(Vector3 p) { }
+
+	// RVA: 0x208C Offset: 0x208C VA: 0x208C
+	private Vector3 GetCellCenterOffset(int x, int y, int z) { }
+
+	// RVA: 0x208D Offset: 0x208D VA: 0x208D
+	private void ResolveCellIndex(int x, int y, int z, int baseMult, out int resX, out int resY, out int resZ) { }
+
+	// RVA: 0x208E Offset: 0x208E VA: 0x208E
+	private static void .cctor() { }
+}
+
+// Namespace: BoingKit
+public class BoingReactorFieldCPUSampler : MonoBehaviour // TypeDefIndex: 5318
+{
+	// Fields
+	public BoingReactorField ReactorField; // 0x10
+	[Range(0, 10)]
+	[Tooltip("Multiplier on positional samples from reactor field.
+1.0 means 100%.")]
+	public float PositionSampleMultiplier; // 0x14
+	[Range(0, 10)]
+	[Tooltip("Multiplier on rotational samples from reactor field.
+1.0 means 100%.")]
+	public float RotationSampleMultiplier; // 0x18
+	private Vector3 m_objPosition; // 0x1C
+	private Quaternion m_objRotation; // 0x28
+
+	// Methods
+
+	// RVA: 0x2093 Offset: 0x2093 VA: 0x2093
+	public void OnEnable() { }
+
+	// RVA: 0x2094 Offset: 0x2094 VA: 0x2094
+	public void OnDisable() { }
+
+	// RVA: 0x2095 Offset: 0x2095 VA: 0x2095
+	private void Start() { }
+
+	// RVA: 0x196E Offset: 0x196E VA: 0x196E
+	public void SampleFromField() { }
+
+	// RVA: 0x1974 Offset: 0x1974 VA: 0x1974
+	public void Restore() { }
+
+	// RVA: 0x2096 Offset: 0x2096 VA: 0x2096
+	public void .ctor() { }
+}
+
+// Namespace: BoingKit
+public class BoingReactorFieldGPUSampler : MonoBehaviour // TypeDefIndex: 5319
+{
+	// Fields
+	public BoingReactorField ReactorField; // 0x10
+	[Range(0, 10)]
+	[Tooltip("Multiplier on positional samples from reactor field.
+1.0 means 100%.")]
+	public float PositionSampleMultiplier; // 0x14
+	[Range(0, 10)]
+	[Tooltip("Multiplier on rotational samples from reactor field.
+1.0 means 100%.")]
+	public float RotationSampleMultiplier; // 0x18
+	private MaterialPropertyBlock m_matProps; // 0x1C
+	private int m_fieldResourceSetId; // 0x20
+
+	// Methods
+
+	// RVA: 0x2097 Offset: 0x2097 VA: 0x2097
+	public void OnEnable() { }
+
+	// RVA: 0x2098 Offset: 0x2098 VA: 0x2098
+	public void OnDisable() { }
+
+	// RVA: 0x2099 Offset: 0x2099 VA: 0x2099
+	public void Update() { }
+
+	// RVA: 0x209A Offset: 0x209A VA: 0x209A
+	public void .ctor() { }
+}
+
+// Namespace: 
+public enum BoingWork.EffectorFlags // TypeDefIndex: 5320
+{
+	// Fields
+	public int value__; // 0x0
+	public const BoingWork.EffectorFlags ContinuousMotion = 0;
+}
+
+// Namespace: 
+public enum BoingWork.ReactorFlags // TypeDefIndex: 5321
+{
+	// Fields
+	public int value__; // 0x0
+	public const BoingWork.ReactorFlags TwoDDistanceCheck = 0;
+	public const BoingWork.ReactorFlags TwoDPositionInfluence = 1;
+	public const BoingWork.ReactorFlags TwoDRotationInfluence = 2;
+	public const BoingWork.ReactorFlags EnablePositionEffect = 3;
+	public const BoingWork.ReactorFlags EnableRotationEffect = 4;
+	public const BoingWork.ReactorFlags GlobalReactionUpVector = 5;
+	public const BoingWork.ReactorFlags EnablePropagation = 6;
+	public const BoingWork.ReactorFlags AnchorPropagationAtBorder = 7;
+}
+
+// Namespace: 
+public struct BoingWork.Params.InstanceData // TypeDefIndex: 5322
+{
+	// Fields
+	public static readonly int Stride; // 0x0
+	public Vector3 PositionTarget; // 0x0
+	private float m_padding0; // 0xC
+	public Vector3 PositionOrigin; // 0x10
+	private float m_padding1; // 0x1C
+	public Vector4 RotationTarget; // 0x20
+	public Vector4 RotationOrigin; // 0x30
+	private int m_numEffectors; // 0x40
+	private int m_instantAccumulation; // 0x44
+	private int m_padding2; // 0x48
+	private int m_padding3; // 0x4C
+	private Vector3 m_upWs; // 0x50
+	private float m_scale; // 0x5C
+	public Vector3Spring PositionSpring; // 0x60
+	public QuaternionSpring RotationSpring; // 0x80
+	public Vector3 PositionPropagationWorkData; // 0xA0
+	private float m_padding4; // 0xAC
+	public Vector4 RotationPropagationWorkData; // 0xB0
+
+	// Methods
+
+	// RVA: 0x20A3 Offset: 0x20A3 VA: 0x20A3
+	public void Reset() { }
+
+	// RVA: 0x20A4 Offset: 0x20A4 VA: 0x20A4
+	public void Reset(Vector3 position, bool instantAccumulation) { }
+
+	// RVA: 0x20A5 Offset: 0x20A5 VA: 0x20A5
+	public void PrepareExecute(ref BoingWork.Params p, Vector3 position, Quaternion rotation, float scale, bool accumulateEffectors) { }
+
+	// RVA: 0x20A6 Offset: 0x20A6 VA: 0x20A6
+	public void PrepareExecute(ref BoingWork.Params p, Vector3 gridCenter, Quaternion gridRotation, Vector3 cellOffset) { }
+
+	// RVA: 0x19EB Offset: 0x19EB VA: 0x19EB
+	public void AccumulateTarget(ref BoingWork.Params p, ref BoingEffector.Params effector) { }
+
+	// RVA: 0x19EC Offset: 0x19EC VA: 0x19EC
+	public void EndAccumulateTargets(ref BoingWork.Params p) { }
+
+	// RVA: 0x20A7 Offset: 0x20A7 VA: 0x20A7
+	public void Execute(ref BoingWork.Params p, float dt) { }
+
+	// RVA: 0x19E7 Offset: 0x19E7 VA: 0x19E7
+	public void PullResults(BoingBones bones) { }
+
+	// RVA: 0x20A8 Offset: 0x20A8 VA: 0x20A8
+	private void SuppressWarnings() { }
+
+	// RVA: 0x20A9 Offset: 0x20A9 VA: 0x20A9
+	private static void .cctor() { }
+}
+
+// Namespace: 
+[Serializable]
+public struct BoingWork.Params // TypeDefIndex: 5323
+{
+	// Fields
+	public static readonly int Stride; // 0x0
+	public int InstanceID; // 0x0
+	public Bits32 Bits; // 0x4
+	public TwoDPlaneEnum TwoDPlane; // 0x8
+	private int m_padding0; // 0xC
+	public ParameterMode PositionParameterMode; // 0x10
+	public ParameterMode RotationParameterMode; // 0x14
+	private int m_padding1; // 0x18
+	private int m_padding2; // 0x1C
+	[Range(0, 5)]
+	public float PositionExponentialHalfLife; // 0x20
+	[Range(0, 5)]
+	public float PositionOscillationHalfLife; // 0x24
+	[Range(0, 10)]
+	public float PositionOscillationFrequency; // 0x28
+	[Range(0, 1)]
+	public float PositionOscillationDampingRatio; // 0x2C
+	[Range(0, 10)]
+	public float MoveReactionMultiplier; // 0x30
+	[Range(0, 10)]
+	public float LinearImpulseMultiplier; // 0x34
+	[Range(0, 5)]
+	public float RotationExponentialHalfLife; // 0x38
+	[Range(0, 5)]
+	public float RotationOscillationHalfLife; // 0x3C
+	[Range(0, 10)]
+	public float RotationOscillationFrequency; // 0x40
+	[Range(0, 1)]
+	public float RotationOscillationDampingRatio; // 0x44
+	[Range(0, 10)]
+	public float RotationReactionMultiplier; // 0x48
+	[Range(0, 10)]
+	public float AngularImpulseMultiplier; // 0x4C
+	public Vector3 RotationReactionUp; // 0x50
+	private float m_padding3; // 0x5C
+	public BoingWork.Params.InstanceData Instance; // 0x60
+
+	// Methods
+
+	// RVA: 0x209B Offset: 0x209B VA: 0x209B
+	public static void Copy(ref BoingWork.Params from, ref BoingWork.Params to) { }
+
+	// RVA: 0x209C Offset: 0x209C VA: 0x209C
+	public void Init() { }
+
+	// RVA: 0x209D Offset: 0x209D VA: 0x209D
+	public void AccumulateTarget(ref BoingEffector.Params effector) { }
+
+	// RVA: 0x209E Offset: 0x209E VA: 0x209E
+	public void EndAccumulateTargets() { }
+
+	// RVA: 0x209F Offset: 0x209F VA: 0x209F
+	public void Execute(float dt) { }
+
+	// RVA: 0x19E5 Offset: 0x19E5 VA: 0x19E5
+	public void Execute(BoingBones bones, float dt) { }
+
+	// RVA: 0x20A0 Offset: 0x20A0 VA: 0x20A0
+	public void PullResults(BoingBones bones) { }
+
+	// RVA: 0x20A1 Offset: 0x20A1 VA: 0x20A1
+	private void SuppressWarnings() { }
+
+	// RVA: 0x20A2 Offset: 0x20A2 VA: 0x20A2
+	private static void .cctor() { }
+}
+
+// Namespace: 
+public struct BoingWork.Output // TypeDefIndex: 5324
+{
+	// Fields
+	public static readonly int Stride; // 0x0
+	public int InstanceID; // 0x0
+	public int m_padding0; // 0x4
+	public int m_padding1; // 0x8
+	public int m_padding2; // 0xC
+	public Vector3Spring PositionSpring; // 0x10
+	public QuaternionSpring RotationSpring; // 0x30
+
+	// Methods
+
+	// RVA: 0x20AA Offset: 0x20AA VA: 0x20AA
+	public void .ctor(int instanceID, ref Vector3Spring positionSpring, ref QuaternionSpring rotationSpring) { }
+
+	// RVA: 0x20AB Offset: 0x20AB VA: 0x20AB
+	public void GatherOutput(Dictionary<int, BoingBehavior> behaviorMap) { }
+
+	// RVA: 0x20AC Offset: 0x20AC VA: 0x20AC
+	public void GatherOutput(Dictionary<int, BoingReactor> reactorMap) { }
+
+	// RVA: 0x20AD Offset: 0x20AD VA: 0x20AD
+	private void SuppressWarnings() { }
+
+	// RVA: 0x20AE Offset: 0x20AE VA: 0x20AE
+	private static void .cctor() { }
+}
+
+// Namespace: BoingKit
+public static class BoingWork // TypeDefIndex: 5325
+{}
+
+// Namespace: 
+private struct BoingWorkAsynchronous.BehaviorJob : IJobParallelFor // TypeDefIndex: 5326
+{
+	// Fields
+	public NativeArray<BoingWork.Params> Params; // 0x0
+	public NativeArray<BoingWork.Output> Output; // 0xC
+	public float DeltaTime; // 0x18
+
+	// Methods
+
+	// RVA: 0x20B5 Offset: 0x20B5 VA: 0x20B5 Slot: 4
+	public void Execute(int index) { }
+}
+
+// Namespace: 
+private struct BoingWorkAsynchronous.ReactorJob : IJobParallelFor // TypeDefIndex: 5327
+{
+	// Fields
+	[ReadOnly]
+	public NativeArray<BoingEffector.Params> Effectors; // 0x0
+	public NativeArray<BoingWork.Params> Params; // 0xC
+	public NativeArray<BoingWork.Output> Output; // 0x18
+	public float DeltaTime; // 0x24
+
+	// Methods
+
+	// RVA: 0x20B6 Offset: 0x20B6 VA: 0x20B6 Slot: 4
+	public void Execute(int index) { }
+}
+
+// Namespace: BoingKit
+public static class BoingWorkAsynchronous // TypeDefIndex: 5328
+{
+	// Fields
+	private static bool s_behaviorJobNeedsGather; // 0x0
+	private static JobHandle s_hBehaviorJob; // 0x8
+	private static NativeArray<BoingWork.Params> s_aBehaviorParams; // 0x18
+	private static NativeArray<BoingWork.Output> s_aBehaviorOutput; // 0x24
+	private static bool s_reactorJobNeedsGather; // 0x30
+	private static JobHandle s_hReactorJob; // 0x38
+	private static NativeArray<BoingEffector.Params> s_aEffectors; // 0x48
+	private static NativeArray<BoingWork.Params> s_aReactorExecParams; // 0x54
+	private static NativeArray<BoingWork.Output> s_aReactorExecOutput; // 0x60
+
+	// Methods
+
+	// RVA: 0x20AF Offset: 0x20AF VA: 0x20AF
+	internal static void PostUnregisterBehaviorCleanUp() { }
+
+	// RVA: 0x20B0 Offset: 0x20B0 VA: 0x20B0
+	internal static void PostUnregisterEffectorReactorCleanUp() { }
+
+	// RVA: 0x20B1 Offset: 0x20B1 VA: 0x20B1
+	internal static void UpdateBehaviorsLateUpdate(Dictionary<int, BoingBehavior> behaviorMap) { }
+
+	// RVA: 0x20B2 Offset: 0x20B2 VA: 0x20B2
+	internal static void UpdateReactorsLateUpdate(Dictionary<int, BoingEffector> effectorMap, Dictionary<int, BoingReactor> reactorMap, Dictionary<int, BoingReactorField> fieldMap, Dictionary<int, BoingReactorFieldCPUSampler> cpuSamplerMap) { }
+
+	// RVA: 0x20B3 Offset: 0x20B3 VA: 0x20B3
+	internal static void UpdateBonesLateUpdateExecute(BoingEffector.Params[] aEffectorParams, Dictionary<int, BoingBones> bonesMap) { }
+
+	// RVA: 0x20B4 Offset: 0x20B4 VA: 0x20B4
+	internal static void PullBonesResults(BoingEffector.Params[] aEffectorParams, Dictionary<int, BoingBones> bonesMap) { }
+}
+
+// Namespace: BoingKit
+internal static class BoingWorkSynchronous // TypeDefIndex: 5329
+{
+	// Methods
+
+	// RVA: 0x20B7 Offset: 0x20B7 VA: 0x20B7
+	internal static void UpdateBehaviorsLateUpdate(Dictionary<int, BoingBehavior> behaviorMap) { }
+
+	// RVA: 0x20B8 Offset: 0x20B8 VA: 0x20B8
+	internal static void UpdateReactorsLateUpdate(BoingEffector.Params[] aEffectorParams, Dictionary<int, BoingReactor> reactorMap, Dictionary<int, BoingReactorField> fieldMap, Dictionary<int, BoingReactorFieldCPUSampler> cpuSamplerMap) { }
+
+	// RVA: 0x20B9 Offset: 0x20B9 VA: 0x20B9
+	internal static void UpdateBonesLateUpdateExecute(BoingEffector.Params[] aEffectorParams, Dictionary<int, BoingBones> bonesMap) { }
+
+	// RVA: 0x20BA Offset: 0x20BA VA: 0x20BA
+	internal static void PullBonesResults(BoingEffector.Params[] aEffectorParams, Dictionary<int, BoingBones> bonesMap) { }
+}
+
+// Namespace: BoingKit
+[CreateAssetMenu(fileName = "BoingParams", menuName = "Boing Kit/Shared Boing Params", order = 550)]
+public class SharedBoingParams : ScriptableObject // TypeDefIndex: 5330
+{
+	// Fields
+	public BoingWork.Params Params; // 0xC
+
+	// Methods
+
+	// RVA: 0x20BB Offset: 0x20BB VA: 0x20BB
+	public void .ctor() { }
+}
+
+// Namespace: BoingKit
+public enum ParameterMode // TypeDefIndex: 5331
+{
+	// Fields
+	public int value__; // 0x0
+	public const ParameterMode Exponential = 0;
+	public const ParameterMode OscillationByHalfLife = 1;
+	public const ParameterMode OscillationByDampingRatio = 2;
+}
+
+// Namespace: BoingKit
+public enum TwoDPlaneEnum // TypeDefIndex: 5332
+{
+	// Fields
+	public int value__; // 0x0
+	public const TwoDPlaneEnum XY = 0;
+	public const TwoDPlaneEnum XZ = 1;
+	public const TwoDPlaneEnum YZ = 2;
+}
+
+// Namespace: BoingKit
+public struct Aabb // TypeDefIndex: 5333
+{
+	// Fields
+	public Vector3 Min; // 0x0
+	public Vector3 Max; // 0xC
+
+	// Properties
+	public float MinX { get; set; }
+	public float MinY { get; set; }
+	public float MinZ { get; set; }
+	public float MaxX { get; set; }
+	public float MaxY { get; set; }
+	public float MaxZ { get; set; }
+	public Vector3 Center { get; }
+	public Vector3 Size { get; }
+	public static Aabb Empty { get; }
+
+	// Methods
+
+	// RVA: 0x20BC Offset: 0x20BC VA: 0x20BC
+	public float get_MinX() { }
+
+	// RVA: 0x20BD Offset: 0x20BD VA: 0x20BD
+	public void set_MinX(float value) { }
+
+	// RVA: 0x20BE Offset: 0x20BE VA: 0x20BE
+	public float get_MinY() { }
+
+	// RVA: 0x20BF Offset: 0x20BF VA: 0x20BF
+	public void set_MinY(float value) { }
+
+	// RVA: 0x20C0 Offset: 0x20C0 VA: 0x20C0
+	public float get_MinZ() { }
+
+	// RVA: 0x20C1 Offset: 0x20C1 VA: 0x20C1
+	public void set_MinZ(float value) { }
+
+	// RVA: 0x20C2 Offset: 0x20C2 VA: 0x20C2
+	public float get_MaxX() { }
+
+	// RVA: 0x20C3 Offset: 0x20C3 VA: 0x20C3
+	public void set_MaxX(float value) { }
+
+	// RVA: 0x20C4 Offset: 0x20C4 VA: 0x20C4
+	public float get_MaxY() { }
+
+	// RVA: 0x20C5 Offset: 0x20C5 VA: 0x20C5
+	public void set_MaxY(float value) { }
+
+	// RVA: 0x20C6 Offset: 0x20C6 VA: 0x20C6
+	public float get_MaxZ() { }
+
+	// RVA: 0x20C7 Offset: 0x20C7 VA: 0x20C7
+	public void set_MaxZ(float value) { }
+
+	// RVA: 0x20C8 Offset: 0x20C8 VA: 0x20C8
+	public Vector3 get_Center() { }
+
+	// RVA: 0x20C9 Offset: 0x20C9 VA: 0x20C9
+	public Vector3 get_Size() { }
+
+	// RVA: 0x20CA Offset: 0x20CA VA: 0x20CA
+	public static Aabb get_Empty() { }
+
+	// RVA: 0x20CB Offset: 0x20CB VA: 0x20CB
+	public static Aabb FromPoints(Vector3[] aPoint) { }
+
+	// RVA: 0x20CC Offset: 0x20CC VA: 0x20CC
+	public void .ctor(Vector3 min, Vector3 max) { }
+
+	// RVA: 0x20CD Offset: 0x20CD VA: 0x20CD
+	public void Include(Vector3 p) { }
+
+	// RVA: 0x20CE Offset: 0x20CE VA: 0x20CE
+	public bool Contains(Vector3 p) { }
+
+	// RVA: 0x20CF Offset: 0x20CF VA: 0x20CF
+	public bool ContainsX(Vector3 p) { }
+
+	// RVA: 0x20D0 Offset: 0x20D0 VA: 0x20D0
+	public bool ContainsY(Vector3 p) { }
+
+	// RVA: 0x20D1 Offset: 0x20D1 VA: 0x20D1
+	public bool ContainsZ(Vector3 p) { }
+
+	// RVA: 0x20D2 Offset: 0x20D2 VA: 0x20D2
+	public bool Intersects(Aabb rhs) { }
+
+	// RVA: 0x20D3 Offset: 0x20D3 VA: 0x20D3
+	public bool Intersects(ref BoingEffector.Params effector) { }
+
+	// RVA: 0x20D4 Offset: 0x20D4 VA: 0x20D4
+	public Aabb Expand(float amount) { }
+}
+
+// Namespace: BoingKit
+[Serializable]
+public struct Bits32 // TypeDefIndex: 5334
+{
+	// Fields
+	[SerializeField]
+	private int m_bits; // 0x0
+
+	// Properties
+	public int IntValue { get; }
+
+	// Methods
+
+	// RVA: 0x20D5 Offset: 0x20D5 VA: 0x20D5
+	public int get_IntValue() { }
+
+	// RVA: 0x20D6 Offset: 0x20D6 VA: 0x20D6
+	public void .ctor(int bits = 0) { }
+
+	// RVA: 0x20D7 Offset: 0x20D7 VA: 0x20D7
+	public void Clear() { }
+
+	// RVA: 0x20D8 Offset: 0x20D8 VA: 0x20D8
+	public void SetBit(int index, bool value) { }
+
+	// RVA: 0x20D9 Offset: 0x20D9 VA: 0x20D9
+	public void SetBit(Enum index, bool value) { }
+
+	// RVA: 0x20DA Offset: 0x20DA VA: 0x20DA
+	public bool IsBitSet(int index) { }
+
+	// RVA: 0x20DB Offset: 0x20DB VA: 0x20DB
+	public bool IsBitSet(Enum index) { }
+}
+
+// Namespace: BoingKit
+public struct BitArray // TypeDefIndex: 5335
+{
+	// Fields
+	private int[] m_aBlock; // 0x0
+
+	// Properties
+	public int[] Blocks { get; }
+
+	// Methods
+
+	// RVA: 0x20DC Offset: 0x20DC VA: 0x20DC
+	public int[] get_Blocks() { }
+
+	// RVA: 0x20DD Offset: 0x20DD VA: 0x20DD
+	private static int GetBlockIndex(int index) { }
+
+	// RVA: 0x20DE Offset: 0x20DE VA: 0x20DE
+	private static int GetSubIndex(int index) { }
+
+	// RVA: 0x20DF Offset: 0x20DF VA: 0x20DF
+	private static void SetBit(int index, bool value, int[] blocks) { }
+
+	// RVA: 0x20E0 Offset: 0x20E0 VA: 0x20E0
+	private static bool IsBitSet(int index, int[] blocks) { }
+
+	// RVA: 0x20E1 Offset: 0x20E1 VA: 0x20E1
+	public void .ctor(int capacity) { }
+
+	// RVA: 0x20E2 Offset: 0x20E2 VA: 0x20E2
+	public void Resize(int capacity) { }
+
+	// RVA: 0x20E3 Offset: 0x20E3 VA: 0x20E3
+	public void Clear() { }
+
+	// RVA: 0x20E4 Offset: 0x20E4 VA: 0x20E4
+	public void SetAllBits(bool value) { }
+
+	// RVA: 0x20E5 Offset: 0x20E5 VA: 0x20E5
+	public void SetBit(int index, bool value) { }
+
+	// RVA: 0x20E6 Offset: 0x20E6 VA: 0x20E6
+	public bool IsBitSet(int index) { }
+}
+
+// Namespace: BoingKit
+public class Collision // TypeDefIndex: 5336
+{
+	// Methods
+
+	// RVA: 0x20E7 Offset: 0x20E7 VA: 0x20E7
+	public static bool SphereSphere(Vector3 centerA, float radiusA, Vector3 centerB, float radiusB, out Vector3 push) { }
+
+	// RVA: 0x20E8 Offset: 0x20E8 VA: 0x20E8
+	public static bool SphereSphereInverse(Vector3 centerA, float radiusA, Vector3 centerB, float radiusB, out Vector3 push) { }
+
+	// RVA: 0x20E9 Offset: 0x20E9 VA: 0x20E9
+	public static bool SphereCapsule(Vector3 centerA, float radiusA, Vector3 headB, Vector3 tailB, float radiusB, out Vector3 push) { }
+
+	// RVA: 0x20EA Offset: 0x20EA VA: 0x20EA
+	public static bool SphereCapsuleInverse(Vector3 centerA, float radiusA, Vector3 headB, Vector3 tailB, float radiusB, out Vector3 push) { }
+
+	// RVA: 0x20EB Offset: 0x20EB VA: 0x20EB
+	public static bool SphereBox(Vector3 centerOffsetA, float radiusA, Vector3 halfExtentB, out Vector3 push) { }
+
+	// RVA: 0x20EC Offset: 0x20EC VA: 0x20EC
+	public static bool SphereBoxInverse(Vector3 centerOffsetA, float radiusA, Vector3 halfExtentB, out Vector3 push) { }
+
+	// RVA: 0x20ED Offset: 0x20ED VA: 0x20ED
+	public void .ctor() { }
+}
+
+// Namespace: BoingKit
+[Usage(256)]
+public class ConditionalFieldAttribute : PropertyAttribute // TypeDefIndex: 5337
+{
+	// Fields
+	public string PropertyToCheck; // 0x8
+	public object CompareValue; // 0xC
+	public object CompareValue2; // 0x10
+	public object CompareValue3; // 0x14
+	public object CompareValue4; // 0x18
+	public object CompareValue5; // 0x1C
+	public object CompareValue6; // 0x20
+	public string Label; // 0x24
+	public string Tooltip; // 0x28
+	public float Min; // 0x2C
+	public float Max; // 0x30
+
+	// Properties
+	public bool ShowRange { get; }
+
+	// Methods
+
+	// RVA: 0x20EE Offset: 0x20EE VA: 0x20EE
+	public bool get_ShowRange() { }
+
+	// RVA: 0x20EF Offset: 0x20EF VA: 0x20EF
+	public void .ctor(string propertyToCheck, object compareValue, object compareValue2, object compareValue3, object compareValue4, object compareValue5, object compareValue6) { }
+}
+
+// Namespace: BoingKit
+public class MathUtil // TypeDefIndex: 5338
+{
+	// Fields
+	public static readonly float Pi; // 0x0
+	public static readonly float TwoPi; // 0x4
+	public static readonly float HalfPi; // 0x8
+	public static readonly float QuaterPi; // 0xC
+	public static readonly float SixthPi; // 0x10
+	public static readonly float Sqrt2; // 0x14
+	public static readonly float Sqrt2Inv; // 0x18
+	public static readonly float Sqrt3; // 0x1C
+	public static readonly float Sqrt3Inv; // 0x20
+	public static readonly float Epsilon; // 0x24
+	public static readonly float Rad2Deg; // 0x28
+	public static readonly float Deg2Rad; // 0x2C
+
+	// Methods
+
+	// RVA: 0x20F0 Offset: 0x20F0 VA: 0x20F0
+	public static float AsinSafe(float x) { }
+
+	// RVA: 0x20F1 Offset: 0x20F1 VA: 0x20F1
+	public static float AcosSafe(float x) { }
+
+	// RVA: 0x20F2 Offset: 0x20F2 VA: 0x20F2
+	public static float InvSafe(float x) { }
+
+	// RVA: 0x20F3 Offset: 0x20F3 VA: 0x20F3
+	public static float PointLineDist(Vector2 point, Vector2 linePos, Vector2 lineDir) { }
+
+	// RVA: 0x20F4 Offset: 0x20F4 VA: 0x20F4
+	public static float PointSegmentDist(Vector2 point, Vector2 segmentPosA, Vector2 segmentPosB) { }
+
+	// RVA: 0x20F5 Offset: 0x20F5 VA: 0x20F5
+	public static float Seek(float current, float target, float maxDelta) { }
+
+	// RVA: 0x20F6 Offset: 0x20F6 VA: 0x20F6
+	public static Vector2 Seek(Vector2 current, Vector2 target, float maxDelta) { }
+
+	// RVA: 0x20F7 Offset: 0x20F7 VA: 0x20F7
+	public static float Remainder(float a, float b) { }
+
+	// RVA: 0x20F8 Offset: 0x20F8 VA: 0x20F8
+	public static int Remainder(int a, int b) { }
+
+	// RVA: 0x20F9 Offset: 0x20F9 VA: 0x20F9
+	public static float Modulo(float a, float b) { }
+
+	// RVA: 0x20FA Offset: 0x20FA VA: 0x20FA
+	public static int Modulo(int a, int b) { }
+
+	// RVA: 0x20FB Offset: 0x20FB VA: 0x20FB
+	public void .ctor() { }
+
+	// RVA: 0x20FC Offset: 0x20FC VA: 0x20FC
+	private static void .cctor() { }
+}
+
+// Namespace: 
+public enum QuaternionUtil.SterpMode // TypeDefIndex: 5339
+{
+	// Fields
+	public int value__; // 0x0
+	public const QuaternionUtil.SterpMode Nlerp = 0;
+	public const QuaternionUtil.SterpMode Slerp = 1;
+}
+
+// Namespace: BoingKit
+public class QuaternionUtil // TypeDefIndex: 5340
+{
+	// Methods
+
+	// RVA: 0x20FD Offset: 0x20FD VA: 0x20FD
+	public static float Magnitude(Quaternion q) { }
+
+	// RVA: 0x20FE Offset: 0x20FE VA: 0x20FE
+	public static float MagnitudeSqr(Quaternion q) { }
+
+	// RVA: 0x20FF Offset: 0x20FF VA: 0x20FF
+	public static Quaternion Normalize(Quaternion q) { }
+
+	// RVA: 0x2100 Offset: 0x2100 VA: 0x2100
+	public static Quaternion AxisAngle(Vector3 axis, float angle) { }
+
+	// RVA: 0x2101 Offset: 0x2101 VA: 0x2101
+	public static Vector3 GetAxis(Quaternion q) { }
+
+	// RVA: 0x2102 Offset: 0x2102 VA: 0x2102
+	public static float GetAngle(Quaternion q) { }
+
+	// RVA: 0x2103 Offset: 0x2103 VA: 0x2103
+	public static Quaternion FromAngularVector(Vector3 v) { }
+
+	// RVA: 0x2104 Offset: 0x2104 VA: 0x2104
+	public static Vector3 ToAngularVector(Quaternion q) { }
+
+	// RVA: 0x2105 Offset: 0x2105 VA: 0x2105
+	public static Quaternion Pow(Quaternion q, float exp) { }
+
+	// RVA: 0x2106 Offset: 0x2106 VA: 0x2106
+	public static Quaternion Integrate(Quaternion q, Quaternion v, float dt) { }
+
+	// RVA: 0x2107 Offset: 0x2107 VA: 0x2107
+	public static Quaternion Integrate(Quaternion q, Vector3 omega, float dt) { }
+
+	// RVA: 0x2108 Offset: 0x2108 VA: 0x2108
+	public static Vector4 ToVector4(Quaternion q) { }
+
+	// RVA: 0x2109 Offset: 0x2109 VA: 0x2109
+	public static Quaternion FromVector4(Vector4 v, bool normalize = True) { }
+
+	// RVA: 0x210A Offset: 0x210A VA: 0x210A
+	public static void DecomposeSwingTwist(Quaternion q, Vector3 twistAxis, out Quaternion swing, out Quaternion twist) { }
+
+	// RVA: 0x210B Offset: 0x210B VA: 0x210B
+	public static Quaternion Sterp(Quaternion a, Quaternion b, Vector3 twistAxis, float t, QuaternionUtil.SterpMode mode = 1) { }
+
+	// RVA: 0x210C Offset: 0x210C VA: 0x210C
+	public static Quaternion Sterp(Quaternion a, Quaternion b, Vector3 twistAxis, float t, out Quaternion swing, out Quaternion twist, QuaternionUtil.SterpMode mode = 1) { }
+
+	// RVA: 0x210D Offset: 0x210D VA: 0x210D
+	public static Quaternion Sterp(Quaternion a, Quaternion b, Vector3 twistAxis, float tSwing, float tTwist, QuaternionUtil.SterpMode mode = 1) { }
+
+	// RVA: 0x210E Offset: 0x210E VA: 0x210E
+	public static Quaternion Sterp(Quaternion a, Quaternion b, Vector3 twistAxis, float tSwing, float tTwist, out Quaternion swing, out Quaternion twist, QuaternionUtil.SterpMode mode) { }
+
+	// RVA: 0x210F Offset: 0x210F VA: 0x210F
+	public void .ctor() { }
+}
+
+// Namespace: BoingKit
+public struct FloatSpring // TypeDefIndex: 5341
+{
+	// Fields
+	public static readonly int Stride; // 0x0
+	public float Value; // 0x0
+	public float Velocity; // 0x4
+
+	// Methods
+
+	// RVA: 0x2110 Offset: 0x2110 VA: 0x2110
+	public void Reset() { }
+
+	// RVA: 0x2111 Offset: 0x2111 VA: 0x2111
+	public void Reset(float initValue) { }
+
+	// RVA: 0x2112 Offset: 0x2112 VA: 0x2112
+	public void Reset(float initValue, float initVelocity) { }
+
+	// RVA: 0x2113 Offset: 0x2113 VA: 0x2113
+	public float TrackDampingRatio(float targetValue, float angularFrequency, float dampingRatio, float deltaTime) { }
+
+	// RVA: 0x2114 Offset: 0x2114 VA: 0x2114
+	public float TrackHalfLife(float targetValue, float frequencyHz, float halfLife, float deltaTime) { }
+
+	// RVA: 0x2115 Offset: 0x2115 VA: 0x2115
+	public float TrackExponential(float targetValue, float halfLife, float deltaTime) { }
+
+	// RVA: 0x2116 Offset: 0x2116 VA: 0x2116
+	private static void .cctor() { }
+}
+
+// Namespace: BoingKit
+public struct Vector2Spring // TypeDefIndex: 5342
+{
+	// Fields
+	public static readonly int Stride; // 0x0
+	public Vector2 Value; // 0x0
+	public Vector2 Velocity; // 0x8
+
+	// Methods
+
+	// RVA: 0x2117 Offset: 0x2117 VA: 0x2117
+	public void Reset() { }
+
+	// RVA: 0x2118 Offset: 0x2118 VA: 0x2118
+	public void Reset(Vector2 initValue) { }
+
+	// RVA: 0x2119 Offset: 0x2119 VA: 0x2119
+	public void Reset(Vector2 initValue, Vector2 initVelocity) { }
+
+	// RVA: 0x211A Offset: 0x211A VA: 0x211A
+	public Vector2 TrackDampingRatio(Vector2 targetValue, float angularFrequency, float dampingRatio, float deltaTime) { }
+
+	// RVA: 0x211B Offset: 0x211B VA: 0x211B
+	public Vector2 TrackHalfLife(Vector2 targetValue, float frequencyHz, float halfLife, float deltaTime) { }
+
+	// RVA: 0x211C Offset: 0x211C VA: 0x211C
+	public Vector2 TrackExponential(Vector2 targetValue, float halfLife, float deltaTime) { }
+
+	// RVA: 0x211D Offset: 0x211D VA: 0x211D
+	private static void .cctor() { }
+}
+
+// Namespace: BoingKit
+public struct Vector3Spring // TypeDefIndex: 5343
+{
+	// Fields
+	public static readonly int Stride; // 0x0
+	public Vector3 Value; // 0x0
+	private float m_padding0; // 0xC
+	public Vector3 Velocity; // 0x10
+	private float m_padding1; // 0x1C
+
+	// Methods
+
+	// RVA: 0x211E Offset: 0x211E VA: 0x211E
+	public void Reset() { }
+
+	// RVA: 0x211F Offset: 0x211F VA: 0x211F
+	public void Reset(Vector3 initValue) { }
+
+	// RVA: 0x2120 Offset: 0x2120 VA: 0x2120
+	public void Reset(Vector3 initValue, Vector3 initVelocity) { }
+
+	// RVA: 0x2121 Offset: 0x2121 VA: 0x2121
+	public Vector3 TrackDampingRatio(Vector3 targetValue, float angularFrequency, float dampingRatio, float deltaTime) { }
+
+	// RVA: 0x2122 Offset: 0x2122 VA: 0x2122
+	public Vector3 TrackHalfLife(Vector3 targetValue, float frequencyHz, float halfLife, float deltaTime) { }
+
+	// RVA: 0x2123 Offset: 0x2123 VA: 0x2123
+	public Vector3 TrackExponential(Vector3 targetValue, float halfLife, float deltaTime) { }
+
+	// RVA: 0x2124 Offset: 0x2124 VA: 0x2124
+	private static void .cctor() { }
+}
+
+// Namespace: BoingKit
+public struct Vector4Spring // TypeDefIndex: 5344
+{
+	// Fields
+	public static readonly int Stride; // 0x0
+	public Vector4 Value; // 0x0
+	public Vector4 Velocity; // 0x10
+
+	// Methods
+
+	// RVA: 0x2125 Offset: 0x2125 VA: 0x2125
+	public void Reset() { }
+
+	// RVA: 0x2126 Offset: 0x2126 VA: 0x2126
+	public void Reset(Vector4 initValue) { }
+
+	// RVA: 0x2127 Offset: 0x2127 VA: 0x2127
+	public void Reset(Vector4 initValue, Vector4 initVelocity) { }
+
+	// RVA: 0x2128 Offset: 0x2128 VA: 0x2128
+	public Vector4 TrackDampingRatio(Vector4 targetValue, float angularFrequency, float dampingRatio, float deltaTime) { }
+
+	// RVA: 0x2129 Offset: 0x2129 VA: 0x2129
+	public Vector4 TrackHalfLife(Vector4 targetValue, float frequencyHz, float halfLife, float deltaTime) { }
+
+	// RVA: 0x212A Offset: 0x212A VA: 0x212A
+	public Vector4 TrackExponential(Vector4 targetValue, float halfLife, float deltaTime) { }
+
+	// RVA: 0x212B Offset: 0x212B VA: 0x212B
+	private static void .cctor() { }
+}
+
+// Namespace: BoingKit
+public struct QuaternionSpring // TypeDefIndex: 5345
+{
+	// Fields
+	public static readonly int Stride; // 0x0
+	public Vector4 ValueVec; // 0x0
+	public Vector4 VelocityVec; // 0x10
+
+	// Properties
+	public Quaternion ValueQuat { get; set; }
+
+	// Methods
+
+	// RVA: 0x212C Offset: 0x212C VA: 0x212C
+	public Quaternion get_ValueQuat() { }
+
+	// RVA: 0x212D Offset: 0x212D VA: 0x212D
+	public void set_ValueQuat(Quaternion value) { }
+
+	// RVA: 0x212E Offset: 0x212E VA: 0x212E
+	public void Reset() { }
+
+	// RVA: 0x212F Offset: 0x212F VA: 0x212F
+	public void Reset(Vector4 initValue) { }
+
+	// RVA: 0x2130 Offset: 0x2130 VA: 0x2130
+	public void Reset(Vector4 initValue, Vector4 initVelocity) { }
+
+	// RVA: 0x2131 Offset: 0x2131 VA: 0x2131
+	public void Reset(Quaternion initValue) { }
+
+	// RVA: 0x2132 Offset: 0x2132 VA: 0x2132
+	public void Reset(Quaternion initValue, Quaternion initVelocity) { }
+
+	// RVA: 0x2133 Offset: 0x2133 VA: 0x2133
+	public Quaternion TrackDampingRatio(Vector4 targetValueVec, float angularFrequency, float dampingRatio, float deltaTime) { }
+
+	// RVA: 0x2134 Offset: 0x2134 VA: 0x2134
+	public Quaternion TrackDampingRatio(Quaternion targetValue, float angularFrequency, float dampingRatio, float deltaTime) { }
+
+	// RVA: 0x2135 Offset: 0x2135 VA: 0x2135
+	public Quaternion TrackHalfLife(Vector4 targetValueVec, float frequencyHz, float halfLife, float deltaTime) { }
+
+	// RVA: 0x2136 Offset: 0x2136 VA: 0x2136
+	public Quaternion TrackHalfLife(Quaternion targetValue, float frequencyHz, float halfLife, float deltaTime) { }
+
+	// RVA: 0x2137 Offset: 0x2137 VA: 0x2137
+	public Quaternion TrackExponential(Vector4 targetValueVec, float halfLife, float deltaTime) { }
+
+	// RVA: 0x2138 Offset: 0x2138 VA: 0x2138
+	public Quaternion TrackExponential(Quaternion targetValue, float halfLife, float deltaTime) { }
+
+	// RVA: 0x2139 Offset: 0x2139 VA: 0x2139
+	private static void .cctor() { }
+}
+
+// Namespace: BoingKit
+public class VectorUtil // TypeDefIndex: 5346
+{
+	// Fields
+	public static readonly Vector3 Min; // 0x0
+	public static readonly Vector3 Max; // 0xC
+
+	// Methods
+
+	// RVA: 0x213A Offset: 0x213A VA: 0x213A
+	public static Vector3 Rotate2D(Vector3 v, float angle) { }
+
+	// RVA: 0x213B Offset: 0x213B VA: 0x213B
+	public static Vector4 NormalizeSafe(Vector4 v, Vector4 fallback) { }
+
+	// RVA: 0x213C Offset: 0x213C VA: 0x213C
+	public static Vector3 FindOrthogonal(Vector3 v) { }
+
+	// RVA: 0x213D Offset: 0x213D VA: 0x213D
+	public static void FormOrthogonalBasis(Vector3 v, out Vector3 a, out Vector3 b) { }
+
+	// RVA: 0x213E Offset: 0x213E VA: 0x213E
+	public static Vector3 Slerp(Vector3 a, Vector3 b, float t) { }
+
+	// RVA: 0x213F Offset: 0x213F VA: 0x213F
+	public static Vector3 GetClosestPointOnSegment(Vector3 p, Vector3 segA, Vector3 segB) { }
+
+	// RVA: 0x2140 Offset: 0x2140 VA: 0x2140
+	public static Vector3 TriLerp(ref Vector3 v000, ref Vector3 v001, ref Vector3 v010, ref Vector3 v011, ref Vector3 v100, ref Vector3 v101, ref Vector3 v110, ref Vector3 v111, float tx, float ty, float tz) { }
+
+	// RVA: 0x2141 Offset: 0x2141 VA: 0x2141
+	public static Vector3 TriLerp(ref Vector3 v000, ref Vector3 v001, ref Vector3 v010, ref Vector3 v011, ref Vector3 v100, ref Vector3 v101, ref Vector3 v110, ref Vector3 v111, bool lerpX, bool lerpY, bool lerpZ, float tx, float ty, float tz) { }
+
+	// RVA: 0x2142 Offset: 0x2142 VA: 0x2142
+	public static Vector3 TriLerp(ref Vector3 min, ref Vector3 max, bool lerpX, bool lerpY, bool lerpZ, float tx, float ty, float tz) { }
+
+	// RVA: 0x2143 Offset: 0x2143 VA: 0x2143
+	public static Vector4 TriLerp(ref Vector4 v000, ref Vector4 v001, ref Vector4 v010, ref Vector4 v011, ref Vector4 v100, ref Vector4 v101, ref Vector4 v110, ref Vector4 v111, bool lerpX, bool lerpY, bool lerpZ, float tx, float ty, float tz) { }
+
+	// RVA: 0x2144 Offset: 0x2144 VA: 0x2144
+	public static Vector4 TriLerp(ref Vector4 min, ref Vector4 max, bool lerpX, bool lerpY, bool lerpZ, float tx, float ty, float tz) { }
+
+	// RVA: 0x2145 Offset: 0x2145 VA: 0x2145
+	public static Vector3 ClampLength(Vector3 v, float minLen, float maxLen) { }
+
+	// RVA: 0x2146 Offset: 0x2146 VA: 0x2146
+	public static float MinComponent(Vector3 v) { }
+
+	// RVA: 0x2147 Offset: 0x2147 VA: 0x2147
+	public static float MaxComponent(Vector3 v) { }
+
+	// RVA: 0x2148 Offset: 0x2148 VA: 0x2148
+	public static Vector3 ComponentWiseAbs(Vector3 v) { }
+
+	// RVA: 0x2149 Offset: 0x2149 VA: 0x2149
+	public static Vector3 ComponentWiseMin(Vector3[] aVec) { }
+
+	// RVA: 0x214A Offset: 0x214A VA: 0x214A
+	public static Vector3 ComponentWiseMax(Vector3[] aVec) { }
+
+	// RVA: 0x214B Offset: 0x214B VA: 0x214B
+	public static Vector3 ComponentWiseMult(Vector3[] aVec) { }
+
+	// RVA: 0x214C Offset: 0x214C VA: 0x214C
+	public static Vector3 ComponentWiseDiv(Vector3 num, Vector3 den) { }
+
+	// RVA: 0x214D Offset: 0x214D VA: 0x214D
+	public static Vector3 ComponentWiseDivSafe(Vector3 num, Vector3 den) { }
+
+	// RVA: 0x214E Offset: 0x214E VA: 0x214E
+	public static Vector3 ClampBend(Vector3 vector, Vector3 reference, float maxBendAngle) { }
+
+	// RVA: 0x214F Offset: 0x214F VA: 0x214F
+	public void .ctor() { }
+
+	// RVA: 0x2150 Offset: 0x2150 VA: 0x2150
+	private static void .cctor() { }
+}
+
+// Namespace: 
+private struct <PrivateImplementationDetails>.__StaticArrayInitTypeSize=24 // TypeDefIndex: 5347
+{}
+
+// Namespace: 
+private struct <PrivateImplementationDetails>.__StaticArrayInitTypeSize=112 // TypeDefIndex: 5348
+{}
+
+// Namespace: 
+private struct <PrivateImplementationDetails>.__StaticArrayInitTypeSize=3583 // TypeDefIndex: 5349
+{}
+
+// Namespace: 
+private struct <PrivateImplementationDetails>.__StaticArrayInitTypeSize=10538 // TypeDefIndex: 5350
+{}
+
+// Namespace: 
+[CompilerGenerated]
+internal sealed class <PrivateImplementationDetails> // TypeDefIndex: 5351
+{
+	// Fields
+	internal static readonly <PrivateImplementationDetails>.__StaticArrayInitTypeSize=3583 315D026CC7459F4CB9CF37289A28E80B6A645F65344E206B0C75B71A91B38B3E /*Metadata offset 0x290D50*/; // 0x0
+	internal static readonly <PrivateImplementationDetails>.__StaticArrayInitTypeSize=10538 8BEA8F48F53DC0713F5E25B6834E5C9CAC8F0EB4919333907D78D0AF3000F584 /*Metadata offset 0x291B50*/; // 0xDFF
+	internal static readonly <PrivateImplementationDetails>.__StaticArrayInitTypeSize=112 C9676B37863A3E3090B145A0C795AED5EEE64026F58837359A91D8C9CA3B3423 /*Metadata offset 0x294480*/; // 0x3729
+	internal static readonly <PrivateImplementationDetails>.__StaticArrayInitTypeSize=24 FE78C65211DD0B56A97024FB61111E686EF1FE054AA132BA58E2891AC496F1EE /*Metadata offset 0x2944F8*/; // 0x3799
+}
+
+// Namespace: 
+internal class <Module> // TypeDefIndex: 5352

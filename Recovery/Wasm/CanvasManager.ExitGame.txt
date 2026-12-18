@@ -1,0 +1,9 @@
+function CanvasManager.ExitGame(a:int_ptr, b:int) { // func51731
+  if (eqz(4743655[0]:ubyte)) {
+    f_epb(3911712);
+    4743655[0]:byte = 1;
+  }
+  a = 3911712[0]:int;
+  if (eqz(a[29])) { f_wmec(a) }
+  UnityEngine.Application.Quit(0);
+}
