@@ -35,18 +35,14 @@ namespace RotateCarve
             until = Time.unscaledTime + .4f;
             SetVerticesDirty();
         }
-        public void Splash(Vector2 p)
-        {
-            Emit(p, 62, new Color(1, 1, 1, .72f));
-        }
         public void Spark(Vector2 p)
         {
             for(int i=0;i<12;i++) Emit(p,100,new Color32(255,212,86,255));
         }
         public void ComboBurst(Board.Arm arm, int combo)
         {
-            for(int i=0;i<Mathf.Min(60,10*combo);i++)
-                Emit(arm.Origin,170,i%3==0 ? Color.white : Ink);
+            for(int i=0;i<Mathf.Min(24,5*combo);i++)
+                Emit(arm.Origin,130,i%3==0 ? Color.white : Ink);
         }
         void LateUpdate()
         {

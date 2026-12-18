@@ -9,7 +9,7 @@ namespace RotateCarve
     internal sealed class PaintField
     {
         const float Pitch = CapsuleBed.Pitch;
-        const float Height = Pitch * 3f;
+        const float Height = 30;
         const float FixtureTop = 22;
         readonly CapsuleBed bed = new();
         const int BatchSize = 250;
@@ -29,6 +29,10 @@ namespace RotateCarve
         readonly Camera camera;
         readonly Mesh capsule;
         readonly Material material;
+        readonly InkBeads beads;
+        static readonly int Clock = Shader.PropertyToID("_PaintClock");
+        static readonly int Wave = Shader.PropertyToID("_Wave");
+        Vector4 wave;
         readonly GameObject sea;
         readonly MaterialPropertyBlock single = new();
         Board current;
@@ -41,6 +45,7 @@ namespace RotateCarve
         {
             capsule = mesh;
             material = new Material(tile) { enableInstancing = true };
+            beads = new InkBeads(mesh, material, cam);
             camera = cam;
             camera.orthographic = true;
             camera.allowHDR = false;
@@ -63,12 +68,15 @@ namespace RotateCarve
             NeedsSync = true;
             Ink = Palette[board.Level % Palette.Length];
             material.SetColor("_Ink", Ink);
+            beads.Reset(Ink);
+            Vector2 center = Vector2.zero;
             foreach (var part in batches) part.Count = 0;
-            var size = new Vector3(Pitch * 1.02f, Height * .5f, Pitch * 1.02f);
-            for (float y = Pitch/2; y < board.PlayHeight; y += Pitch)
-            for (float x = Pitch/2; x < Board.Width; x += Pitch)
+            var size = new Vector3(Pitch * .994f, Height * .5f, Pitch * .994f);
+            for (int row = 0; row < CapsuleBed.Rows; row++)
+            for (int col = 0; col < CapsuleBed.Columns; col++)
             {
-                var point = new Vector2(x, y);
+                var point = bed.Position(col, row);
+                if (point.x < 0 || point.x >= Board.Width || point.y < 0 || point.y >= board.PlayHeight) continue;
                 foreach (var arm in board.Arms)
                 {
                     var origin = arm.Origin;
@@ -76,16 +84,28 @@ namespace RotateCarve
                         origin.x = Clamp(point.x, Board.TrackLeft, Board.TrackRight);
                     var radius = arm.CutRadius - 1;
                     if ((point-origin).sqrMagnitude > radius*radius) continue;
-                    bed.Add(point);
+                    bed.Add(col, row);
+                    center += point;
                     int index = TileCount++ / BatchSize;
                     if (index == batches.Count) batches.Add(new Batch());
                     var part = batches[index];
                     int i = part.Count++;
-                    part.Matrices[i] = Matrix4x4.TRS(new Vector3(x,-size.y,-y), Quaternion.identity, size);
+                    part.Matrices[i] = Matrix4x4.TRS(new Vector3(point.x, -size.y, -point.y), Quaternion.identity, size);
                     part.Stamps[i] = Vector4.zero;
                     break;
                 }
             }
+            center /= Max(1, TileCount);
+            float outer = 1;
+            foreach (var part in batches)
+                for (int i = 0; i < part.Count; i++)
+                {
+                    var m = part.Matrices[i];
+                    outer = Max(outer, (new Vector2(m.m03, -m.m23) - center).sqrMagnitude);
+                }
+            // The crest reaches the last capsule in 0.51 s on any board.
+            wave = new Vector4(center.x, -center.y, .51f / Sqrt(outer), -1);
+            material.SetVector(Wave, wave);
             bed.Initialize(Time.unscaledTime);
             UploadPose();
         }
@@ -107,27 +127,58 @@ namespace RotateCarve
 
         public void Animate()
         {
+            material.SetFloat(Clock, Time.unscaledTime + 1);
             if (bed.Step(Time.unscaledDeltaTime, Time.unscaledTime)) UploadPose();
         }
 
-        public int Apply(PaintMask mask, PaintDrops drops)
+        // Use the closest moving shaft for overlapping sweeps. The colour starts
+        // at its head and travels back to the pivot, independent of grid order.
+        float FlowDelay(Vector2 point)
+        {
+            float best = float.PositiveInfinity, delay = 0;
+            foreach (var arm in current.Arms)
+            {
+                if (!arm.Moving && (!arm.Done || Time.unscaledTime - arm.Removed > .05f)) continue;
+                var relative = point - arm.Origin;
+                float length = arm.Radius - WiperMesh.GripInset;
+                for (int j = 0; j < arm.Blades; j++)
+                {
+                    Vector2 dir = Board.Direction(arm.BladeAngle(j));
+                    float along = Clamp(Vector2.Dot(relative, dir), 0, length);
+                    float d = (relative - dir * along).sqrMagnitude;
+                    if (d >= best) continue;
+                    best = d;
+                    delay = Min(.075f, (length - along) * .00085f);
+                }
+            }
+            return delay;
+        }
+
+        public int Apply(PaintMask mask)
         {
             NeedsSync = false;
             int fresh = 0;
             // Zero is untouched. A positive timestamp also drives the brief wet finish.
-            float stamp = 1 + Time.time;
+            float now = Time.unscaledTime;
+            if (current.Won && wave.w < 0)
+            {
+                wave.w = now + 1 + .11f;
+                material.SetVector(Wave, wave);
+            }
             foreach (var part in batches)
             {
+                int before = fresh;
                 for (int i = 0; i < part.Count; i++)
                 {
                     if (part.Stamps[i].x > 0) continue;
                     var pos = new Vector2(part.Matrices[i].m03, -part.Matrices[i].m23);
                     if (!current.Won && !mask.IsCleared(pos)) continue;
-                    part.Stamps[i].x = stamp;
-                    if (fresh < 24 && (i % 3) == 0) drops.Splash(pos);
+                    float start = now + FlowDelay(pos);
+                    part.Stamps[i].x = 1 + start;
+                    if (!current.Won) beads.Emit(pos, start);
                     fresh++;
                 }
-                if (fresh > 0) part.Properties.SetVectorArray(Stamp, part.Stamps);
+                if (fresh > before) part.Properties.SetVectorArray(Stamp, part.Stamps);
             }
             Painted += fresh;
             return fresh;
@@ -135,6 +186,7 @@ namespace RotateCarve
 
         public void Draw()
         {
+            beads.Draw(Time.unscaledTime);
             foreach (var part in batches)
             {
                 if (part.Count == 0) break;
@@ -152,6 +204,7 @@ namespace RotateCarve
 
         public void Dispose()
         {
+            beads.Dispose();
             Object.Destroy(material);
             Object.Destroy(sea);
         }

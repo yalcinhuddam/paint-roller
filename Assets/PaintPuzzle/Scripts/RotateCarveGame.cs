@@ -9,7 +9,7 @@ namespace RotateCarve
     {
         [SerializeField] Camera fieldCamera;
         [Tooltip("Zeminden bakış açısı. 90° tam tepeden gösterir.")]
-        [SerializeField, Range(50, 90)] float cameraTilt = 56;
+        [SerializeField, Range(50, 90)] float cameraTilt = 50;
         public Texture2D tapHand;
         public Mesh capsule;
         public Material water, capsuleMaterial;
@@ -245,7 +245,6 @@ namespace RotateCarve
             dirty = true;
             int count = Puzzle.ComboCount;
             Sound.Complete(count, Puzzle.Won);
-            if (Puzzle.Won) chips.ComboBurst(arm, 5);
             if (count >= 2)
             {
                 if (count == 2 && arm.Removed - previousFinish.Removed < .29f)
@@ -442,7 +441,7 @@ namespace RotateCarve
             if (dirty || field.NeedsSync)
             {
                 RefreshMask();
-                Sound.Paint(field.Apply(mask, chips));
+                Sound.Paint(field.Apply(mask));
                 int value = b.Won ? 100 : Min(99, FloorToInt(100f * Painted / Max(1, TileCount)));
                 if (displayedPercent != value)
                 {
@@ -454,7 +453,7 @@ namespace RotateCarve
             }
             float elapsed = b.Won ? now - b.CompletedAt : 0;
             stageTag.alpha = 1;
-            notice.alpha = b.Won ? SmoothStep(0, 1, (elapsed - .45f) / .28f) : Clamp01((noticeUntil - now) * 3);
+            notice.alpha = b.Won ? SmoothStep(0, 1, (elapsed - .78f) / .28f) : Clamp01((noticeUntil - now) * 3);
             bool flash = b.Hit != -3 && now - b.HitAt < .43f;
             wipers.Render(b, now, flash, wiperScale, chainScale);
         }
@@ -624,6 +623,7 @@ namespace RotateCarve
         void LateUpdate()
         {
             Render();
+            Sound.Brush(Puzzle.InMotion && !Puzzle.Won && !menu.gameObject.activeSelf);
             field.Animate();
             field.Draw();
         }

@@ -1,7 +1,22 @@
 Unity 6000.4.0f1 • Paint Puzzle • Play Mode
 
-Dönüş hızı • %85
-Unity 6.4 test kopyasında 30 bölümün çözümleri ve ipucu rotaları ile çarpışma, geri sekme ve kombo testleri geçti. İlk bölümde iki dokunma sonucunda 1.438 kapsülün tamamı boyandı. PaintPuzzle.mp4, 60 kare/saniye sabit zaman adımıyla alınan 270 karelik sessiz önizlemedir. Fiziksel cihaz testi yapılmadı.
+Kapsül gölgeleri ve boya damlaları • Unity 6.4
+Kapsül kenar gölgesi ve damla sıklığı artırıldı. BoardChecks.Run geçti. Sabit 60 kare/saniye adımıyla ilk bölümde 1.070/1.070, 10. bölümde 1.213/1.213 kapsül boyandı. Testte ilk bölümde 358, 10. bölümde 425 damla oluşturuldu. Aynı anda ekranda çizilen en yüksek damla sayıları 60 ve 97 olarak ölçüldü. 144 elemanlı havuz sınırına ulaşılmadı. İlk bölümün önizleme videosu güncellendi. Oyun sesleri tetiklendikleri karelere göre çevrimdışı birleştirildi. Fiziksel cihaz testi yapılmadı.
+
+Önceki sürüm • Çapraz kapsül sıraları • 50° kamera
+Unity 6.4 test kopyasında BoardChecks.Run ve Play Mode kontrolleri geçti. 31° çapraz sıralarda merkez aralığı 11,6 birimdir. 30 bölümde 206 ekran dokunuşu simüle edildi ve 35.757 kapsül boyandı. 540 × 1080, 1080 × 540 ve 768 × 1024 kadrajlarında 19.968 nokta ekrana yansıtıldı ve tekrar oyun alanına çevrildi. Tüm noktalar ekran içinde kaldı ve dönüşüm hatası 0,002 birimin altında kaldı.
+
+İlk bölümde gerçek zamanlı iki rulo 103 kare birlikte çalıştı. 1.070 kapsülün tamamı boyandı. Duraklatma, ses kapatma ve devam kontrolleri geçti. PaintPuzzle.mp4 ve üç ekran görüntüsü yenilendi. Video 600 × 1200 çözünürlükte, 60 kare/saniye hızında ve 5 saniye uzunluğunda. Oyun sesleri tetiklendikleri karelere göre çevrimdışı birleştirildi. Fiziksel cihaz testi yapılmadı.
+
+Önceki sürüm • Boyama efektleri ve ses • Unity 6.4
+BoardChecks.Run başarılı. Test kopyasında 30 bölümün tamamı ipucu sırasıyla, 206 ekran dokunuşuyla çözüldü. Toplam 48.139 kapsül boyandı. Bu turda ses kapalıydı ve dönüşler 1/30 saniyelik adımlarla ilerletildi.
+
+İlk bölümde gerçek zamanlı Play Mode testinde iki rulo 103 kare birlikte hareket etti. 1.438 kapsülün tamamı boyandı. Duraklatma, devam, ses kapatma ve açma, bitişte fırça sesinin sönmesi ve sonraki bölümde sıfırlama kontrolleri geçti. Duraklatma sayacı karşılaştırılırken o karenin LateUpdate işleminin tamamlanması beklendi.
+
+PaintPuzzle.mp4 ilk bölümün 600 × 1200 boyutunda, 60 kare/saniyelik 5 saniyelik önizlemesidir. Kayıt kopyasında zaman adımı sabitlendi. Unity toplu çalıştırmada sessiz çıktı verdiği için oyun klipleri olay kareleri ve ses seviyeleriyle çevrimdışı karıştırıldı. MP4 ses kanalı çözüldü ve 48 kHz stereo ses doğrulandı. Fiziksel cihazda test edilmedi.
+
+Önceki sürüm • Dönüş hızı %85
+Unity 6.4 test kopyasında 30 bölümün çözümleri ve ipucu rotaları ile çarpışma, geri sekme ve kombo testleri geçti. İlk bölümde iki dokunma sonucunda 1.438 kapsülün tamamı boyandı. O aşamada 270 karelik sessiz önizleme alındı. Fiziksel cihaz testi yapılmadı.
 
 Hız değişimi öncesi kapsül hareketi • 56° ortografik kamera
 Kapsül boyu 23,6 birimden 30 birime çıktı. Kollar ve dokunma düzlemi 4,6 birim içeri alındı. Kapsüller temasta komşularına hareket aktarıyor. Üçüncü bölümde boyanmış alan üzerinden ters yönde geçişte kapsüller yer değiştirdi, boyalı parça sayısı 71 olarak kaldı. İlk bölüm tamamlandıktan sonra kapsüller 0,001 birimden az sapmayla başlangıç konumuna döndü.

@@ -10,7 +10,10 @@ namespace RotateCarve
         const int Rate = 44100;
         AudioSource effects, metal, rub;
         AudioClip strike, thud, pop, chime, grain, ice;
-        AudioClip[] notes, comboNotes;
+        AudioClip[] notes, comboNotes, drops;
+        AudioClip bristles;
+        float lastPaint, phraseStart, wetGain;
+        int pulse;
         float nextNoteAt;
         public bool Muted { get; private set; }
         public AudioClip PaintClip;
@@ -39,6 +42,45 @@ namespace RotateCarve
             }
             return Clip("Tone " + start, samples);
         }
+        // Rounded attack with a short upward pitch glide. The quieter second
+        // partial gives the bubbles some presence on small phone speakers.
+        static AudioClip Bubble(float hz)
+        {
+            var data = new float[Rate / 7];
+            float phase = 0;
+            for (int i = 0; i < data.Length; i++)
+            {
+                float t = i / (float)Rate;
+                phase += Board.Tau * hz * (1 - .55f * Exp(-85*t)) / Rate;
+                float env = SmoothStep(0, 1, t / .005f) * Exp(-40*t);
+                data[i] = .21f * env * (Sin(phase) + .18f * Sin(phase*2) * Exp(-62*t));
+            }
+            return Clip("Ink " + hz, data);
+        }
+
+        static AudioClip BrushLoop()
+        {
+            var random = new System.Random(71);
+            var data = new float[Rate * 2];
+            const int blend = Rate / 10;
+            float lo = 0, hi = 0, grain = 0;
+            for (int i = 0; i < data.Length + blend; i++)
+            {
+                float n = (float)random.NextDouble() * 2 - 1;
+                lo += .038f * (n - lo);
+                hi += .16f * (n - hi);
+                grain += .002f * (Abs(n) - .5f - grain);
+                float sample = (hi - lo) * (.21f + 2.5f * grain) + .21f * lo;
+                if (i < data.Length) data[i] = sample;
+                else
+                {
+                    int j = i - data.Length;
+                    data[j] = SmoothStep(sample, data[j], j / (float)blend);
+                }
+            }
+            return Clip("Wet brush", data);
+        }
+
         static AudioClip Steel()
         {
             (float hz, float gain, float decay)[] modes ={
@@ -82,21 +124,27 @@ namespace RotateCarve
         void Awake()
         {
             effects = Source(); metal = Source(); rub = Source();
+            rub.loop = true;
+            rub.volume = 0;
+            rub.clip = bristles = BrushLoop();
+            drops = System.Array.ConvertAll(new float[] { 294, 330, 349, 392, 440, 494, 523, 587 }, Bubble);
             strike = Steel(); thud = Tone(187, 71, .1f, .08f);
             pop = Tone(535, 775, .115f, .118f); chime = Tone(1140, 1350, .16f, .055f);
             grain = Tone(305, 147, .041f, .039f);
-            notes = System.Array.ConvertAll(new float[] { 523, 659, 784, 1046 }, f => Tone(f, f, .38f, .052f));
+            notes = System.Array.ConvertAll(new float[] { 392, 494, 587, 784 }, f => Tone(f, f, .82f, .105f));
             // Pentatonic climb. Keep a separate clip per step so overlapping notes
             // retain their pitch even when several cutters finish on the same frame.
-            comboNotes = System.Array.ConvertAll(new[] { 0, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33 },
+            comboNotes = System.Array.ConvertAll(new[] { 0, 4, 7, 9, 12, 14, 16, 19, 21, 24 },
                 semitone =>
                 {
-                    float hz = 392 * Pow(2, semitone / 12f);
+                    float hz = 294 * Pow(2, semitone / 12f);
                     return Tone(hz, hz, .48f, .115f);
                 });
         }
         public void ResetSounds()
         {
+            lastPaint = -1;
+            rub.volume = 0;
             nextNoteAt = 0;
             StopAllCoroutines(); metal.Stop(); effects.Stop(); rub.Stop(); nextPaint = 0;
         }
@@ -128,33 +176,71 @@ namespace RotateCarve
             effects.PlayOneShot(strike, .46f);
             effects.PlayOneShot(open ? chime : thud, 1.35f);
         }
+        public void Brush(bool moving)
+        {
+            if (Muted) return;
+            bool painting = Time.unscaledTime - lastPaint < .085f;
+            float target = moving ? (painting ? wetGain : .19f) : 0;
+            rub.volume = MoveTowards(rub.volume, target, Time.unscaledDeltaTime * (moving ? 8 : 5));
+            if (rub.volume > 0 && !rub.isPlaying) rub.Play();
+            else if (rub.volume <= 0 && rub.isPlaying) rub.Stop();
+        }
+
         public void Paint(int fresh)
         {
-            if (Muted || fresh <= 0 || !PaintClip || Time.unscaledTime < nextPaint) return;
-            nextPaint = Time.unscaledTime + .062f;
-            rub.pitch = Random.Range(.94f, 1.17f);
-            rub.PlayOneShot(PaintClip, Min(.55f, .21f + fresh * .018f));
+            if (Muted || fresh <= 0) return;
+            float now = Time.unscaledTime;
+            if (now - lastPaint > .19f)
+            {
+                phraseStart = now;
+                pulse = 0;
+            }
+            lastPaint = now;
+            float pressure = Clamp01(fresh / Max(1, Time.unscaledDeltaTime * 720));
+            wetGain = .35f + .23f * pressure;
+            if (now < nextPaint) return;
+            // A single phrase across all rollers. Limit the density even on
+            // boards where several blades uncover dozens of cells per frame.
+            int step = Min(drops.Length - 1, (int)((now - phraseStart) * 4));
+            if (pulse % 4 == 3) step = Max(0, step - 1);
+            else if (pulse % 5 == 1) step = Min(drops.Length - 1, step + 1);
+            float accent = pulse % 3 == 1 ? .72f : 1;
+            nextPaint = now + Lerp(.098f, .07f, pressure) + (pulse++ % 3 == 1 ? .022f : 0);
+            effects.PlayOneShot(drops[step], accent * (.57f + .29f * pressure));
+            if (PaintClip) effects.PlayOneShot(PaintClip, accent * (.08f + .055f * pressure));
         }
+
         public void Complete(int count, bool won)
         {
             if (Muted) return;
             float now = Time.unscaledTime;
             float start = Max(now, nextNoteAt);
             nextNoteAt = start + .085f;
-            StartCoroutine(PlayFinish(count, won, start - now));
+            StartCoroutine(PlayFinish(count, won, start));
         }
-        IEnumerator PlayFinish(int count, bool won, float delay)
+        IEnumerator PlayFinish(int count, bool won, float start)
         {
-            if (delay > 0) yield return new WaitForSecondsRealtime(delay);
+            while (Time.unscaledTime < start) yield return null;
             effects.PlayOneShot(pop, count == 1 ? .85f : .38f);
             effects.PlayOneShot(comboNotes[Min(count, comboNotes.Length) - 1]);
             if (!won) yield break;
-            yield return new WaitForSecondsRealtime(.22f);
+            // Follow the crest from the centre of the board to its rim.
+            float at = start + .22f;
             foreach (var note in notes)
             {
-                yield return new WaitForSecondsRealtime(.1f);
+                while (Time.unscaledTime < at) yield return null;
                 effects.PlayOneShot(note);
+                at += .155f;
             }
+        }
+
+        void OnDestroy()
+        {
+            Destroy(strike); Destroy(thud); Destroy(pop); Destroy(chime); Destroy(grain);
+            Destroy(ice); Destroy(bristles);
+            foreach (var clip in notes) Destroy(clip);
+            foreach (var clip in comboNotes) Destroy(clip);
+            foreach (var clip in drops) Destroy(clip);
         }
     }
 }

@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fieldCamera: {fileID: 1360313524}
-  cameraTilt: 56
+  cameraTilt: 50
   tapHand: {fileID: 2800000, guid: 3442fc118a4a400abf5e4ce0d381d901, type: 3}
   capsule: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
   water: {fileID: 2100000, guid: da289fcfdd9944cddaae380073d68021, type: 2}
@@ -377,13 +377,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1360313523}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.469471563, y: 0, z: 0, w: 0.882947593}
-  m_LocalPosition: {x: 160, y: 828.0376, z: -919.6929}
+  m_LocalRotation: {x: 0.422618262, y: 0, z: 0, w: 0.906307787}
+  m_LocalPosition: {x: 160, y: 765.0444, z: -1002.7876}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 56, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 50, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

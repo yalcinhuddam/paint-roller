@@ -8,8 +8,24 @@ namespace RotateCarve
     // parts a painted surface, and the field springs back after an arm disappears.
     internal sealed class CapsuleBed
     {
-        public const int Pitch = 10;
-        const int Columns = Board.Width / Pitch, Rows = Board.Height / Pitch;
+        // Turn the lattice independently of the puzzles so a long board can
+        // fill the screen while neighbouring crowns overlap diagonally.
+        public const float Pitch = 11.6f;
+        static readonly Vector2 Across = Board.Direction(31 * Deg2Rad);
+        static readonly Vector2 Down = Vector2.Perpendicular(Across);
+        public static readonly int Columns = CeilToInt((Board.Width * Across.x + Board.Height * Across.y) / Pitch);
+        public static readonly int Rows = CeilToInt((Board.Height * Across.x + Board.Width * Across.y) / Pitch);
+        static readonly Vector2 GridCenter = new Vector2(Columns, Rows) * (.5f * Pitch);
+        Vector2 boardCenter;
+
+        static Vector2 ToBoard(Vector2 v) => Across * v.x + Down * v.y;
+        public Vector2 Position(int col, int row) =>
+            boardCenter + ToBoard(new Vector2(col + .5f, row + .5f) * Pitch - GridCenter);
+        Vector2 ToGrid(Vector2 point)
+        {
+            var d = point - boardCenter;
+            return GridCenter + new Vector2(Vector2.Dot(d, Across), Vector2.Dot(d, Down));
+        }
         struct Spring
         {
             public Vector3 Target, Offset, Velocity;
@@ -26,6 +42,7 @@ namespace RotateCarve
         public void Reset(Board value)
         {
             board = value;
+            boardCenter = new Vector2(Board.Width, value.PlayHeight) * .5f;
             count = 0;
             System.Array.Fill(grid, -1);
             System.Array.Clear(cells, 0, cells.Length);
@@ -38,16 +55,20 @@ namespace RotateCarve
         }
 
         // PaintField builds rows from top left. Keep each shared edge once.
-        public void Add(Vector2 p)
+        public void Add(int x, int y)
         {
-            int x = (int)p.x / Pitch, y = (int)p.y / Pitch;
             int index = y * Columns + x;
             cells[count].Left = x > 0 ? grid[index - 1] : -1;
             cells[count].Above = y > 0 ? grid[index - Columns] : -1;
             grid[index] = count++;
         }
 
-        public Vector3 Offset(int index) => cells[index].Offset;
+        public Vector3 Offset(int index)
+        {
+            var offset = cells[index].Offset;
+            var lateral = ToBoard(offset);
+            return new Vector3(lateral.x, lateral.y, offset.z);
+        }
 
         void RememberPose()
         {
@@ -59,9 +80,11 @@ namespace RotateCarve
         }
 
         // Accumulate the strongest contact, rather than adding overlapping hub,
-        // shaft and head pressures at a joint. X/Y follow the board; Z is depth.
+        // shaft and head pressures at a joint. X/Y follow the lattice; Z is depth.
         void Press(Vector2 a, Vector2 b, float radius, float depth, float spread, float weight)
         {
+            a = ToGrid(a);
+            b = ToGrid(b);
             bool shaft = a != b;
             float reach = radius + Pitch * (shaft ? 1.55f : 2.45f);
             int left = Max(0, FloorToInt((Min(a.x,b.x) - reach) / Pitch));
@@ -116,7 +139,7 @@ namespace RotateCarve
                 {
                     float angle = Lerp(angles[i], arm.Angle, t) + blade * arm.Pitch;
                     var tip = center + Board.Direction(angle) * (arm.Radius - WiperMesh.GripInset);
-                    Press(center, tip, 2.5f, 7.5f, Lerp(5.6f, 12.5f, speed), weight);
+                    Press(center, tip, 3.1f, 8.2f, Lerp(6.5f, 12.5f, speed), weight);
                     Press(tip, tip, WiperMesh.GripRadius, 14, Lerp(8, 18.5f, speed), weight);
                 }
             }
