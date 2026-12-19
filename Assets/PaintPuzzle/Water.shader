@@ -36,8 +36,8 @@ Shader "PaintPuzzle/Water" {
                 return o;
             }
 
-            TEXTURE2D(_Caustics); SAMPLER(sampler__Caustics);
-            TEXTURE2D(_Flow); SAMPLER(sampler__Flow);
+            TEXTURE2D(_Caustics); SAMPLER(sampler_Caustics);
+            TEXTURE2D(_Flow); SAMPLER(sampler_Flow);
             TEXTURE2D(_Shore); SAMPLER(sampler_Shore);
             CBUFFER_START(UnityPerMaterial)
             float4 _Map, _Ripple;
