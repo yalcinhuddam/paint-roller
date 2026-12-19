@@ -614,9 +614,9 @@ public static class BoardChecks
         CheckMultiBladeTurns();
         Board b = null;
         int[] counts = { 2, 3, 4, 7, 7, 9, 7, 9, 12, 6, 6, 9, 7, 14, 9,
-                              2, 5, 8, 4, 9, 4, 7, 9, 8, 11, 2, 5, 8, 5, 10 };
+                              2, 5, 8, 4, 9, 4, 7, 9, 8, 11, 2, 5, 8, 5, 10, 6 };
         int[] openers = { 2, 3, 2, 3, 2, 3, 0, 1, 3, 2, 3, 3, 3, 4, 2,
-                          2, 3, 2, 1, 2, 3, 2, 2, 2, 4, 1, 2, 3, 1, 1 };
+                          2, 3, 2, 1, 2, 3, 2, 2, 2, 4, 1, 2, 3, 1, 1, 5 };
         Check(Campaign.Count == counts.Length, "campaign length");
         void StartLevel(int number)
         {
@@ -739,6 +739,7 @@ public static class BoardChecks
         Solve(28, 1, 2, 6, 5, 3, 4, 7, 8);
         Solve(29, 1, 4, 5, 2, 3, 2, 3, 4);
         Solve(30, 5, 6, 4, 2, 1, 3, 10, 8, 7, 9, 10);
+        Solve(31, 1, 2, 3, 4, 5, 6);
 
         for (int i = 0; i < Campaign.Count; i++)
         {

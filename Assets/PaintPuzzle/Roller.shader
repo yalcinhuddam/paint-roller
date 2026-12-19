@@ -12,6 +12,7 @@ Shader "PaintPuzzle/Roller"
 
             half3 _Enamel;
             half _Opacity;
+            float4 _Glint;
             float _Contour;
             struct Input {
                 float4 vertex : POSITION;
@@ -37,10 +38,13 @@ Shader "PaintPuzzle/Roller"
                 Varyings o;
                 o.position = v.color.a > .5 ? UnityObjectToClipPos(v.vertex) : float4(0,0,0,1);
                 o.normal = UnityObjectToWorldNormal(v.normal).xzy * half3(1,1,-1);
-                o.toEye = UnityWorldSpaceViewDir(mul(unity_ObjectToWorld, v.vertex).xyz).xzy * half3(1,1,-1);
+                o.toEye = UNITY_MATRIX_V[2].xzy * half3(1,1,-1);
                 o.local = v.vertex.xyz;
                 o.surface = v.surface;
                 o.color = v.color.rgb;
+                #ifndef UNITY_COLORSPACE_GAMMA
+                    o.color = GammaToLinearSpace(o.color);
+                #endif
                 return o;
             }
             half4 frag(Varyings i) : SV_Target
@@ -49,13 +53,13 @@ Shader "PaintPuzzle/Roller"
                 if (_Opacity < 1)
                     clip(_Opacity - frac(52.982 * frac(dot(floor(i.position.xy), float2(.06711,.00584)))));
                 half3 n = normalize(i.normal);
-                half3 light = normalize(half3(-.48, .68, -.65));
+                half3 light = normalize(half3(0,0,-1) - .6 * UNITY_MATRIX_V[0].xzy * half3(1,1,-1) + .14 * i.toEye);
                 half3 view = normalize(i.toEye);
                 half3 h = normalize(light + view);
                 half3 reflection = reflect(-view, n);
                 half paint = i.surface.x, metal = saturate(i.surface.y);
                 half3 albedo = lerp(i.color.rgb, _Enamel, paint);
-                half diffuse = .55 + .6 * saturate(dot(n, light));
+                half diffuse = .43 + .69 * saturate(dot(n, light));
                 half3 base = albedo * diffuse;
 
                 // Broad sky reflection and a narrow studio strip on the polished steel.
@@ -67,7 +71,7 @@ Shader "PaintPuzzle/Roller"
                 base = lerp(base, albedo * chrome, metal);
                 half spec = pow(saturate(dot(n,h)), 36);
                 half rim = pow(1 - saturate(dot(n,view)), 3);
-                half gloss = .09 + .5 * paint * (1 - metal) + .42 * metal;
+                half gloss = .04 + .29 * paint * (1 - metal) + .32 * metal;
                 base += gloss * (spec + .28 * rim + .18 * strip);
                 // Roll the brightest steel highlights off before they clip to white.
                 half3 hot = max(0, base - .74);
@@ -76,14 +80,21 @@ Shader "PaintPuzzle/Roller"
                 // along the rolled bevel, driven by the actual view direction.
                 half edge = 1 - abs(n.z);
                 half sheen = 1 - smoothstep(.04, .38, abs(reflection.x + .52*reflection.y - .24));
-                base += _Contour * (.13 * sheen * paint + .26 * edge * strip * (paint + metal));
+                base += _Contour * (.036 * sheen * paint + .26 * edge * strip * (paint + metal));
+                if (metal > .5 && _Contour > .5)
+                {
+                    half gold = dot(n,h);
+                    base = albedo * (.32 + .75 * sky + .46 * strip);
+                    base += half3(1,.85,.5) * (.84 * pow(saturate(gold), 20) + .36 * strip);
+                }
+                base += _Glint.w * (1 - smoothstep(0, .19, abs(dot(i.local.xy, _Glint.xy) - _Glint.z)));
                 // A soft bounce on the rounded shoulders gives way to occlusion
                 // under the casing. Use model height so the gradient turns with the arm.
-                half height = smoothstep(2, 12, -i.local.z);
+                half height = smoothstep(-10, 1, -i.local.z);
                 half side = _Contour * edge;
                 half bounce = saturate(.5 - .5*n.x);
-                base += side * (.055 + .22*paint) * bounce * albedo;
-                base *= 1 - side * (.40 - .34*height);
+                base += side * (.025 + .09*paint) * bounce * albedo;
+                base *= 1 - side * (.46 - .31*height);
                 return half4(base, _Opacity);
             }
             ENDCG

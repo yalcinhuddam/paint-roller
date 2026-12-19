@@ -103,20 +103,21 @@ namespace RotateCarve
         public const float PivotRadius = Board.Hub * 1.25f, TouchPlane = -4.6f;
 
         static readonly Color32 Cream = new(255, 247, 216, 255);
-        static readonly Color32 Brass = new(245, 179, 43, 255);
+        static readonly Color32 Brass = new(249, 181, 51, 254);
 
         void Button(float x, float radius)
         {
-            Disc(radius * .94f, -11, -6, 1, Cream, x);
-            Disc(radius, -8, -1.8f, 3.8f, Enamel, x);
-            Disc(radius * .52f, -2.5f, 1.4f, 3.6f, Cream, x);
-            Disc(radius * .16f, 1.2f, 2, .5f, Enamel, x);
+            Disc(radius * .94f, -12, -6, 1.5f, Cream, x);
+            Disc(radius, -9, -.7f, 2.4f, Enamel, x);
+            Disc(radius * .71f, -1.2f, 1.9f, 2.25f, Cream, x);
+            Disc(radius * .247f, 1.85f, 2.7f, .6f, Brass, x);
+            Disc(radius * .204f, 2.5f, 4.6f, 1.85f, Brass, x);
         }
 
         public Mesh Build(float length, bool includeHub = true)
         {
             float tip = length - GripInset;
-            Part(0, tip, 2, 1.8f, -6, -2.5f, 1.5f, Brass);
+            Part(0, tip, 2.45f, 2.4f, -5.5f, -.35f, 2.3f, Brass);
             Button(tip, GripRadius);
             if (includeHub) Button(0, PivotRadius);
             return Finish("Paint roller " + length);

@@ -1,6 +1,16 @@
+Genel görsel güncelleme • Unity 6000.4.0f1
+Ana projede yerel MCP üzerinden BoardChecks.Run geçti. Capsule, Water, Roller ve Ice için ShaderUtil mesaj sayısı 0. Bağlantı PaintPuzzle.unity sahnesinde ve başlangıç bölümü 1 olarak doğrulandı.
+
+Play Mode test kopyasında 31 bölüm 211 dokunuşla çözüldü. Her bölüm sonunda boyanan kapsül sayısı toplam sayıya eşitti. 540 × 1080, 1080 × 540, 768 × 1024 ve 1180 × 820 düzenlerinde asimetrik güvenli alanla 27.392 kadraj ve koordinat kontrolü, 912 rulo başlığı seçimi geçti. Ses anahtarı, ipucu, önerilen rulonun hareketi ve yeniden başlatma kontrol edildi. Editör kopyasında başlangıçta UnityEditor.Search.SearchDatabase bir ArgumentOutOfRangeException kaydetti. Oyun kontrolleri tamamlandı ve işlem 0 koduyla kapandı. Cihaz performansı ve oyuncu testi yapılmadı.
+
+Paint-Roller-Polish.mp4 • Bölüm 1, 10 ve 26. Test kopyasında 30 kare/sn sabit zaman adımı ve 720 × 1440 çözünürlükte 678 kare kaydedildi. Oyun sesleri tetiklendikleri karelerde çevrimdışı birleştirildi. 22,6 saniyelik MP4 dosyasındaki görüntü ve ses kanalları doğrulandı.
+
 Unity 6000.4.0f1 • Paint Puzzle • Play Mode
 
-Kapsül gölgeleri ve boya damlaları • Unity 6.4
+31. bölüm • Tavşan
+Unity 6.4 BoardChecks ve Play Mode kontrolleri geçti. Silüetin 1.389 kapsülünün her birine en az bir rulo erişti. Yeniden başlatma boyayı sıfırladı. 31 bölümün tamamı 211 dokunmayla çözüldü. Üç ekran düzeninde 20.544 koordinat kontrolü geçti. Bunny.mp4, Unity'de 60 kare/saniye sabit zaman adımıyla kaydedilen 706 kareden oluşuyor. Oyun sesleri tetiklendikleri karelere göre çevrimdışı birleştirildi. Testler editör kopyasında yapıldı.
+
+Önceki sürüm • Kapsül gölgeleri ve boya damlaları • Unity 6.4
 Kapsül kenar gölgesi ve damla sıklığı artırıldı. BoardChecks.Run geçti. Sabit 60 kare/saniye adımıyla ilk bölümde 1.070/1.070, 10. bölümde 1.213/1.213 kapsül boyandı. Testte ilk bölümde 358, 10. bölümde 425 damla oluşturuldu. Aynı anda ekranda çizilen en yüksek damla sayıları 60 ve 97 olarak ölçüldü. 144 elemanlı havuz sınırına ulaşılmadı. İlk bölümün önizleme videosu güncellendi. Oyun sesleri tetiklendikleri karelere göre çevrimdışı birleştirildi. Fiziksel cihaz testi yapılmadı.
 
 Önceki sürüm • Çapraz kapsül sıraları • 50° kamera

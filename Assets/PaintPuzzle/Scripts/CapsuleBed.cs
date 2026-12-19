@@ -10,29 +10,28 @@ namespace RotateCarve
     {
         // Turn the lattice independently of the puzzles so a long board can
         // fill the screen while neighbouring crowns overlap diagonally.
-        public const float Pitch = 11.6f;
-        static readonly Vector2 Across = Board.Direction(31 * Deg2Rad);
-        static readonly Vector2 Down = Vector2.Perpendicular(Across);
-        public static readonly int Columns = CeilToInt((Board.Width * Across.x + Board.Height * Across.y) / Pitch);
-        public static readonly int Rows = CeilToInt((Board.Height * Across.x + Board.Width * Across.y) / Pitch);
-        static readonly Vector2 GridCenter = new Vector2(Columns, Rows) * (.5f * Pitch);
+        const float NormalPitch = 11.6f;
+        public float Pitch { get; private set; }
+        public int Columns { get; private set; }
+        public int Rows { get; private set; }
+        Vector2 across, down, gridCenter;
         Vector2 boardCenter;
 
-        static Vector2 ToBoard(Vector2 v) => Across * v.x + Down * v.y;
+        Vector2 ToBoard(Vector2 v) => across * v.x + down * v.y;
         public Vector2 Position(int col, int row) =>
-            boardCenter + ToBoard(new Vector2(col + .5f, row + .5f) * Pitch - GridCenter);
+            boardCenter + ToBoard(new Vector2(col + .5f, row + .5f) * Pitch - gridCenter);
         Vector2 ToGrid(Vector2 point)
         {
             var d = point - boardCenter;
-            return GridCenter + new Vector2(Vector2.Dot(d, Across), Vector2.Dot(d, Down));
+            return gridCenter + new Vector2(Vector2.Dot(d, across), Vector2.Dot(d, down));
         }
         struct Spring
         {
             public Vector3 Target, Offset, Velocity;
             public int Left, Above;
         }
-        readonly Spring[] cells = new Spring[Columns * Rows];
-        readonly int[] grid = new int[Columns * Rows];
+        Spring[] cells = System.Array.Empty<Spring>();
+        int[] grid = System.Array.Empty<int>();
         float[] angles = System.Array.Empty<float>();
         Vector2[] origins = System.Array.Empty<Vector2>();
         Board board;
@@ -42,6 +41,18 @@ namespace RotateCarve
         public void Reset(Board value)
         {
             board = value;
+            // A diamond grid gives the two halves of the face the same sampling.
+            Pitch = board.IsBunny ? 10.2f : NormalPitch;
+            across = Board.Direction((board.IsBunny ? 45 : 31) * Deg2Rad);
+            down = Vector2.Perpendicular(across);
+            Columns = CeilToInt((Board.Width * across.x + Board.Height * across.y) / Pitch);
+            Rows = CeilToInt((Board.Height * across.x + Board.Width * across.y) / Pitch);
+            gridCenter = new Vector2(Columns, Rows) * (.5f * Pitch);
+            if (cells.Length < Columns * Rows)
+            {
+                cells = new Spring[Columns * Rows];
+                grid = new int[cells.Length];
+            }
             boardCenter = new Vector2(Board.Width, value.PlayHeight) * .5f;
             count = 0;
             System.Array.Fill(grid, -1);
@@ -134,12 +145,19 @@ namespace RotateCarve
                 // Preserve the spread on short arms as the turn speed changes.
                 const float fullSpreadSpeed = 240 * Board.TurnSpeedScale;
                 float speed = dt > 0 ? SmoothStep(0, 1, travel / (fullSpreadSpeed * dt)) : 0;
-                Press(center, center, WiperMesh.PivotRadius, 12, 5.8f, weight);
+                Press(center, center, WiperMesh.PivotRadius, 12, 4.6f, weight);
                 for (int blade = 0; blade < arm.Blades; blade++)
                 {
                     float angle = Lerp(angles[i], arm.Angle, t) + blade * arm.Pitch;
                     var tip = center + Board.Direction(angle) * (arm.Radius - WiperMesh.GripInset);
-                    Press(center, tip, 3.1f, 8.2f, Lerp(6.5f, 12.5f, speed), weight);
+                    // Preload the next row just ahead of the moving rim.
+                    if (speed > .05f)
+                    {
+                        var ahead = Vector2.Perpendicular(Board.Direction(angle)) * Sign(arm.Angle - angles[i]);
+                        var lead = tip + ahead * (WiperMesh.GripRadius + Pitch * .45f);
+                        Press(lead, lead, Pitch, 3.8f, 2, weight * speed);
+                    }
+                    Press(center, tip, 4.25f, 10.8f, Lerp(6.7f, 12.5f, speed), weight);
                     Press(tip, tip, WiperMesh.GripRadius, 14, Lerp(8, 18.5f, speed), weight);
                 }
             }

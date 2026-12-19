@@ -18,6 +18,7 @@ namespace RotateCarve
 
         internal void Bind(Board board)
         {
+            hint = false;
             int id = board.IsPrototype ? -1 : Campaign.GuideArm(board.Level);
             enabled = id >= 0;
             Hand.enabled = enabled && board.Level == 0 && Hand.texture;
@@ -26,8 +27,25 @@ namespace RotateCarve
             SetVerticesDirty();
         }
 
+        bool hint;
+        internal void Highlight(Board board)
+        {
+            if (board.InMotion || board.Won || !board.CanMove(board.Selected)) return;
+            hint = true;
+            Hand.enabled = false;
+            arm = board.Arms[board.Selected];
+            start = Time.unscaledTime;
+            enabled = true;
+            SetVerticesDirty();
+        }
+
         internal void Refresh(Board board)
         {
+            if (hint)
+            {
+                if (board.InMotion || arm.Done || board.Won) hint = enabled = false;
+                return;
+            }
             if (!Hand.enabled)
             {
                 if (board.Progress > 0) enabled = false;
@@ -119,17 +137,24 @@ namespace RotateCarve
             float radius = WiperMesh.GripRadius + 5 + 1.5f * Sin(t * Board.Tau);
             Ring(radius, 2.3f, shadow);
             Ring(radius, 1.25f, light);
-            float a = arm.Angle + 24 / reach;
+            if (hint)
+            {
+                var halo = light;
+                halo.a = (byte)(225 * (1 - t));
+                Ring(radius + 13 * t, 1.5f, halo);
+            }
+            float direction = arm.ReverseNext ? -1 : 1;
+            float a = arm.Angle + direction * 24 / reach;
             for (int j = 0; j < 9; j++)
             {
                 float r = 1.7f + 1.5f * Clamp01(1 - Abs(j - t * 11) * .6f);
-                var p = Point(a + j * .118f);
+                var p = Point(a + direction * j * .118f);
                 Dot(p, r + 1, shadow);
                 Dot(p, r, light);
             }
-            Vector2 axis = Board.Direction(a + 1.14f);
-            Vector2 tip = Point(a + 1.14f);
-            Vector2 tangent = Vector2.Perpendicular(axis);
+            Vector2 axis = Board.Direction(a + direction * 1.14f);
+            Vector2 tip = Point(a + direction * 1.14f);
+            Vector2 tangent = Vector2.Perpendicular(axis) * direction;
             void Arrow(float size, Color32 tint)
             {
                 int k = vh.currentVertCount;

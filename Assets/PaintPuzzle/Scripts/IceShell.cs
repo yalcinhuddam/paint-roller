@@ -58,7 +58,7 @@ namespace RotateCarve
             var sites = new List<Vector2>();
             var random = new System.Random(31);
             float Noise() => (float)random.NextDouble() - .5f;
-            for (float x = -6; x < length + 6; x += 10)
+            for (float x = -6; x < length + 6; x += 26)
             {
                 sites.Add(new Vector2(x + Noise() * 5, 4 + Noise() * 6));
                 sites.Add(new Vector2(x + 3 + Noise() * 5, -4 + Noise() * 6));
@@ -77,21 +77,31 @@ namespace RotateCarve
                     velocity = new Vector3(Noise() * 220, 62 + Noise() * 145, -35 - Noise() * 44),
                     spin = new Vector3(Noise(), Noise(), Noise()) * 1050
                 };
-                var top = new Vector3(center.x, center.y, -17.8f + Noise() * 2);
+                var top = new Vector3(center.x, center.y, -16.8f + Noise() * 1.1f);
+                Color32 pane = Color.Lerp(new Color32(9,137,199,132), new Color32(78,223,253,148), Noise()+.5f);
                 var bottom = new Vector3(center.x, center.y, -2);
                 for (int i = 0; i < cell.Count; i++)
                 {
                     Vector2 a = cell[i], b = cell[(i + 1) % cell.Count];
                     Vector3 Rim(Vector2 p, float scale, float z)
                         => new(center.x + (p.x - center.x) * scale, center.y + (p.y - center.y) * scale, z);
-                    var u = Rim(a, .78f, -16.4f);
-                    var v = Rim(b, .78f, -16.4f);
-                    var q = Rim(a, .98f, -12f);
-                    var r = Rim(b, .98f, -12f);
-                    Face(top, u, v, Color.Lerp(new Color32(56,156,217,104), new Color32(185,245,255,169), Noise()+.5f));
-                    Face(u, q, r, new Color32(93,184,242,205));
-                    Face(u, r, v, new Color32(233,255,255,240));
-                    Face(q, bottom, r, new Color32(50,133,209,220));
+                    var u = Rim(a, .91f, -16.4f);
+                    var v = Rim(b, .91f, -16.4f);
+                    var q = Rim(a, 1, -13.8f);
+                    var r = Rim(b, 1, -13.8f);
+                    Face(top, u, v, pane);
+                    // Mark exposed bevels separately from internal fracture seams.
+                    bool edge = false;
+                    for (int k = 0; k < outline.Count; ++k)
+                    {
+                        Vector2 from = outline[k], side = outline[(k+1) % outline.Count] - from;
+                        var normal = Vector2.Perpendicular(side.normalized);
+                        if (Abs(Vector2.Dot((a+b)*.5f - from, normal)) < .05f) { edge = true; break; }
+                    }
+                    var tint = edge ? new Color32(135,248,255,225) : new Color32(50,189,239,1);
+                    Face(u, q, r, tint);
+                    Face(u, r, v, tint);
+                    Face(q, bottom, r, new Color32(9,109,186,68));
                 }
                 shard.end = shape.Count;
                 shards.Add(shard);
@@ -100,6 +110,9 @@ namespace RotateCarve
             mesh.Clear();
             mesh.SetVertices(shape);
             mesh.SetColors(colors);
+            var along = new List<Vector2>(shape.Count);
+            foreach (var p in shape) along.Add(new Vector2((p.x + 13) / (length + 19), 0));
+            mesh.SetUVs(0, along);
             mesh.SetTriangles(indices, 0);
         }
 
@@ -128,9 +141,10 @@ namespace RotateCarve
             indices.Add(n); indices.Add(n + 1); indices.Add(n + 2);
         }
 
-        public bool Render(Transform model, float age)
+        public bool Render(Transform model, float age, float damage)
         {
             if (!visible) return false;
+            material.SetFloat("_Crack", damage);
             if (age >= .85f) { Hide(); return true; }
             if (age < 0 || !renderer.enabled)
             {

@@ -8,20 +8,21 @@ namespace RotateCarve
     // Coordinates match Board and PaintMask. A shared tile is created once, regardless of overlap.
     internal sealed class PaintField
     {
-        const float Pitch = CapsuleBed.Pitch;
         const float Height = 30;
         const float FixtureTop = 22;
         readonly CapsuleBed bed = new();
         const int BatchSize = 250;
         static readonly int Stamp = Shader.PropertyToID("_Stamp");
+        internal static readonly int Pigment = Shader.PropertyToID("_Pigment");
         static readonly Color32[] Palette = {
-            new(246, 5, 89, 255), new(105, 66, 252, 255), new(9, 214, 137, 255),
-            new(255, 91, 32, 255), new(36, 116, 255, 255)
+            new(235, 17, 91, 255), new(105, 66, 252, 255), new(9, 214, 137, 255),
+            new(255, 91, 32, 255), new(19, 105, 237, 255)
         };
         sealed class Batch
         {
             public readonly Matrix4x4[] Matrices = new Matrix4x4[BatchSize];
             public readonly Vector4[] Stamps = new Vector4[BatchSize];
+            public readonly Vector4[] Colors = new Vector4[BatchSize];
             public readonly MaterialPropertyBlock Properties = new();
             public int Count;
         }
@@ -33,6 +34,11 @@ namespace RotateCarve
         static readonly int Clock = Shader.PropertyToID("_PaintClock");
         static readonly int Wave = Shader.PropertyToID("_Wave");
         Vector4 wave;
+        readonly Waterline waterline;
+        Vector2 lastContact;
+        float entryAt;
+        static readonly int Entry = Shader.PropertyToID("_Entry");
+        float fittedSize;
         readonly GameObject sea;
         readonly MaterialPropertyBlock single = new();
         Board current;
@@ -57,7 +63,7 @@ namespace RotateCarve
             sea.transform.localPosition = new Vector3(160, -Height - 1.5f, -360);
             sea.transform.localRotation = Quaternion.Euler(90, 0, 0);
             sea.transform.localScale = Vector3.one * 7200;
-            sea.GetComponent<MeshRenderer>().sharedMaterial = water;
+            waterline = new Waterline(water, sea.GetComponent<MeshRenderer>());
         }
 
         public void Build(Board board)
@@ -66,17 +72,23 @@ namespace RotateCarve
             bed.Reset(board);
             TileCount = Painted = 0;
             NeedsSync = true;
-            Ink = Palette[board.Level % Palette.Length];
+            Ink = board.IsBunny ? BunnyPicture.Fur : Palette[board.Level % Palette.Length];
             material.SetColor("_Ink", Ink);
-            beads.Reset(Ink);
-            Vector2 center = Vector2.zero;
+            beads.Reset();
+            waterline.Reset();
+            entryAt = Time.unscaledTime;
+            lastContact = new Vector2(Board.Width, board.PlayHeight) * .5f;
             foreach (var part in batches) part.Count = 0;
-            var size = new Vector3(Pitch * .994f, Height * .5f, Pitch * .994f);
-            for (int row = 0; row < CapsuleBed.Rows; row++)
-            for (int col = 0; col < CapsuleBed.Columns; col++)
+            var size = new Vector3(bed.Pitch * .994f, Height * .5f, bed.Pitch * .994f);
+            bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
+            for (int row = 0; row < bed.Rows; row++)
+            for (int col = 0; col < bed.Columns; col++)
             {
                 var point = bed.Position(col, row);
                 if (point.x < 0 || point.x >= Board.Width || point.y < 0 || point.y >= board.PlayHeight) continue;
+                Color ink = Ink;
+                float motion = 0;
+                if (board.IsBunny && !BunnyPicture.Sample(point, out ink, out motion)) continue;
                 foreach (var arm in board.Arms)
                 {
                     var origin = arm.Origin;
@@ -85,26 +97,22 @@ namespace RotateCarve
                     var radius = arm.CutRadius - 1;
                     if ((point-origin).sqrMagnitude > radius*radius) continue;
                     bed.Add(col, row);
-                    center += point;
+                    waterline.Stamp(point, bed.Pitch);
                     int index = TileCount++ / BatchSize;
                     if (index == batches.Count) batches.Add(new Batch());
                     var part = batches[index];
                     int i = part.Count++;
                     part.Matrices[i] = Matrix4x4.TRS(new Vector3(point.x, -size.y, -point.y), Quaternion.identity, size);
                     part.Stamps[i] = Vector4.zero;
+                    Color color = linear ? ink.linear : ink;
+                    part.Colors[i] = new Vector4(color.r, color.g, color.b, motion);
                     break;
                 }
             }
-            center /= Max(1, TileCount);
-            float outer = 1;
+            waterline.Bake();
             foreach (var part in batches)
-                for (int i = 0; i < part.Count; i++)
-                {
-                    var m = part.Matrices[i];
-                    outer = Max(outer, (new Vector2(m.m03, -m.m23) - center).sqrMagnitude);
-                }
-            // The crest reaches the last capsule in 0.51 s on any board.
-            wave = new Vector4(center.x, -center.y, .51f / Sqrt(outer), -1);
+                if (part.Count > 0) part.Properties.SetVectorArray(Pigment, part.Colors);
+            wave = new Vector4(0, 0, 0, -1);
             material.SetVector(Wave, wave);
             bed.Initialize(Time.unscaledTime);
             UploadPose();
@@ -128,13 +136,19 @@ namespace RotateCarve
         public void Animate()
         {
             material.SetFloat(Clock, Time.unscaledTime + 1);
+            if (current.InMotion) entryAt = float.NegativeInfinity;
+            float entry = SmoothStep(0, 1, (Time.unscaledTime - entryAt) / .24f);
+            waterline.Animate(current.Chain, Time.unscaledTime, entry);
+            material.SetFloat(Entry, entry);
+            if (current.IsBunny && current.Won) camera.orthographicSize = ViewSize();
             if (bed.Step(Time.unscaledDeltaTime, Time.unscaledTime)) UploadPose();
         }
 
         // Use the closest moving shaft for overlapping sweeps. The colour starts
         // at its head and travels back to the pivot, independent of grid order.
-        float FlowDelay(Vector2 point)
+        float FlowDelay(Vector2 point, out Vector2 wake)
         {
+            wake = Vector2.zero;
             float best = float.PositiveInfinity, delay = 0;
             foreach (var arm in current.Arms)
             {
@@ -148,10 +162,31 @@ namespace RotateCarve
                     float d = (relative - dir * along).sqrMagnitude;
                     if (d >= best) continue;
                     best = d;
+                    wake = Vector2.Perpendicular(dir) * (arm.motion == Board.Motion.Reverse ? -1 : 1);
                     delay = Min(.075f, (length - along) * .00085f);
                 }
             }
             return delay;
+        }
+
+        // A picture can leave part of a turning circle over the water.
+        // Finish the sweep once every actual capsule in reach is painted.
+        public bool Covers(PaintMask mask, Board.Arm arm)
+        {
+            if (!current.IsBunny) return mask.Covers(arm);
+            float radius = arm.CutRadius - 1;
+            foreach (var part in batches)
+            {
+                for (int i = 0; i < part.Count; i++)
+                {
+                    if (part.Stamps[i].x > 0) continue;
+                    var m = part.Matrices[i];
+                    var pos = new Vector2(m.m03, -m.m23);
+                    if ((pos - arm.Origin).sqrMagnitude <= radius * radius && !mask.IsCleared(pos))
+                        return false;
+                }
+            }
+            return true;
         }
 
         public int Apply(PaintMask mask)
@@ -160,11 +195,7 @@ namespace RotateCarve
             int fresh = 0;
             // Zero is untouched. A positive timestamp also drives the brief wet finish.
             float now = Time.unscaledTime;
-            if (current.Won && wave.w < 0)
-            {
-                wave.w = now + 1 + .11f;
-                material.SetVector(Wave, wave);
-            }
+            float latest = -1;
             foreach (var part in batches)
             {
                 int before = fresh;
@@ -172,13 +203,30 @@ namespace RotateCarve
                 {
                     if (part.Stamps[i].x > 0) continue;
                     var pos = new Vector2(part.Matrices[i].m03, -part.Matrices[i].m23);
-                    if (!current.Won && !mask.IsCleared(pos)) continue;
-                    float start = now + FlowDelay(pos);
+                    if ((current.IsBunny || !current.Won) && !mask.IsCleared(pos)) continue;
+                    float start = now + FlowDelay(pos, out var wake);
+                    if (start > latest && (!current.Won || mask.IsCleared(pos)))
+                    {
+                        latest = start;
+                        lastContact = pos;
+                    }
                     part.Stamps[i].x = 1 + start;
-                    if (!current.Won) beads.Emit(pos, start);
+                    if (!current.Won) beads.Emit(pos, start, part.Colors[i], wake);
                     fresh++;
                 }
                 if (fresh > before) part.Properties.SetVectorArray(Stamp, part.Stamps);
+            }
+            if (current.Won && wave.w < 0)
+            {
+                float outer = 1;
+                foreach (var part in batches)
+                    for (int i = 0; i < part.Count; i++)
+                    {
+                        var m = part.Matrices[i];
+                        outer = Max(outer, (new Vector2(m.m03, -m.m23) - lastContact).sqrMagnitude);
+                    }
+                wave = new Vector4(lastContact.x, -lastContact.y, .46f / Sqrt(outer), now + 1.16f);
+                material.SetVector(Wave, wave);
             }
             Painted += fresh;
             return fresh;
@@ -196,6 +244,7 @@ namespace RotateCarve
                 else for (int i = 0; i < part.Count; i++)
                 {
                     single.SetVector(Stamp, part.Stamps[i]);
+                    single.SetVector(Pigment, part.Colors[i]);
                     Graphics.DrawMesh(capsule, part.Matrices[i], material, 0, camera, 0, single,
                         ShadowCastingMode.Off, false, null, LightProbeUsage.Off);
                 }
@@ -204,9 +253,16 @@ namespace RotateCarve
 
         public void Dispose()
         {
+            waterline.Dispose();
             beads.Dispose();
             Object.Destroy(material);
             Object.Destroy(sea);
+        }
+
+        float ViewSize()
+        {
+            if (!current.IsBunny || !current.Won) return fittedSize;
+            return fittedSize * SmoothStep(1, 1.05f, (Time.unscaledTime - current.CompletedAt) / .95f);
         }
 
         public Vector2 BoardPoint(float u, float v)
@@ -248,7 +304,8 @@ namespace RotateCarve
             camera.nearClipPlane = 1;
             camera.farClipPlane = 2500;
             camera.aspect = screen.x / screen.y;
-            camera.orthographicSize = screen.y * unitsPerPoint * .5f;
+            fittedSize = screen.y * unitsPerPoint * .5f;
+            camera.orthographicSize = ViewSize();
             camera.ResetProjectionMatrix();
         }
     }

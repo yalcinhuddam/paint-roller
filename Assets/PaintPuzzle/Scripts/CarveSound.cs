@@ -224,7 +224,7 @@ namespace RotateCarve
             effects.PlayOneShot(pop, count == 1 ? .85f : .38f);
             effects.PlayOneShot(comboNotes[Min(count, comboNotes.Length) - 1]);
             if (!won) yield break;
-            // Follow the crest from the centre of the board to its rim.
+            // Follow the crest from the final contact to the far edge.
             float at = start + .22f;
             foreach (var note in notes)
             {

@@ -19,6 +19,8 @@ namespace RotateCarve
         readonly List<Part[]> models = new();
         readonly List<IceShell> ice = new();
         readonly Shader iceShader;
+        readonly Material[] steel = new Material[2];
+        static readonly int Glint = Shader.PropertyToID("_Glint");
         Board current;
 
 
@@ -43,16 +45,20 @@ namespace RotateCarve
             }
             normal = Finish("Paint", new Color32(9, 201, 194, 255));
             selected = Finish("Active paint", new Color32(255, 180, 23, 255));
-            contact = Finish("Impact", new Color32(255, 67, 27, 255));
+            contact = Finish("Impact", new Color32(255, 157, 37, 255));
             silver = Finish("Chain steel", new Color32(161, 180, 197, 255), cutter: false);
-            for (int i = 0; i < ropes.Length; i++) ropes[i] = new Part(fixtures, "Chain " + (i + 1));
+            for (int i = 0; i < ropes.Length; i++)
+            {
+                ropes[i] = new Part(fixtures, "Chain " + (i + 1));
+                steel[i] = new Material(silver);
+            }
             mechanisms = new MechanismView(fixtures, silver);
         }
 
         public void SetPaint(Color color)
         {
             normal.SetColor("_Enamel", color);
-            selected.SetColor("_Enamel", Color.Lerp(color, Color.white, .075f));
+            selected.SetColor("_Enamel", Color.Lerp(color, Color.white, .022f));
         }
 
         // Intersect in cutter space so camera tilt and housing height affect
@@ -204,25 +210,36 @@ namespace RotateCarve
                 {
                     links[i].Update(tether, now);
                     ropes[i].Position(links[i].Origin);
-                    var finish = flash && board.Hit == -1 && board.Taut == tether ? contact : silver;
-                    ropes[i].Show(Quaternion.identity, chainScale, finish);
+                    bool taut = flash && board.Hit == -1 && board.Taut == tether && tether.Attached;
+                    var span = tether.End - tether.Start;
+                    var axis = span / Max(1, span.sqrMagnitude);
+                    steel[i].SetVector(Glint, taut
+                        ? new Vector4(axis.x, -axis.y, (now - board.HitAt) / .36f - .56f, .85f)
+                        : Vector4.zero);
+                    ropes[i].Show(Quaternion.identity, chainScale, steel[i]);
                 }
                 else ropes[i].Hide();
             }
             for (int i = 0; i < board.Arms.Length; i++)
             {
                 var arm = board.Arms[i];
-                if (board.PrototypeIndex == 10 && i == 0) models[i][0].Position(arm.Origin, WiperMesh.TouchPlane);
-                float opacity = arm.Done ? 1 - SmoothStep(0, 1, (now - arm.Removed) / .29f) : 1;
+                float exit = arm.Done ? Clamp01((now - arm.Removed) / .205f) : 0;
+                float opacity = 1 - SmoothStep(0, 1, (exit - .67f) / .33f);
+                float press = arm.Moving && !arm.Recoiling ? Sin(PI * Clamp01(arm.elapsed / .12f)) : 0;
+                var scale = wiperScale;
+                scale.z *= 1 - .05f * press;
+                scale.x *= 1 - .85f * SmoothStep(0, 1, exit);
+                scale.y *= 1 - .49f * exit * exit;
                 var finish = now - arm.ImpactAt < .43f ? contact
                     : arm.Moving || board.Selected == i ? selected : normal;
                 for (int j = 0; j < arm.Blades; j++)
                 {
                     var model = models[i][j];
                     var rotation = Quaternion.AngleAxis(-arm.BladeAngle(j) * Rad2Deg, Vector3.forward);
-                    if (opacity > 0) model.Show(rotation, wiperScale, finish, opacity);
+                    model.Position(arm.Origin, WiperMesh.TouchPlane - press * 1.45f);
+                    if (opacity > 0) model.Show(rotation, scale, finish, opacity);
                     else model.Hide();
-                    if (i == board.IceIndex) ice[j].Render(model.Model, now - board.IceBrokenAt);
+                    if (i == board.IceIndex) ice[j].Render(model.Model, now - board.IceBrokenAt, 1f - (float)board.IceRemaining / board.IceGoal);
                 }
             }
 
@@ -235,6 +252,7 @@ namespace RotateCarve
             mechanisms.Dispose();
             foreach (var mesh in meshes.Values) Object.Destroy(mesh);
             foreach (var chainMesh in chains.Values) Object.Destroy(chainMesh.Mesh);
+            foreach (var mat in steel) Object.Destroy(mat);
             Object.Destroy(silver);
             Object.Destroy(normal);
             Object.Destroy(selected);

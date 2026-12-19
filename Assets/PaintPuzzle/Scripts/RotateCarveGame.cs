@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using static UnityEngine.Mathf;
@@ -32,7 +31,11 @@ namespace RotateCarve
         const string SaveKey = "PaintPuzzle.Campaign";
         const float ContinueAfter = 1.05f;
         WiperView wipers;
-        RectTransform root, hud, menu;
+        [SerializeField] Font interfaceFont;
+        RectTransform root, hud, header, menu, knob, stagePanel, scrim;
+        Pill toggle;
+        Text menuTitle, stageName;
+        float loadedAt, shownProgress;
         Canvas canvas;
         Font font;
         PaintField field;
@@ -44,20 +47,20 @@ namespace RotateCarve
         public int Painted => field.Painted;
         public int TileCount => field.TileCount;
 
-        Text title, message, volume, iceCount;
+        Text title, message, iceCount;
         int displayedIce;
         float icePulseAt;
         Pill iceBadge, pause;
-        CanvasGroup notice, stageTag;
+        CanvasGroup notice, opening;
         sealed class ComboBadge
         {
             public RectTransform Rect;
             public CanvasGroup Group;
             public Text Multiplier;
-            public Vector2 Origin;
+
             public float Started;
         }
-        readonly System.Collections.Generic.List<ComboBadge> comboBadges = new();
+        ComboBadge combo;
         const float ComboLifetime = .9f;
         Board.Arm previousFinish;
         TurnGuide guide;
@@ -83,7 +86,7 @@ namespace RotateCarve
         Text Label(string str, float x, float y, float w, float h, int size, string hex = "fff2d3", TextAnchor align = TextAnchor.MiddleLeft, Transform parent = null)
         {
             var t = Box(parent ? parent : root, str, x, y, w, h).gameObject.AddComponent<Text>();
-            t.raycastTarget = false; t.font = font; t.fontSize = size; t.fontStyle = FontStyle.Bold;
+            t.raycastTarget = false; t.font = font; t.fontSize = size; t.fontStyle = interfaceFont ? FontStyle.Normal : FontStyle.Bold;
             t.color = Hex(hex); t.text = str; t.alignment = align; t.verticalOverflow = VerticalWrapMode.Overflow;
             t.supportRichText = false; return t;
         }
@@ -95,15 +98,16 @@ namespace RotateCarve
             p.raycastTarget = false;
             return p;
         }
-        Pill Button(Transform parent, string label, float x, float y, float w, float h, UnityEngine.Events.UnityAction action)
+        Pill Button(Transform parent, string label, float x, float y, float w, float h, UnityEngine.Events.UnityAction action, string tint = "fffae9", string ink = "123e48")
         {
-            var p = Shape(parent, label, x, y, w, h, h * .5f, "113d40ed");
+            var p = Shape(parent, label, x, y, w, h, h * .5f, tint);
+            p.Raised = true;
             p.raycastTarget = true;
             var button = p.gameObject.AddComponent<Button>();
             button.targetGraphic = p;
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             button.onClick.AddListener(action);
-            Label(label, 0, 0, w, h, 14, "fff2d3", TextAnchor.MiddleCenter, p.transform);
+            if (label.Length > 0) Label(label, 0, -1, w, h, 15, ink, TextAnchor.MiddleCenter, p.transform);
             return p;
         }
 
@@ -117,16 +121,27 @@ namespace RotateCarve
             screen = size;
             safe = safeArea;
             if (safe.width < 1 || safe.height < 1) safe = new Rect(Vector2.zero, screen);
-            canvas.scaleFactor = Min(safe.width / 320, safe.height / 510);
+            canvas.scaleFactor = Min(safe.width / 320, safe.height / (safe.width > safe.height ? 420 : 510));
             Vector2 units = safe.size / canvas.scaleFactor;
             Vector2 center = (safe.center - screen * .5f) / canvas.scaleFactor;
             hud.sizeDelta = new Vector2(320, units.y);
             hud.anchoredPosition = center;
+            scrim.sizeDelta = screen / canvas.scaleFactor;
+            scrim.anchoredPosition = -center;
             dirty = true;
-            // Reserve the header and prompt even while the prompt is fading out.
-            Vector2 room = new(units.x - 24, units.y - 120);
-            bool landscape = safe.width > safe.height && !Puzzle.IsPrototype;
-            field.Fit(Puzzle, screen / canvas.scaleFactor, center, room, cameraTilt, landscape);
+            // Keep room for the opening label, combo and prompt even between fades.
+            bool landscape = safe.width > safe.height && !Puzzle.IsPrototype && !Puzzle.IsBunny;
+            bool side = Puzzle.IsBunny && units.x > 740;
+            Vector2 room = new(units.x - 24, units.y - 132);
+            Vector2 target = center + Vector2.down * 8;
+            header.anchoredPosition = Vector2.zero;
+            if (side)
+            {
+                header.anchoredPosition = new Vector2(160 - units.x * .5f, 0);
+                room = new Vector2(units.x - 342, units.y - 80);
+                target = center + new Vector2(156, 20);
+            }
+            field.Fit(Puzzle, screen / canvas.scaleFactor, target, room, cameraTilt, landscape);
             if (guide.enabled) guide.SetVerticesDirty();
             chips.SetVerticesDirty();
             if (Puzzle.Frozen) PositionIceBadge();
@@ -155,7 +170,7 @@ namespace RotateCarve
                 fieldCamera = new GameObject("Board Camera").AddComponent<Camera>();
                 fieldCamera.transform.SetParent(transform, false);
             }
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            font = interfaceFont ? interfaceFont : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var ui = new GameObject("Paint Puzzle", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
             ui.transform.SetParent(transform, false);
             canvas = ui.GetComponent<Canvas>();
@@ -172,7 +187,7 @@ namespace RotateCarve
             guide = Box(root, "First turn", 0, 0, Board.Width, Board.Height).gameObject.AddComponent<TurnGuide>();
             guide.raycastTarget = false;
             guide.Project = Project;
-            var hand = Box(guide.transform, "Tap hand", 0, 0, 60, 60).gameObject.AddComponent<RawImage>();
+            var hand = Box(guide.transform, "Tap hand", 0, 0, 48, 48).gameObject.AddComponent<RawImage>();
             hand.texture = tapHand;
             hand.raycastTarget = false;
             hand.rectTransform.pivot = new Vector2(.414f, .91f); // Fingertip
@@ -183,61 +198,82 @@ namespace RotateCarve
 
             hud = Box(ui.transform, "HUD", 0, 0, 320, 510);
             hud.anchorMin = hud.anchorMax = hud.pivot = Vector2.one * .5f;
-            var tag = Shape(hud, "Stage", 64, 4, 192, 27, 14, "10383de6");
-            stageTag = tag.gameObject.AddComponent<CanvasGroup>();
-            title = Label("", 2, 0, 188, 27, 13, "fff3d7", TextAnchor.MiddleCenter, tag.transform);
-            title.horizontalOverflow = HorizontalWrapMode.Overflow;
-            title.resizeTextForBestFit = true;
-            title.resizeTextMinSize = 10;
-            title.resizeTextMaxSize = 13;
-            var track = Shape(hud, "Coverage", 65, 35, 190, 12, 6, "10383de6");
-            progress = Shape(track.transform, "Paint", 2, 2, 0, 8, 4, "ffffff");
-            percent = Label("", 2, 12, 48, 22, 13, "ffffff", TextAnchor.MiddleCenter, hud);
-            percent.gameObject.AddComponent<Outline>().effectColor = Hex("123653");
-            comboBadges.Clear();
-            pause = Button(hud, "II", 276, 6, 35, 35, () => ShowMenu(true));
-            var banner = Shape(hud, "Prompt", 15, -52, 290, 42, 18, "10383de8");
+            header = Box(hud, "Header", 0, 0, 320, 74);
+            var tag = Shape(header, "Stage", 19, 12, 238, 33, 17, "fff7df");
+            tag.Raised = true;
+            stagePanel = tag.rectTransform;
+            title = Label("", 6, -1, 72, 33, 14, "143e48", TextAnchor.MiddleCenter, tag.transform);
+            var track = Shape(tag.transform, "Coverage", 81, 10, 105, 13, 7, "d9d8c6");
+            track.Inset = true;
+            progress = Shape(track.transform, "Paint", 0, 0, 0, 13, 7, "ffffff");
+            progress.Gloss = true;
+            percent = Label("", 187, -1, 51, 33, 14, "143e48", TextAnchor.MiddleCenter, tag.transform);
+            pause = Button(header, "", 267, 9, 39, 39, () => ShowMenu(true));
+            pause.name = "Pause";
+            Shape(pause.transform, "Left bar", 13, 11, 4.3f, 16, 2.2f, "153e47");
+            Shape(pause.transform, "Right bar", 21.7f, 11, 4.3f, 16, 2.2f, "153e47");
+            stageName = Label("", 10, 49, 300, 21, 14, "164a51", TextAnchor.MiddleCenter, header);
+            opening = stageName.gameObject.AddComponent<CanvasGroup>();
+            combo = CreateComboBadge();
+
+            var banner = Shape(hud, "Prompt", 15, -51, 290, 40, 20, "103e48ee");
+            banner.Shadow = true;
             banner.rectTransform.anchorMin = banner.rectTransform.anchorMax = Vector2.zero;
             notice = banner.gameObject.AddComponent<CanvasGroup>();
-            message = Label("", 9, 0, 272, 42, 13, "fff4db", TextAnchor.MiddleCenter, banner.transform);
-            message.rectTransform.anchorMin = Vector2.zero;
-            message.rectTransform.anchorMax = Vector2.one;
-            message.rectTransform.sizeDelta = new Vector2(-18, 0);
-            menu = Box(hud, "Pause", 0, 0, 188, 216);
+            message = Label("", 8, -1, 274, 40, 13, "fff6df", TextAnchor.MiddleCenter, banner.transform);
+            message.resizeTextForBestFit = true;
+            message.resizeTextMinSize = 10;
+            message.resizeTextMaxSize = 13;
+            menu = Box(hud, "Pause menu", 0, 0, 232, 252);
             menu.anchorMin = menu.anchorMax = menu.pivot = Vector2.one * .5f;
-            Shape(menu, "Panel", 0, 0, 188, 216, 24, "fff2d9");
-            Button(menu, "Devam et", 16, 16, 156, 40, () => ShowMenu(false));
-            Button(menu, "İpucu", 16, 64, 156, 40, () => { ShowMenu(false); Puzzle.Hint(); ShowNotice(Puzzle.Message); });
-            Button(menu, "Baştan", 16, 112, 156, 40, () => Load(Puzzle.Level));
-            volume = Button(menu, "Ses açık", 16, 160, 156, 40, () =>
+            var dim = Shape(menu, "Scrim", 0, 0, 0, 0, 0, "002e4375");
+            dim.raycastTarget = true;
+            scrim = dim.rectTransform;
+            scrim.anchorMin = scrim.anchorMax = scrim.pivot = Vector2.one * .5f;
+            Shape(menu, "Panel", 0, 0, 232, 252, 26, "fff6de").Raised = true;
+            Label("Duraklatıldı", 0, 14, 232, 32, 22, "143e48", TextAnchor.MiddleCenter, menu);
+            menuTitle = Label("", 8, 45, 216, 20, 12, "466963", TextAnchor.MiddleCenter, menu);
+            Button(menu, "Devam et", 18, 77, 196, 44, () => ShowMenu(false), "086a65", "ffffff");
+            Button(menu, "İpucu", 18, 135, 92, 42, () =>
+            {
+                ShowMenu(false);
+                Puzzle.Hint();
+                guide.Highlight(Puzzle);
+                ShowNotice(Puzzle.Message);
+            }, "e0ebdd");
+            Button(menu, "Baştan", 122, 135, 92, 42, () => Load(Puzzle.Level), "e0ebdd");
+            var audioRow = Button(menu, "", 18, 192, 196, 42, () =>
             {
                 Sound.Toggle();
-                volume.text = Sound.Muted ? "Ses kapalı" : "Ses açık";
-            }).GetComponentInChildren<Text>();
+                SyncSoundSwitch();
+            });
+            audioRow.name = "Sound";
+            audioRow.Raised = false;
+            audioRow.color = Color.clear;
+            Label("Ses", 9, 0, 80, 42, 15, "143e48", TextAnchor.MiddleLeft, audioRow.transform);
+            toggle = Shape(audioRow.transform, "Switch", 144, 9, 44, 24, 12, "08786c");
+            knob = Shape(toggle.transform, "Knob", 23, 3, 18, 18, 9, "fffdf1").rectTransform;
+            SyncSoundSwitch();
         }
-        ComboBadge GetComboBadge()
-        {
-            foreach (var item in comboBadges)
-                if (!item.Rect.gameObject.activeSelf) return item;
 
-            var pill = Shape(root, "Combo", 0, 0, 136, 36, 18, "103c3f");
-            pill.Border = Hex("ffed99");
+        void SyncSoundSwitch()
+        {
+            toggle.color = Hex(Sound.Muted ? "74888a" : "08786c");
+            knob.anchoredPosition = new Vector2(Sound.Muted ? 3 : 23, -3);
+        }
+
+        ComboBadge CreateComboBadge()
+        {
+            var pill = Shape(header, "Combo", 160, 62, 104, 23, 12, "103c3f");
             pill.Shadow = true;
             var rect = pill.rectTransform;
             rect.pivot = Vector2.one * .5f;
             var group = pill.gameObject.AddComponent<CanvasGroup>();
             group.blocksRaycasts = false;
-            Label("Combo", 5, 0, 78, 36, 19, "fff8da", TextAnchor.MiddleCenter, rect);
-            var badge = Shape(rect, "Multiplier", 84, 4, 48, 28, 14, "ffcf42");
-            var multiplier = Label("", 0, 0, 48, 28, 20, "133c36", TextAnchor.MiddleCenter, badge.transform);
-            for (int i = 0; i < 2; i++)
-            {
-                var diamond = Shape(rect, "Glint", i == 0 ? -14 : 146, 15, 7, 7, 1, "ffe477");
-                diamond.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
-            }
-            var created = new ComboBadge { Rect = rect, Group = group, Multiplier = multiplier };
-            comboBadges.Add(created);
-            return created;
+            Label("Kombo", 0, 0, 66, 23, 13, "fff8da", TextAnchor.MiddleCenter, rect);
+            var badge = Shape(rect, "Multiplier", 64, 2, 38, 19, 10, "ffcf42");
+            var multiplier = Label("", 0, 0, 38, 19, 14, "133c36", TextAnchor.MiddleCenter, badge.transform);
+            return new ComboBadge { Rect = rect, Group = group, Multiplier = multiplier };
         }
 
         void FinishCutter(Board.Arm arm)
@@ -250,48 +286,34 @@ namespace RotateCarve
                 if (count == 2 && arm.Removed - previousFinish.Removed < .29f)
                     chips.ComboBurst(previousFinish, count);
                 chips.ComboBurst(arm, count);
-                var badge = GetComboBadge();
-                badge.Origin = arm.Origin;
-                badge.Started = arm.Removed;
-                badge.Multiplier.text = "x" + count;
-                badge.Rect.gameObject.SetActive(true);
+                combo.Started = arm.Removed;
+                combo.Multiplier.text = "×" + count;
+                combo.Rect.gameObject.SetActive(true);
             }
             if (arm.stoppedByImpact) noticeUntil = 0;
             previousFinish = arm;
         }
 
-        void RenderComboBadges(float now)
+        void RenderCombo(float now)
         {
-            // Project each finish separately so rapid combos can float up together.
-            foreach (var badge in comboBadges)
+            if (!combo.Rect.gameObject.activeSelf) return;
+            float t = (now - combo.Started) / ComboLifetime;
+            if (t >= 1)
             {
-                if (!badge.Rect.gameObject.activeSelf) continue;
-                float t = (now - badge.Started) / ComboLifetime;
-                if (t >= 1)
-                {
-                    badge.Rect.gameObject.SetActive(false);
-                    continue;
-                }
-
-                float pop = Sin(PI * Clamp01(t * 4));
-                float fade = SmoothStep(0, 1, (t - .52f) / .48f);
-                badge.Group.alpha = menu.gameObject.activeSelf ? 0 : 1 - fade;
-                badge.Rect.localScale = Vector3.one * (.66f + .055f * pop - .04f * fade);
-                Vector2 p = Project(badge.Origin);
-                // Keep the glints and shadow inside the device safe area.
-                float scale = canvas.scaleFactor;
-                p.x = Clamp(p.x, safe.xMin / scale + 60, safe.xMax / scale - 60);
-                float top = (safe.yMax - screen.y) / scale - 16;
-                p.y = Clamp(p.y, (safe.yMin - screen.y) / scale + 16, top);
-                p.y += Min(36, top - p.y) * (1 - (1 - t) * (1 - t));
-                badge.Rect.anchoredPosition = p;
+                combo.Rect.gameObject.SetActive(false);
+                return;
             }
+            float pop = Sin(PI * Clamp01(t * 4));
+            float fade = SmoothStep(0, 1, (t - .52f) / .48f);
+            combo.Group.alpha = 1 - fade;
+            combo.Rect.localScale = Vector3.one * (.91f + .09f * pop - .08f * fade);
         }
 
         void ShowMenu(bool open)
         {
             ReleaseGrip();
             menu.gameObject.SetActive(open);
+            header.gameObject.SetActive(!open);
             guide.gameObject.SetActive(!open);
             pause.gameObject.SetActive(!open && !Puzzle.Won);
         }
@@ -352,6 +374,9 @@ namespace RotateCarve
         public void Load(int level)
         {
             displayedPercent = -1;
+            loadedAt = Time.unscaledTime;
+            stagePanel.anchoredPosition = new Vector2(19,-12);
+            shownProgress = 0;
             Sound.ResetSounds(); chips.Clear(); ReleaseGrip();
             displayedIce = 0;
             icePulseAt = float.NegativeInfinity;
@@ -363,7 +388,7 @@ namespace RotateCarve
             Puzzle.IsAreaCleared = arm =>
             {
                 RefreshMask();
-                return mask.Covers(arm);
+                return field.Covers(mask, arm);
             };
             Puzzle.Carved += (arm, a, b) => dirty = true;
             Puzzle.RailStroke += (arm, from, to) =>
@@ -377,7 +402,7 @@ namespace RotateCarve
                 chips.Spark(Puzzle.Contact);
             };
             Puzzle.ToothClick += Sound.Click;
-            foreach (var badge in comboBadges) badge.Rect.gameObject.SetActive(false);
+            combo.Rect.gameObject.SetActive(false);
             previousFinish = null;
             Puzzle.Finished += FinishCutter;
             field.Build(Puzzle);
@@ -388,7 +413,9 @@ namespace RotateCarve
             ShowNotice(Puzzle.Message);
 
             guide.Bind(Puzzle);
-            title.text = Puzzle.IsPrototype ? "Test · " + PrototypeNames[level] : "Bölüm " + (level + 1) + "  ·  " + Campaign.Get(level).Name;
+            title.text = (Puzzle.IsPrototype ? "Test " : "Bölüm ") + (level + 1);
+            stageName.text = Puzzle.IsPrototype ? PrototypeNames[level] : Campaign.Get(level).Name;
+            menuTitle.text = title.text + "  ·  " + stageName.text;
             dirty = true; Refresh(); Render();
         }
 
@@ -410,7 +437,8 @@ namespace RotateCarve
             if (b.Won)
             {
                 pause.gameObject.SetActive(false);
-                title.text = "Bölüm " + (b.Level + 1) + " tamamlandı!";
+                stageName.text = "Tamamlandı!";
+                stagePanel.anchoredPosition = new Vector2(41, -12);
                 message.text = b.Level == Count - 1 ? "Başa dönmek için dokun" : "Devam etmek için dokun";
 #if !UNITY_EDITOR
                 PlayerPrefs.SetInt(SaveKey, (b.Level + 1) % Count);
@@ -432,11 +460,11 @@ namespace RotateCarve
         void Render()
         {
             var b = Puzzle; float now = Time.unscaledTime;
-            RenderComboBadges(now);
+            RenderCombo(now);
             if (b.Frozen)
             {
-                float pulse = Sin(PI * Clamp01((now - icePulseAt) / .34f));
-                iceBadge.rectTransform.localScale = Vector3.one * (1 + .32f * pulse);
+                float pulse = Sin(PI * Clamp01((now - icePulseAt) / .25f));
+                iceBadge.rectTransform.localScale = Vector3.one * (1 + .19f * pulse);
             }
             if (dirty || field.NeedsSync)
             {
@@ -447,13 +475,19 @@ namespace RotateCarve
                 {
                     displayedPercent = value;
                     percent.text = value + "%";
-                    progress.rectTransform.sizeDelta = new Vector2(1.86f * value, 8);
                     progress.enabled = value > 0;
                 }
             }
             float elapsed = b.Won ? now - b.CompletedAt : 0;
-            stageTag.alpha = 1;
-            notice.alpha = b.Won ? SmoothStep(0, 1, (elapsed - .78f) / .28f) : Clamp01((noticeUntil - now) * 3);
+            if (shownProgress != displayedPercent)
+            {
+                shownProgress = MoveTowards(shownProgress, displayedPercent, Time.unscaledDeltaTime * 155);
+                progress.rectTransform.sizeDelta = new Vector2(1.05f * shownProgress, 13);
+            }
+            opening.alpha = combo.Rect.gameObject.activeSelf ? 0 : b.Won
+                ? SmoothStep(0, 1, (elapsed - .85f) / .22f)
+                : b.InMotion || b.Progress > 0 ? 0 : 1 - SmoothStep(0, 1, (now - loadedAt - 1) / .42f);
+            notice.alpha = b.Won ? SmoothStep(0, 1, (elapsed - (b.IsBunny ? 1.12f : .78f)) / .28f) : Clamp01((noticeUntil - now) * 3);
             bool flash = b.Hit != -3 && now - b.HitAt < .43f;
             wipers.Render(b, now, flash, wiperScale, chainScale);
         }
@@ -570,7 +604,7 @@ namespace RotateCarve
             if (Puzzle.Won)
             {
                 bool tap = Input.touchCount > 0 ? Input.GetTouch(0).phase == TouchPhase.Began : Input.GetMouseButtonDown(0);
-                if (Time.unscaledTime - Puzzle.CompletedAt >= ContinueAfter && (tap || Input.GetKeyDown(KeyCode.Return)))
+                if (Time.unscaledTime - Puzzle.CompletedAt >= (Puzzle.IsBunny ? 1.4f : ContinueAfter) && (tap || Input.GetKeyDown(KeyCode.Return)))
                     Load((Puzzle.Level + 1) % Count);
                 return;
             }

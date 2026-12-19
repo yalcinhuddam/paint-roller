@@ -50,6 +50,7 @@ namespace RotateCarve
         public readonly int Level;
         // Legacy fixture rules use their own index, never the campaign level number.
         public int PrototypeIndex { get; } = -1;
+        public bool IsBunny => !IsPrototype && Campaign.Get(Level).IsBunny;
         public bool IsPrototype => PrototypeIndex >= 0;
         // Only the powered sweep is slowed. Rebound and capsule springs use real time.
         internal const float TurnSpeedScale = .85f;

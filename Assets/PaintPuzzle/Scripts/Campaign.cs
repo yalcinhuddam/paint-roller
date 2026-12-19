@@ -7,6 +7,13 @@ namespace RotateCarve
         {
             public readonly string Name, Prompt;
             public readonly int Ice;
+            public bool IsBunny { get; private set; }
+
+            internal Stage Bunny()
+            {
+                IsBunny = true;
+                return this;
+            }
             public int IceGoal { get; private set; }
             readonly (int x, int y, int radius, int degrees)[] layout;
             readonly (int index, int blades) group;
@@ -191,7 +198,11 @@ namespace RotateCarve
                 (229,271,79,-85), (91,375,81,25), (229,379,79,-130),
                 (92,489,83,120), (228,489,80,-180), (94,611,85,15),
                 (224,612,84,-85))
-                .Link(4, 5, 124)
+                .Link(4, 5, 124),
+            new Stage("Tavşan", "Kulaklardan başla. Rulolarla resmi tamamla.", -1,
+                (81,114,75,-108), (239,114,75,-72), (160,300,154,168),
+                (74,630,68,120), (246,630,68,60), (160,530,133,-6))
+                .Bunny()
         };
 
         // Zero-based indices of the first full turn shown in the tutorial.
