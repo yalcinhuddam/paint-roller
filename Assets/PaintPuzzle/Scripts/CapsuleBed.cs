@@ -11,6 +11,8 @@ namespace RotateCarve
         // Turn the lattice independently of the puzzles so a long board can
         // fill the screen while neighbouring crowns overlap diagonally.
         const float NormalPitch = 11.6f;
+        const float ReboundPeriod = .48f;
+        const float ReboundDuration = ReboundPeriod * 1.25f;
         public float Pitch { get; private set; }
         public int Columns { get; private set; }
         public int Rows { get; private set; }
@@ -29,6 +31,9 @@ namespace RotateCarve
         {
             public Vector3 Target, Offset, Velocity;
             public int Left, Above;
+            // Signed blade id. A reverse pass must pick the tip up again.
+            public int Grip, NextGrip;
+            public float ReboundLeft;
         }
         Spring[] cells = System.Array.Empty<Spring>();
         int[] grid = System.Array.Empty<int>();
@@ -100,18 +105,22 @@ namespace RotateCarve
 
         // Accumulate the strongest contact, rather than adding overlapping hub,
         // shaft and head pressures at a joint. X/Y follow the lattice; Z is depth.
-        void Press(Vector2 a, Vector2 b, float radius, float depth, float spread, float weight, float phase = 0, float spiralPitch = 0)
+        void Press(Vector2 a, Vector2 b, float radius, float depth, float spread, float weight, float phase = 0,
+                   float spiralPitch = 0, int blade = 0, float sweepSpeed = 0)
         {
             a = ToGrid(a);
             b = ToGrid(b);
             bool shaft = a != b;
             float reach = radius + Pitch * (shaft ? 1.55f : 2.45f);
-            int left = Max(0, FloorToInt((Min(a.x,b.x) - reach) / Pitch));
-            int right = Min(Columns-1, FloorToInt((Max(a.x,b.x) + reach) / Pitch));
-            int top = Max(0, FloorToInt((Min(a.y,b.y) - reach) / Pitch));
-            int bottom = Min(Rows-1, FloorToInt((Max(a.y,b.y) + reach) / Pitch));
+            float pullReach = blade == 0 ? 0 : Pitch * 4.12f;
+            float bounds = Max(reach, pullReach);
+            int left = Max(0, FloorToInt((Min(a.x,b.x) - bounds) / Pitch));
+            int right = Min(Columns-1, FloorToInt((Max(a.x,b.x) + bounds) / Pitch));
+            int top = Max(0, FloorToInt((Min(a.y,b.y) - bounds) / Pitch));
+            int bottom = Min(Rows-1, FloorToInt((Max(a.y,b.y) + bounds) / Pitch));
             Vector2 axis = b - a;
             float inverse = axis.sqrMagnitude > .001f ? 1 / axis.sqrMagnitude : 0;
+            Vector2 forward = blade == 0 ? Vector2.zero : Vector2.Perpendicular(axis.normalized) * Sign(blade);
             float spiralRate = spiralPitch > 0 ? axis.magnitude * Board.Tau / spiralPitch : 0;
             for (int y = top; y <= bottom; ++y)
             for (int x = left; x <= right; ++x)
@@ -122,6 +131,11 @@ namespace RotateCarve
                 float along = Clamp01(Vector2.Dot(delta, axis) * inverse);
                 delta -= axis * along;
                 float sq = delta.sqrMagnitude;
+                if (sq >= bounds * bounds) continue;
+                ref var cell = ref cells[index];
+                if (blade != 0 && along > 0 && along < 1 && cell.Target.z < 2 &&
+                    FollowRoller(ref cell, blade, forward, -Vector2.Dot(delta, forward),
+                                 along * sweepSpeed, pullReach, radius, depth, weight)) continue;
                 if (sq >= reach * reach) continue;
                 float distance = Sqrt(sq);
                 float falloff = SmoothStep(1, 0, (distance - radius + 3) / (reach - radius + 3));
@@ -129,8 +143,9 @@ namespace RotateCarve
                 float edge = SmoothStep(1, 0, (distance - radius + 5) / 9);
                 float crest = spiralRate > 0 ? Lerp(.80f,1.09f,WiperMesh.Profile(phase - along * spiralRate)) : 1;
                 float pressure = depth * weight * falloff * falloff * Lerp(.12f, 1, edge) * crest;
-                ref var target = ref cells[index].Target;
-                if (target.z >= pressure) continue;
+                ref var target = ref cell.Target;
+                if (target.z >= pressure || (cell.NextGrip != 0 && pressure < 2)) continue;
+                cell.NextGrip = 0;
                 float push = spread * crest * weight * falloff / Max(distance, shaft ? 2.5f : radius * .65f);
                 // Allow a little outward movement on the last row while keeping its roots fixed.
                 if (x == 0 || grid[y * Columns + x-1] < 0) delta.x -= .75f * Min(0,delta.x);
@@ -141,9 +156,35 @@ namespace RotateCarve
             }
         }
 
+        // Only the blade that crossed this root can hold its crown. Distance
+        // controls release, so the outside of a fast roller peels away first.
+        bool FollowRoller(ref Spring cell, int blade, Vector2 forward, float behind,
+                          float speed, float reach, float radius, float depth, float weight)
+        {
+            if (behind < 0 || behind >= reach || (behind >= radius && cell.Grip != blade)) return false;
+            float contact = SmoothStep(0, 1, speed / 120);
+            if (contact <= .01f) return false;
+
+            // Roll under the sponge, then climb its trailing side. Near the hub
+            // the sleeve moves slowly and releases before lifting the full height.
+            float travel = behind / reach;
+            // Keep the crown at the same distance from the roller at release
+            // even when extending the hold. Only the stem stretches farther.
+            float roll = SmoothStep(0, 1, (travel - .12f) / .77f);
+            float pull = (reach - Pitch * 1.68f) * roll * weight * contact;
+            float sink = Lerp(depth, -3.4f * contact, SmoothStep(0, 1, (travel - .22f) / .63f));
+            cell.Target = new Vector3(forward.x * pull, forward.y * pull, sink * weight);
+            cell.NextGrip = blade;
+            return true;
+        }
+
         void Sample(float t, float now, float dt)
         {
-            for (int i = 0; i < count; i++) cells[i].Target = default;
+            for (int i = 0; i < count; i++)
+            {
+                cells[i].Target = default;
+                cells[i].NextGrip = 0;
+            }
             for (int i = 0; i < board.Arms.Length; i++)
             {
                 var arm = board.Arms[i];
@@ -156,6 +197,9 @@ namespace RotateCarve
                 // Preserve the spread on short arms as the turn speed changes.
                 const float fullSpreadSpeed = 240 * Board.TurnSpeedScale;
                 float speed = dt > 0 ? SmoothStep(0, 1, travel / (fullSpreadSpeed * dt)) : 0;
+                float turn = arm.Angle - angles[i];
+                float sweepSpeed = dt > 0 && !arm.Recoiling ? Abs(turn) * arm.Radius / dt : 0;
+                int direction = turn > 0 ? 1 : -1;
                 Press(center, center, WiperMesh.PivotRadius, 12, 4.6f, weight);
                 for (int blade = 0; blade < arm.Blades; blade++)
                 {
@@ -172,7 +216,8 @@ namespace RotateCarve
                     }
                     float spin = WiperMesh.Spin(arm.Radius, Lerp(angles[i], arm.Angle, t));
                     Press(inner, tip, WiperMesh.ContactRadius, 11.2f, Lerp(5.6f, 9.1f, speed), weight,
-                          PI * .5f - spin, WiperMesh.SpongePitch(arm.Radius));
+                          PI * .5f - spin, WiperMesh.SpongePitch(arm.Radius),
+                          sweepSpeed > 1 ? direction * (1 + i * Board.Arm.MaxBlades + blade) : 0, sweepSpeed);
                 }
             }
         }
@@ -226,7 +271,7 @@ namespace RotateCarve
                 var arm = board.Arms[i];
                 if (arm.Angle != angles[i] || arm.Origin != origins[i] ||
                     (arm.Done && now - arm.Removed < .32f))
-                    settleUntil = now + .58f;
+                    settleUntil = now + ReboundDuration + .32f;
             }
             if (now > settleUntil) return false;
 
@@ -236,7 +281,11 @@ namespace RotateCarve
             int steps = Max(1, CeilToInt(dt * 120));
             float h = dt / steps;
             var press = new Response(h, 46, 58);
-            var release = new Response(h, 16, 24);
+            var follow = new Response(h, 75, 64);
+            var release = new Response(h, 13.5f, 30.5f);
+            // Keep the same decay per cycle as the return slows down. Switch back
+            // to ordinary damping near neutral, after the smaller second swing.
+            var rebound = new Response(h, 1.92f / ReboundPeriod, Board.Tau / ReboundPeriod);
             for (int n = 1; n <= steps; n++)
             {
                 Sample((float)n / steps, now - (steps-n)*h, dt);
@@ -249,7 +298,22 @@ namespace RotateCarve
                 for (int i = 0; i < count; i++)
                 {
                     ref var cell = ref cells[i];
-                    if (cell.Target.z > .05f && cell.Target.z >= cell.Offset.z) press.Apply(ref cell);
+                    cell.Grip = cell.NextGrip;
+                    if (cell.Grip != 0)
+                    {
+                        cell.ReboundLeft = ReboundDuration;
+                        follow.Apply(ref cell);
+                    }
+                    else if (cell.Target.z > .05f && cell.Target.z >= cell.Offset.z)
+                    {
+                        cell.ReboundLeft = 0;
+                        press.Apply(ref cell);
+                    }
+                    else if (cell.ReboundLeft > 0)
+                    {
+                        cell.ReboundLeft -= h;
+                        rebound.Apply(ref cell);
+                    }
                     else release.Apply(ref cell);
                 }
             }

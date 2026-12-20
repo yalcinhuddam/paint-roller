@@ -51,7 +51,7 @@ namespace RotateCarve
 
         public PaintField(Transform parent, Camera cam, Mesh mesh, Material tile, Material water)
         {
-            capsule = mesh;
+            capsule = BuildFlexibleCapsule();
             material = new Material(tile) { enableInstancing = true };
             beads = new InkBeads(mesh, material, cam);
             camera = cam;
@@ -66,6 +66,43 @@ namespace RotateCarve
             sea.transform.localRotation = Quaternion.Euler(90, 0, 0);
             sea.transform.localScale = Vector3.one * 7200;
             waterline = new Waterline(water, sea.GetComponent<MeshRenderer>());
+        }
+
+        // The stock capsule has no intermediate rings between its hemispheres.
+        // Share a single subdivided stem across the field. Drops keep the stock mesh.
+        static Mesh BuildFlexibleCapsule()
+        {
+            const int sides = 20, cap = 6, stem = 5;
+            const int rings = cap * 2 + stem - 1;
+            var points = new Vector3[rings * sides + 2];
+            var normals = new Vector3[points.Length];
+            var indices = new int[rings * sides * 6];
+            int bottom = points.Length - 2, top = bottom + 1;
+            points[bottom] = normals[bottom] = Vector3.down;
+            points[top] = normals[top] = Vector3.up;
+            int index = 0;
+            for (int row = 0; row < rings; row++)
+            {
+                float t = Clamp01((row + 1 - cap) / (float)stem);
+                float latitude = (row + 1 - cap - t * stem) * (.5f * PI / cap);
+                for (int j = 0; j < sides; j++)
+                {
+                    float angle = j * Board.Tau / sides;
+                    int a = row * sides + j;
+                    int b = row * sides + (j + 1) % sides;
+                    normals[a] = new Vector3(Cos(angle) * Cos(latitude), Sin(latitude), Sin(angle) * Cos(latitude));
+                    points[a] = Vector3.up * (t - .5f) + .5f * normals[a];
+                    indices[index++] = row == 0 ? bottom : a - sides;
+                    indices[index++] = a;
+                    indices[index++] = b;
+                    indices[index++] = a;
+                    indices[index++] = row == rings - 1 ? top : b + sides;
+                    indices[index++] = b;
+                }
+            }
+            var mesh = new Mesh { name = "Flexible capsule", vertices = points, normals = normals, triangles = indices };
+            mesh.UploadMeshData(true);
+            return mesh;
         }
 
         public void Build(Board board)
@@ -337,6 +374,7 @@ namespace RotateCarve
         {
             waterline.Dispose();
             beads.Dispose();
+            Object.Destroy(capsule);
             Object.Destroy(material);
             Object.Destroy(sea);
         }

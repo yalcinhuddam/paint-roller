@@ -53,8 +53,7 @@ Shader "PaintPuzzle/Capsule"
                     return o;
                 }
                 float4 stamp = UNITY_ACCESS_INSTANCED_PROP(Tiles, _Stamp);
-                // Each instance is an axis-aligned capsule. Keep the lower hemisphere
-                // anchored and rotate both caps to follow the displaced stem.
+                // The bottom stays rooted. The tip follows the spring in board space.
                 float4x4 m = GetObjectToWorldMatrix();
                 float radius = m._m00 * .5;
                 float stem = 2 * (m._m11 - radius);
@@ -78,13 +77,22 @@ Shader "PaintPuzzle/Capsule"
                 // The shoulder broadens a little under pressure.
                 radius *= 1 + clamp(-lift * .016,0,.055);
                 lift -= (1 - _Entry) * 6;
-                float3 axis = float3(stamp.y, stem - depth + lift, stamp.z);
-                float3 up = normalize(axis);
-                // Shortest rotation from (0,1,0) to up, shared by normals and cap offsets.
-                float3 k = float3(up.z, 0, -up.x);
+                // Bend progressively towards the crown, like a flexible post.
+                // Follow the local tangent so a stretched crown stays round.
                 float t = saturate(v.p.y + .5);
+                float2 pull = stamp.yz;
+                float height = max(2, stem - depth + lift);
+                float pullSq = dot(pull, pull);
+                float curve = .76 * smoothstep(1, 121, pullSq) * smoothstep(4, 15, height);
+                float2 drift = pull * t * (1 - curve * (1 - t));
+                float2 slope = pull * (1 + curve * (2 * t - 1));
+                float3 up = normalize(float3(slope.x, height, slope.y));
+                float3 k = float3(up.z, 0, -up.x);
                 float3 cap = v.p - float3(0, t - .5, 0);
-                float3 p = baseCenter + axis * t + 2 * radius * Turn(cap,k,up.y);
+                float stretch = saturate((sqrt(pullSq + height * height) - stem) / 8);
+                radius *= 1 - .17 * stretch * (4 * t * (1 - t));
+                float3 center = baseCenter + float3(drift.x, height * t, drift.y);
+                float3 p = center + 2 * radius * Turn(cap,k,up.y);
                 float3 n = Turn(v.n,k,up.y);
                 o.p = TransformWorldToHClip(p);
                 o.n = normalize(n);

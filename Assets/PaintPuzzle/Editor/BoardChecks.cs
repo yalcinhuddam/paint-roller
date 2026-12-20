@@ -8,6 +8,8 @@ using RotateCarve;
 public static class BoardChecks
 {
     static void Check(bool ok, string label) { if (!ok) throw new Exception(label); }
+    const float IntroSpeed = 2.466f, StandardSpeed = 2.91125f;
+
     static void CheckTurnSpeed()
     {
         // Measure travel after the same acceleration ramp on both sides of the trial boundary.
@@ -21,11 +23,11 @@ public static class BoardChecks
             Check(Mathf.Abs(board.Arms[0].Angle - start - expected) < .0001f,
                 $"cutter speed on level {level + 1}, prototype {prototype}");
         }
-        CheckTravel(0, 3.06f);
-        CheckTravel(1, 3.06f);
-        CheckTravel(2, 3.06f);
-        CheckTravel(3, 3.6125f);
-        CheckTravel(0, 3.6125f, prototype: true);
+        CheckTravel(0, IntroSpeed);
+        CheckTravel(1, IntroSpeed);
+        CheckTravel(2, IntroSpeed);
+        CheckTravel(3, StandardSpeed);
+        CheckTravel(0, StandardSpeed, prototype: true);
     }
 
     static void CheckTap()
@@ -55,14 +57,15 @@ public static class BoardChecks
             Check(peak > 24, "visible initial kick");
             Check(arm.ReverseNext && b.Tap(1), "reverse after settling");
             float pivot = arm.Angle;
-            for (int i = 0; i < 2 * fps && b.InMotion; i++) b.AdvanceTurn(1f / fps, ++frame / (float)fps);
+            for (int i = 0; i < FullTurnFrames(fps) + Mathf.CeilToInt(.34f * fps) && b.InMotion; i++)
+                b.AdvanceTurn(1f / fps, ++frame / (float)fps);
             Check(!b.InMotion && !arm.ReverseNext && arm.Angle < pivot && hits == 2,
                 "second collision restores clockwise direction");
         }
     }
 
     // A full introductory turn includes half the 110 ms acceleration ramp.
-    static int FullTurnFrames(int fps) => Mathf.CeilToInt((Board.Tau / 3.06f + .055f) * fps);
+    static int FullTurnFrames(int fps) => Mathf.CeilToInt((Board.Tau / IntroSpeed + .055f) * fps);
 
     static void CheckLastCutter()
     {
@@ -202,7 +205,7 @@ public static class BoardChecks
             foreach (int id in new[] { 5, 6, 2 })
             {
                 Check(b.Tap(id), "combo setup");
-                for (int i = 0; i < 2 * fps && b.InMotion; i++) Tick();
+                for (int i = 0; i < FullTurnFrames(fps) && b.InMotion; i++) Tick();
             }
             int[] order = { 0, 1, 3, 7, 8 };
             int gap = fps / 10;

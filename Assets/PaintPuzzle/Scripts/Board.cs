@@ -53,7 +53,7 @@ namespace RotateCarve
         public bool IsBunny => !IsPrototype && Campaign.Get(Level).IsBunny;
         public bool IsPrototype => PrototypeIndex >= 0;
         // Only the powered sweep is slowed. Rebound and capsule springs use real time.
-        internal const float TurnSpeedScale = .85f;
+        internal const float TurnSpeedScale = .685f;
         internal bool CutTrial => !IsPrototype && Level < 3;
         public int PlayHeight => IsPrototype ? Width : Height;
         public readonly Arm[] Arms;
