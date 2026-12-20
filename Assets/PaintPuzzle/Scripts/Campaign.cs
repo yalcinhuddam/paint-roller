@@ -76,9 +76,9 @@ namespace RotateCarve
 
         static readonly Stage[] stages =
         {
-            new("İki büyük daire", "Ruloya dokun. Daireyi boyayınca kaybolur.", -1,
+            new("İki büyük daire", "Başlığa dokun. Daireyi boyayınca kaybolur.", -1,
                 (160,206,147,45), (160,515,147,-135)),
-            new("Küçük ada", "Birden fazla ruloyu aynı anda çalıştır.", -1,
+            new("Küçük ada", "Birkaç kolu aynı anda çalıştır.", -1,
                 (139,202,132,35), (261,353,48,-148), (158,539,151,-37)),
             new("İlk temas", "Çarpan kol geri seker. Önce dıştakilere dokun.", -1,
                 (160,185,137,130), (96,359,89,175), (224,359,89,-180),
@@ -132,7 +132,7 @@ namespace RotateCarve
                 (101,142,84,90), (222,147,89,100), (82,246,65,-190),
                 (231,291,80,-35), (134,347,91,-45), (99,456,82,90),
                 (245,443,66,35), (102,576,85,-5), (228,578,83,120)).ThawAfter(4),
-            new Stage("Okun izi", "Oklar ruloların dönüş yönünü gösterir.", -1,
+            new Stage("Okun izi", "Oklar kolların dönüş yönünü gösterir.", -1,
                 (160,204,150,25), (160,517,150,-155))
                 .OneWay(0).OneWay(1),
             new Stage("Arkadaki kol", "Ortadaki okun yolunu iki uçtan aç.", -1,
@@ -199,7 +199,7 @@ namespace RotateCarve
                 (92,489,83,120), (228,489,80,-180), (94,611,85,15),
                 (224,612,84,-85))
                 .Link(4, 5, 124),
-            new Stage("Tavşan", "Kulaklardan başla. Rulolarla resmi tamamla.", -1,
+            new Stage("Tavşan", "Kulaklardan başla. Resmi boyayarak tamamla.", -1,
                 (81,114,75,-108), (239,114,75,-72), (160,300,154,168),
                 (74,630,68,120), (246,630,68,60), (160,530,133,-6))
                 .Bunny()

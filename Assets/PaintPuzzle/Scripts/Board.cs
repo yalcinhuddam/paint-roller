@@ -136,7 +136,7 @@ namespace RotateCarve
             {
                 case 0:
                     Arms = new Arm[] { new(85, 94, 77, 118), new(235, 91, 76, 175), new(89, 232, 79, 176), new(228, 230, 82, 210) };
-                    Message = "Ruloya dokun. Tam tur atınca kaybolur.";
+                    Message = "Başlığa dokun. Tam tur atınca kaybolur.";
                     return;
                 case 1:
                     Arms = new Arm[] { new(100, 135, 83, 160), new(83, 235, 71, 226), new(222, 88, 78, 39), new(215, 229, 81, 148) };
@@ -346,7 +346,7 @@ namespace RotateCarve
             if (!lastCutterStarted && Cleared == Arms.Length - 1 && !InMotion)
             {
                 lastCutterStarted = Tap(NextAvailable(Selected));
-                if (lastCutterStarted) Message = "Son rulo kalan alanı boyuyor.";
+                if (lastCutterStarted) Message = "Son kol kalan alanı boyuyor.";
             }
         }
 
@@ -587,7 +587,7 @@ namespace RotateCarve
             if (best >= 0)
             {
                 Selected = Meter = best;
-                Message = Arms[best].ReverseNext ? "Işıklı ruloya dokun. Saat yönünün tersine döner." : "Işıklı ruloya dokun.";
+                Message = Arms[best].ReverseNext ? "Işıklı başlığa dokun. Saat yönünün tersine döner." : "Işıklı başlığa dokun.";
             }
             else Message = "Yol kapalı. Menüden Baştan seçeneğine dokun.";
         }

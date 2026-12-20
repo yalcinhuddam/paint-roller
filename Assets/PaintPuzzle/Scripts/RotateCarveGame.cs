@@ -4,6 +4,8 @@ using static UnityEngine.Mathf;
 
 namespace RotateCarve
 {
+    internal enum PainterStyle { GoldArm, VelvetRoller }
+
     public sealed class RotateCarveGame : MonoBehaviour
     {
         [SerializeField] Camera fieldCamera;
@@ -19,6 +21,9 @@ namespace RotateCarve
         [SerializeField] bool prototypeBoards = false;
         [SerializeField, Min(1)] int startLevel = 1;
 #endif
+        [Header("Painter")]
+        [Tooltip("Altın kollu boya başlığı veya kadife rulo. Oyun başlarken uygulanır.")]
+        [SerializeField] PainterStyle painterStyle = PainterStyle.GoldArm;
         [Header("3D Model Scale")]
         [Tooltip("Görsel ölçek. X uzunluk, Y genişlik, Z yükseklik. Boyama ve çarpışma ölçülerini değiştirmez.")]
         [SerializeField] Vector3 wiperScale = Vector3.one;
@@ -176,11 +181,11 @@ namespace RotateCarve
             canvas = ui.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             mask = new PaintMask();
-            field = new PaintField(transform, fieldCamera, capsule, capsuleMaterial, water);
+            field = new PaintField(transform, fieldCamera, capsule, capsuleMaterial, water, painterStyle);
             root = Box(ui.transform, "Board", 0, 0, 0, 0);
             root.anchorMin = Vector2.zero;
             root.anchorMax = Vector2.one;
-            wipers = new WiperView(transform, wiperShader, iceShader);
+            wipers = new WiperView(transform, wiperShader, iceShader, painterStyle);
             chips = Box(root, "Paint splashes", 0, 0, Board.Width, Board.Height).gameObject.AddComponent<PaintDrops>();
             chips.raycastTarget = false;
             chips.Project = Project;

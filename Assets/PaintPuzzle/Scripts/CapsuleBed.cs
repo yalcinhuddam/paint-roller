@@ -11,8 +11,19 @@ namespace RotateCarve
         // Turn the lattice independently of the puzzles so a long board can
         // fill the screen while neighbouring crowns overlap diagonally.
         const float NormalPitch = 11.6f;
-        const float ReboundPeriod = .48f;
-        const float ReboundDuration = ReboundPeriod * 1.25f;
+
+        readonly PainterStyle style;
+        readonly float wakeRows, reboundPeriod, reboundDuration;
+
+        public CapsuleBed(PainterStyle style)
+        {
+            this.style = style;
+            // Shorten both phases together so released tips settle nearer the rail.
+            wakeRows = style == PainterStyle.GoldArm ? 3.15f : 4.12f;
+            reboundPeriod = style == PainterStyle.GoldArm ? .41f : .48f;
+            reboundDuration = reboundPeriod * 1.25f;
+        }
+
         public float Pitch { get; private set; }
         public int Columns { get; private set; }
         public int Rows { get; private set; }
@@ -106,13 +117,15 @@ namespace RotateCarve
         // Accumulate the strongest contact, rather than adding overlapping hub,
         // shaft and head pressures at a joint. X/Y follow the lattice; Z is depth.
         void Press(Vector2 a, Vector2 b, float radius, float depth, float spread, float weight, float phase = 0,
-                   float spiralPitch = 0, int blade = 0, float sweepSpeed = 0)
+                   float spiralPitch = 0, int blade = 0, float sweepSpeed = 0, int padFor = 0)
         {
             a = ToGrid(a);
             b = ToGrid(b);
             bool shaft = a != b;
-            float reach = radius + Pitch * (shaft ? 1.55f : 2.45f);
-            float pullReach = blade == 0 ? 0 : Pitch * 4.12f;
+            float shaftRows = style == PainterStyle.GoldArm ? 2f : 1.55f;
+            float reach = radius + Pitch * (shaft ? shaftRows : 2.45f);
+            // Shorten the wake without pulling the nearest tips away from the rail.
+            float pullReach = blade == 0 ? 0 : Pitch * wakeRows;
             float bounds = Max(reach, pullReach);
             int left = Max(0, FloorToInt((Min(a.x,b.x) - bounds) / Pitch));
             int right = Min(Columns-1, FloorToInt((Max(a.x,b.x) + bounds) / Pitch));
@@ -133,6 +146,8 @@ namespace RotateCarve
                 float sq = delta.sqrMagnitude;
                 if (sq >= bounds * bounds) continue;
                 ref var cell = ref cells[index];
+                // Let the trailing edge of the round pad carry the same tips as its rail.
+                if (padFor != 0 && cell.NextGrip == padFor) continue;
                 if (blade != 0 && along > 0 && along < 1 && cell.Target.z < 2 &&
                     FollowRoller(ref cell, blade, forward, -Vector2.Dot(delta, forward),
                                  along * sweepSpeed, pullReach, radius, depth, weight)) continue;
@@ -172,7 +187,16 @@ namespace RotateCarve
             // even when extending the hold. Only the stem stretches farther.
             float roll = SmoothStep(0, 1, (travel - .12f) / .77f);
             float pull = (reach - Pitch * 1.68f) * roll * weight * contact;
-            float sink = Lerp(depth, -3.4f * contact, SmoothStep(0, 1, (travel - .22f) / .63f));
+            float lift = 3.4f;
+            if (style == PainterStyle.GoldArm)
+            {
+                lift = 2.8f;
+                // The tips duck behind the rail before catching its wet edge.
+                // Fade this deflection out before the full stretch and rebound.
+                float part = SmoothStep(0, 1, travel / .17f) * SmoothStep(1, 0, (travel - .17f) / .36f);
+                pull -= Pitch * .66f * part * weight;
+            }
+            float sink = Lerp(depth, -lift * contact, SmoothStep(0, 1, (travel - .22f) / .63f));
             cell.Target = new Vector3(forward.x * pull, forward.y * pull, sink * weight);
             cell.NextGrip = blade;
             return true;
@@ -207,7 +231,17 @@ namespace RotateCarve
                     var axis = Board.Direction(angle);
                     var inner = center + axis * WiperMesh.SpongeStart;
                     var tip = center + axis * WiperMesh.SpongeEnd(arm.Radius);
-                    // A broad, low pressure wave precedes the soft spiral.
+                    int grip = sweepSpeed > 1 ? direction * (1 + i * Board.Arm.MaxBlades + blade) : 0;
+                    if (style == PainterStyle.GoldArm)
+                    {
+                        var pad = center + axis * (arm.Radius - WiperMesh.GripInset);
+                        // Let moving crowns overlap the recessed edge without changing the release.
+                        Press(inner, tip, Board.Rail + 2, Lerp(12.5f, 11, speed), Lerp(6.4f, 11.5f, speed), weight,
+                              blade: grip, sweepSpeed: sweepSpeed);
+                        Press(pad, pad, WiperMesh.GripRadius, 14, Lerp(8, 14, speed), weight, padFor: grip);
+                        continue;
+                    }
+                    // A broad, low pressure wave precedes the moving sponge.
                     if (speed > .05f)
                     {
                         var offset = Vector2.Perpendicular(axis) * Sign(arm.Angle - angles[i])
@@ -216,8 +250,7 @@ namespace RotateCarve
                     }
                     float spin = WiperMesh.Spin(arm.Radius, Lerp(angles[i], arm.Angle, t));
                     Press(inner, tip, WiperMesh.ContactRadius, 11.2f, Lerp(5.6f, 9.1f, speed), weight,
-                          PI * .5f - spin, WiperMesh.SpongePitch(arm.Radius),
-                          sweepSpeed > 1 ? direction * (1 + i * Board.Arm.MaxBlades + blade) : 0, sweepSpeed);
+                          PI * .5f - spin, WiperMesh.SpongePitch(arm.Radius), grip, sweepSpeed);
                 }
             }
         }
@@ -271,7 +304,7 @@ namespace RotateCarve
                 var arm = board.Arms[i];
                 if (arm.Angle != angles[i] || arm.Origin != origins[i] ||
                     (arm.Done && now - arm.Removed < .32f))
-                    settleUntil = now + ReboundDuration + .32f;
+                    settleUntil = now + reboundDuration + .32f;
             }
             if (now > settleUntil) return false;
 
@@ -283,9 +316,9 @@ namespace RotateCarve
             var press = new Response(h, 46, 58);
             var follow = new Response(h, 75, 64);
             var release = new Response(h, 13.5f, 30.5f);
-            // Keep the same decay per cycle as the return slows down. Switch back
-            // to ordinary damping near neutral, after the smaller second swing.
-            var rebound = new Response(h, 1.92f / ReboundPeriod, Board.Tau / ReboundPeriod);
+            // Keep the damping per cycle independent of the return speed.
+            float decayPerCycle = style == PainterStyle.GoldArm ? 2.3f : 1.92f;
+            var rebound = new Response(h, decayPerCycle / reboundPeriod, Board.Tau / reboundPeriod);
             for (int n = 1; n <= steps; n++)
             {
                 Sample((float)n / steps, now - (steps-n)*h, dt);
@@ -301,7 +334,7 @@ namespace RotateCarve
                     cell.Grip = cell.NextGrip;
                     if (cell.Grip != 0)
                     {
-                        cell.ReboundLeft = ReboundDuration;
+                        cell.ReboundLeft = reboundDuration;
                         follow.Apply(ref cell);
                     }
                     else if (cell.Target.z > .05f && cell.Target.z >= cell.Offset.z)

@@ -224,6 +224,52 @@ namespace RotateCarve
             }
         }
 
+        // UV.x stores the centre of the enamel drop for counter-rotation in Roller.shader.
+        void PaintDrop(float x, float height)
+        {
+            const int sides = 36, rings = 6;
+            var surface = new Vector2(x, -.25f);
+            int center = Count;
+            Vertex(new Vector3(x, 0, -height - 2.8f), Vector3.back, Enamel, surface);
+            for (int ring = 1; ring <= rings; ring++)
+            {
+                float theta = ring * PI / (2 * rings);
+                int first = Count;
+                for (int j = 0; j < sides; j++)
+                {
+                    float a = j * Board.Tau / sides;
+                    float c = Cos(a), sin = Sin(a), tail = Max(0, -c);
+                    float u = 6.5f * c - 3.35f * Pow(tail, 10);
+                    float v = 6.05f * sin * (1 + .32f * c);
+                    var outward = new Vector3(6.05f * (c + .32f * Cos(2 * a)),
+                        sin * (6.5f + 33.5f * Pow(tail, 9)), 0).normalized;
+                    var normal = (outward * (.48f * Sin(theta)) + Vector3.back * Cos(theta)).normalized;
+                    Vertex(new Vector3(x + u * Sin(theta), v * Sin(theta), -height - 2.8f * Cos(theta)),
+                        normal, Enamel, surface);
+                    int b = first + (j + 1) % sides, k = first + j;
+                    Triangle(ring == 1 ? center : k - sides, b, k);
+                    if (ring > 1) Triangle(k - sides, b - sides, b);
+                }
+            }
+        }
+
+        public Mesh BuildGoldArm(float length, bool includeHub)
+        {
+            float tip = length - GripInset;
+            // Low ink edge under a polished rail. Keep both ends buried in their sockets.
+            // Recess just the rail so the tap target and its gold pin stay visible.
+            const float inset = 6.8f;
+            Part(0, tip, 2.35f, 2.3f, 1.8f - inset, 5.2f - inset, 1.1f, Enamel);
+            Part(5, tip - 12, 2.8f, 2.75f, 4.2f - inset, 8.65f - inset, 2.45f, Brass);
+            if (includeHub) Button(0, PivotRadius);
+            Disc(GripRadius * .95f, -5, 2, 1.5f, Cream, tip);
+            Disc(GripRadius, -2, 8.6f, 3.5f, Enamel, tip);
+            Disc(GripRadius * .76f, 7.9f, 9.35f, .68f, Brass, tip);
+            Disc(GripRadius * .71f, 8.8f, 10.7f, 1.75f, Cream, tip);
+            PaintDrop(tip, 10.55f);
+            return Finish("Gold paint arm " + length);
+        }
+
         public Mesh Build(float length, bool includeHub = true)
         {
             float end = SpongeEnd(length);

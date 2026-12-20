@@ -10,7 +10,8 @@ namespace RotateCarve
     {
         const float Height = 30;
         const float FixtureTop = 22;
-        readonly CapsuleBed bed = new();
+        readonly CapsuleBed bed;
+        readonly PainterStyle style;
         const int BatchSize = 250;
         static readonly int Stamp = Shader.PropertyToID("_Stamp");
         internal static readonly int Pigment = Shader.PropertyToID("_Pigment");
@@ -49,8 +50,10 @@ namespace RotateCarve
         public int TileCount { get; private set; }
         public Color Ink { get; private set; }
 
-        public PaintField(Transform parent, Camera cam, Mesh mesh, Material tile, Material water)
+        public PaintField(Transform parent, Camera cam, Mesh mesh, Material tile, Material water, PainterStyle style)
         {
+            this.style = style;
+            bed = new CapsuleBed(style);
             capsule = BuildFlexibleCapsule();
             material = new Material(tile) { enableInstancing = true };
             beads = new InkBeads(mesh, material, cam);
@@ -191,7 +194,7 @@ namespace RotateCarve
             material.SetFloat(Entry, entry);
             if (current.IsBunny && current.Won) camera.orthographicSize = ViewSize();
             if (bed.Step(Time.unscaledDeltaTime, Time.unscaledTime)) UploadPose();
-            SpillFromSpirals(Time.unscaledTime, Time.unscaledDeltaTime);
+            SpillFromArms(Time.unscaledTime, Time.unscaledDeltaTime);
         }
 
         bool TryPaintedTile(Vector2 point, out Vector3 end, out Vector4 color)
@@ -211,9 +214,8 @@ namespace RotateCarve
 
         float Unit() => (float)sprayRandom.NextDouble();
 
-        // Advance emission by measured SPIN distance, independent of frame rate.
-        // Reversing the arm reverses the foam's motion and the side of the spray.
-        void SpillFromSpirals(float now, float dt)
+        // Distance-based spacing keeps the spray continuous at different frame rates.
+        void SpillFromArms(float now, float dt)
         {
             const float interval = .64f;
             for (int i = 0; i < current.Arms.Length; i++)
@@ -234,9 +236,32 @@ namespace RotateCarve
                     float sweep = Lerp(before, angle, t);
                     float spin = Lerp(spinBefore, spinAfter, t);
                     for (int blade = 0; blade < arm.Blades; blade++)
-                        Spill(arm, sweep + blade * arm.Pitch, spin, direction, strength, now - dt * (1-t));
+                    {
+                        float angleAt = sweep + blade * arm.Pitch;
+                        float time = now - dt * (1-t);
+                        if (style == PainterStyle.GoldArm) SpillFromPad(arm, angleAt, direction, strength, time);
+                        else Spill(arm, angleAt, spin, direction, strength, time);
+                    }
                 }
                 spillPhase[i] = Repeat(spillPhase[i] + travel, interval);
+            }
+        }
+
+        void SpillFromPad(Board.Arm arm, float sweep, float direction, float strength, float time)
+        {
+            Vector2 axis = Board.Direction(sweep);
+            Vector2 wake = -Vector2.Perpendicular(axis) * direction;
+            float tip = arm.Radius - WiperMesh.GripInset;
+            // One drop peels off the round pad and more drops trail the wet rail.
+            int samples = Clamp(CeilToInt(tip / 50), 1, 3);
+            for (int k = 0; k < samples; k++)
+            {
+                float x = k == 0 ? tip : tip * ((k - .75f + .55f * Unit()) / samples);
+                float edge = k == 0 ? WiperMesh.GripRadius : Board.Rail;
+                Vector2 source = arm.Origin + axis * x + wake * edge;
+                Vector2 landing = source + wake * (9 + 9 * Unit()) + axis * (Unit() - .5f) * 12;
+                if (!TryPaintedTile(landing, out var end, out var color)) continue;
+                beads.Emit(new Vector3(source.x, 0, -source.y), end, color, time, strength);
             }
         }
 
@@ -266,8 +291,7 @@ namespace RotateCarve
             }
         }
 
-        // Use the closest moving sleeve for overlapping sweeps. The brief
-        // colour delay follows the exposed spiral from the tip towards the pivot.
+        // Colour travels from the tip of the nearest moving arm towards its pivot.
         float FlowDelay(Vector2 point)
         {
             float best = float.PositiveInfinity, delay = 0;

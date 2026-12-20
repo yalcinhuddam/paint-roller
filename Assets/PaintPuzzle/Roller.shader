@@ -51,7 +51,18 @@ Shader "PaintPuzzle/Roller"
                 o.local = v.vertex.xyz;
                 o.surface = v.surface;
                 o.axle = 0;
-                if (v.surface.y < -.5)
+                // Keep the enamel drop upright as the arm swings around the board.
+                if (v.surface.y < 0 && v.surface.y > -.5)
+                {
+                    float2 axis = UnityObjectToWorldDir(float3(1,0,0)).xz;
+                    float2x2 turn = float2x2(-axis.y, axis.x, -axis.x, -axis.y);
+                    float2 center = float2(v.surface.x, 0);
+                    v.vertex.xy = center + mul(turn, v.vertex.xy - center);
+                    v.normal.xy = mul(turn, v.normal.xy);
+                    o.local = v.vertex.xyz;
+                    o.surface.x = 1;
+                }
+                else if (v.surface.y < -.5)
                 {
                     // Sample the same tile for shape and finish. Scroll by the
                     // signed roll angle so a rebound retraces the paint groove.
@@ -158,6 +169,8 @@ Shader "PaintPuzzle/Roller"
                 half bounce = saturate(.5 - .5*n.x);
                 base += side * (.025 + .09*paint) * bounce * albedo;
                 base *= 1 - side * (.46 - .31*height);
+                if (i.surface.y < 0)
+                    base += .82 * pow(saturate(dot(n, h)), 145);
                 return half4(base, _Opacity);
             }
             ENDCG

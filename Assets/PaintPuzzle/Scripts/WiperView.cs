@@ -12,6 +12,7 @@ namespace RotateCarve
         readonly Transform fixtures;
         readonly Material normal, selected, contact, silver;
         readonly Texture2D velvet;
+        readonly PainterStyle style;
         readonly Dictionary<(float radius, bool hub), Mesh> meshes = new();
         readonly Dictionary<(float length, int slot), ChainMesh> chains = new();
         readonly ChainMesh[] links = new ChainMesh[2];
@@ -25,7 +26,7 @@ namespace RotateCarve
         Board current;
 
 
-        public WiperView(Transform parent, Shader shader, Shader iceShader)
+        public WiperView(Transform parent, Shader shader, Shader iceShader, PainterStyle style)
         {
             this.iceShader = iceShader;
             root = new GameObject("3D Wipers").transform;
@@ -37,13 +38,14 @@ namespace RotateCarve
             fixtures.SetParent(root, false);
             fixtures.localPosition = Vector3.back * (16 + WiperMesh.TouchPlane);
 
-            velvet = BakeVelvet();
+            this.style = style;
+            if (style == PainterStyle.VelvetRoller) velvet = BakeVelvet();
             Material Finish(string label, Color32 color, bool cutter = true)
             {
                 var material = new Material(shader) { name = label };
                 material.SetColor("_Enamel", color);
                 material.SetFloat("_Contour", cutter ? 1 : 0);
-                if (cutter)
+                if (cutter && velvet)
                 {
                     material.SetTexture("_Velvet", velvet);
                     material.SetVector("_Sleeve", new Vector4(WiperMesh.SpongeCenterZ,
@@ -265,7 +267,9 @@ namespace RotateCarve
                     var key = (arm.Radius, j == 0);
                     if (!meshes.TryGetValue(key, out var mesh))
                     {
-                        mesh = new WiperMesh().Build(arm.Radius, j == 0);
+                        var builder = new WiperMesh();
+                        mesh = style == PainterStyle.GoldArm ? builder.BuildGoldArm(arm.Radius, j == 0)
+                            : builder.Build(arm.Radius, j == 0);
                         meshes.Add(key, mesh);
                     }
                     var model = models[i][j] ??= new Part(cutters, "Wiper " + (i + 1) + (j == 0 ? "" : " Blade " + (j + 1)), ModelLayer);
@@ -314,12 +318,17 @@ namespace RotateCarve
                 {
                     var model = models[i][j];
                     var rotation = Quaternion.AngleAxis(-arm.BladeAngle(j) * Rad2Deg, Vector3.forward);
-                    model.Position(arm.Origin, WiperMesh.RollerPlane - press * 1.45f);
-                    float roll = WiperMesh.Spin(arm.Radius, arm.Angle);
-                    float brush = arm.motion == Board.Motion.Forward ? 1 : arm.motion == Board.Motion.Reverse ? -1 : 0;
-                    float frozen = board.Frozen && i == board.IceIndex ? 1 : 0;
-                    if (opacity > 0) model.Show(rotation, scale, finish, opacity, roll, arm.Moving ? 1 : .25f, brush, frozen);
-                    else model.Hide();
+                    float plane = WiperMesh.RollerPlane - (style == PainterStyle.GoldArm ? 2.6f : 0);
+                    model.Position(arm.Origin, plane - press * 1.45f);
+                    if (opacity <= 0) model.Hide();
+                    else if (style == PainterStyle.GoldArm) model.Show(rotation, scale, finish, opacity);
+                    else
+                    {
+                        float roll = WiperMesh.Spin(arm.Radius, arm.Angle);
+                        float brush = arm.motion == Board.Motion.Forward ? 1 : arm.motion == Board.Motion.Reverse ? -1 : 0;
+                        float frozen = board.Frozen && i == board.IceIndex ? 1 : 0;
+                        model.Show(rotation, scale, finish, opacity, roll, arm.Moving ? 1 : .25f, brush, frozen);
+                    }
                     if (i == board.IceIndex) ice[j].Render(model.Model, now - board.IceBrokenAt, 1f - (float)board.IceRemaining / board.IceGoal);
                 }
             }

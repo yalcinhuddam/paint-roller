@@ -20,7 +20,7 @@ namespace RotateCarve
         public bool Unlocked { get; private set; }
         public bool Coupled(int id) => PrototypeIndex == 4 && id < 2;
         public int Ratchet(int id) => (PrototypeIndex == 7 ? 1 : Arms[id].TurnSign) * (Arms[id].ReverseNext ? -1 : 1);
-        public const string DirectionHint = "Ruloya dokun. Saat yönünde döner.";
+        public const string DirectionHint = "Başlığa dokun. Saat yönünde döner.";
         public bool OnTrack => PrototypeIndex == 10 && !Arms[0].Done;
         public bool HasRing => PrototypeIndex == 8 && !Arms[0].Done;
         public int NextAvailable(int start)
