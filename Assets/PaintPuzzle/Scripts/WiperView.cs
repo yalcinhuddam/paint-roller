@@ -11,6 +11,7 @@ namespace RotateCarve
         readonly Transform root, cutters;
         readonly Transform fixtures;
         readonly Material normal, selected, contact, silver;
+        readonly Texture2D velvet;
         readonly Dictionary<(float radius, bool hub), Mesh> meshes = new();
         readonly Dictionary<(float length, int slot), ChainMesh> chains = new();
         readonly ChainMesh[] links = new ChainMesh[2];
@@ -36,11 +37,18 @@ namespace RotateCarve
             fixtures.SetParent(root, false);
             fixtures.localPosition = Vector3.back * (16 + WiperMesh.TouchPlane);
 
+            velvet = BakeVelvet();
             Material Finish(string label, Color32 color, bool cutter = true)
             {
                 var material = new Material(shader) { name = label };
                 material.SetColor("_Enamel", color);
                 material.SetFloat("_Contour", cutter ? 1 : 0);
+                if (cutter)
+                {
+                    material.SetTexture("_Velvet", velvet);
+                    material.SetVector("_Sleeve", new Vector4(WiperMesh.SpongeCenterZ,
+                        WiperMesh.CollarRadius, WiperMesh.SpongeRadius, WiperMesh.GrooveRadius));
+                }
                 return material;
             }
             normal = Finish("Paint", new Color32(9, 201, 194, 255));
@@ -55,10 +63,68 @@ namespace RotateCarve
             mechanisms = new MechanismView(fixtures, silver);
         }
 
+        // Bake one seamless revolution, shared by every length and paint colour.
+        // R = velvet nap, G = relief, B = signed slope, A = exposed liquid ink.
+        static Texture2D BakeVelvet()
+        {
+            const int width = 256, height = 512;
+            var tile = new Texture2D(width, height, TextureFormat.RGBA32, true, true)
+            {
+                name = "Velvet spiral",
+                wrapMode = TextureWrapMode.Repeat,
+                filterMode = FilterMode.Trilinear,
+                anisoLevel = 4
+            };
+            var pixels = new Color32[width * height];
+            var random = new System.Random(149);
+            // Short, overlapping fibres lean with the nap. Wrap their tips
+            // so no seam passes the camera as the sleeve rolls.
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                int x = random.Next(width), y = random.Next(height);
+                int lean = random.Next(-1, 2);
+                int shade = random.Next(40, 236);
+                for (int j = 0; j < 3; j++)
+                {
+                    int column = (x + width + (j == 2 ? lean : 0)) % width;
+                    pixels[(y + j) % height * width + column].r = (byte)(shade + j * 9);
+                }
+            }
+            // Store the same spiral cross-section at each angular offset.
+            var profile = new Color32[height];
+            for (int i = 0; i < height; i++)
+            {
+                float phase = Repeat((i + .5f) / height + .5f, 1) - .5f;
+                float distance = Abs(phase);
+                float wet = 1 - SmoothStep(0, 1, (distance - .039f) / .013f);
+                float ridge = WiperMesh.Profile(phase * Board.Tau);
+                float slope = Sign(phase) * (1 - SmoothStep(0, 1, (distance - .06f) / .32f));
+                // The paint in the trough has a convex meniscus.
+                slope = Lerp(slope, -phase * 17, wet);
+                profile[i].g = (byte)RoundToInt(ridge * 255);
+                profile[i].b = (byte)RoundToInt((.5f + .5f * slope) * 255);
+                profile[i].a = (byte)RoundToInt(wet * 255);
+            }
+            for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                int index = y * width + x;
+                var sample = profile[(x * (height / width) + height - y) % height];
+                sample.r = pixels[index].r;
+                pixels[index] = sample;
+            }
+            tile.SetPixels32(pixels);
+            tile.Apply(true, true);
+            return tile;
+        }
+
         public void SetPaint(Color color)
         {
             normal.SetColor("_Enamel", color);
             selected.SetColor("_Enamel", Color.Lerp(color, Color.white, .022f));
+            normal.SetColor("_SpongePaint", color);
+            selected.SetColor("_SpongePaint", color);
+            contact.SetColor("_SpongePaint", color);
         }
 
         // Intersect in cutter space so camera tilt and housing height affect
@@ -67,7 +133,7 @@ namespace RotateCarve
         {
             Vector3 p = cutters.InverseTransformPoint(ray.origin);
             Vector3 d = cutters.InverseTransformVector(ray.direction);
-            p += d * ((-WiperMesh.TouchPlane - p.z) / d.z);
+            p += d * ((-WiperMesh.SpongeHeight - p.z) / d.z);
             return new Vector2(p.x, -p.y);
         }
 
@@ -80,7 +146,11 @@ namespace RotateCarve
             Material lastFinish;
             MaterialPropertyBlock properties;
             static readonly int Opacity = Shader.PropertyToID("_Opacity");
-            float lastOpacity = 1;
+            float lastOpacity = 1, lastRoll, lastPress, lastBrush, lastFrozen;
+            static readonly int Roll = Shader.PropertyToID("_Roll");
+            static readonly int SpongePress = Shader.PropertyToID("_SpongePress");
+            static readonly int BrushDirection = Shader.PropertyToID("_BrushDirection");
+            static readonly int Frozen = Shader.PropertyToID("_Frozen");
             public Transform Model => filter.transform;
 
             public Part(Transform parent, string name, int layer = ModelLayer)
@@ -121,15 +191,23 @@ namespace RotateCarve
                 return true;
             }
 
-            public bool Show(Quaternion rotation, Vector3 scale, Material finish, float opacity = 1)
+            public bool Show(Quaternion rotation, Vector3 scale, Material finish, float opacity = 1, float roll = 0, float press = 0, float brush = 0, float frozen = 0)
             {
                 bool changed = false;
-                if (lastOpacity != opacity)
+                if (lastOpacity != opacity || lastRoll != roll || lastPress != press || lastBrush != brush || lastFrozen != frozen)
                 {
                     properties ??= new MaterialPropertyBlock();
                     properties.SetFloat(Opacity, opacity);
+                    properties.SetFloat(Roll, roll);
+                    properties.SetFloat(SpongePress, press);
+                    properties.SetFloat(BrushDirection, brush);
+                    properties.SetFloat(Frozen, frozen);
                     renderer.SetPropertyBlock(properties);
                     lastOpacity = opacity;
+                    lastRoll = roll;
+                    lastPress = press;
+                    lastBrush = brush;
+                    lastFrozen = frozen;
                     changed = true;
                 }
                 if (!pivot.gameObject.activeSelf)
@@ -191,7 +269,7 @@ namespace RotateCarve
                         meshes.Add(key, mesh);
                     }
                     var model = models[i][j] ??= new Part(cutters, "Wiper " + (i + 1) + (j == 0 ? "" : " Blade " + (j + 1)), ModelLayer);
-                    model.Bind(mesh, arm.Origin, WiperMesh.TouchPlane);
+                    model.Bind(mesh, arm.Origin, WiperMesh.RollerPlane);
                 }
                 for (int j = arm.Blades; j < models[i].Length; j++) models[i][j]?.Hide();
             }
@@ -236,8 +314,11 @@ namespace RotateCarve
                 {
                     var model = models[i][j];
                     var rotation = Quaternion.AngleAxis(-arm.BladeAngle(j) * Rad2Deg, Vector3.forward);
-                    model.Position(arm.Origin, WiperMesh.TouchPlane - press * 1.45f);
-                    if (opacity > 0) model.Show(rotation, scale, finish, opacity);
+                    model.Position(arm.Origin, WiperMesh.RollerPlane - press * 1.45f);
+                    float roll = WiperMesh.Spin(arm.Radius, arm.Angle);
+                    float brush = arm.motion == Board.Motion.Forward ? 1 : arm.motion == Board.Motion.Reverse ? -1 : 0;
+                    float frozen = board.Frozen && i == board.IceIndex ? 1 : 0;
+                    if (opacity > 0) model.Show(rotation, scale, finish, opacity, roll, arm.Moving ? 1 : .25f, brush, frozen);
                     else model.Hide();
                     if (i == board.IceIndex) ice[j].Render(model.Model, now - board.IceBrokenAt, 1f - (float)board.IceRemaining / board.IceGoal);
                 }
@@ -253,6 +334,7 @@ namespace RotateCarve
             foreach (var mesh in meshes.Values) Object.Destroy(mesh);
             foreach (var chainMesh in chains.Values) Object.Destroy(chainMesh.Mesh);
             foreach (var mat in steel) Object.Destroy(mat);
+            Object.Destroy(velvet);
             Object.Destroy(silver);
             Object.Destroy(normal);
             Object.Destroy(selected);

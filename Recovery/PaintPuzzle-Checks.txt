@@ -1,3 +1,6 @@
+Spiral sünger güncellemesi • Unity 6000.4.0f1
+Ana projede MCP üzerinden BoardChecks.Run geçti. Roller, Capsule, Water ve Ice shader mesajı 0. 31 bölümün tamamı test kopyasında 211 dokunuşla çözüldü. Dört ekran düzeninde 27.392 koordinat ve 912 yeni rulo seçimi kontrolü geçti. 1, 3, 10 ve 26. bölümlerde spiral dönüşünden sırasıyla 449, 681, 817, 449 boya damlası üretildi. 2.133 kare ile 900 × 1800 çözünürlükte 35,55 sn / 60 FPS sesli Paint-Roller-Spiral.mp4 kaydı doğrulandı. Test kopyasında Unity'nin SearchDatabase başlangıç hatası görüldü. Bölüm ve görüntü kontrolleri hatasız tamamlandı. Fiziksel cihaz performansı ölçülmedi.
+
 Genel görsel güncelleme • Unity 6000.4.0f1
 Ana projede yerel MCP üzerinden BoardChecks.Run geçti. Capsule, Water, Roller ve Ice için ShaderUtil mesaj sayısı 0. Bağlantı PaintPuzzle.unity sahnesinde ve başlangıç bölümü 1 olarak doğrulandı.
 

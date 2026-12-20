@@ -95,7 +95,7 @@ Shader "PaintPuzzle/Capsule"
                 o.color = lerp(_Dry.rgb, pigment.rgb, coated);
                 half brushing = smoothstep(.1,6,depth) * (1 - smoothstep(6,12,depth));
                 o.finish = half3(wet + coated * (.035 + .15 * brushing), saturate(age * 2.5) - .5, crest * painted);
-                o.ao = (.54 + .46 * smoothstep(-1,.73,v.p.y)) * (1 - .56*smoothstep(.05,12,depth));
+                o.ao = (.54 + .46 * smoothstep(-1,.73,v.p.y)) * (1 - .63*smoothstep(.05,10,depth));
                 return o;
             }
             half4 frag(Output i):SV_Target

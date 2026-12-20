@@ -150,7 +150,7 @@ namespace RotateCarve
         // The HUD stays in screen space. Project gameplay markers onto that same canvas.
         Vector2 Project(Vector2 p)
         {
-            Vector3 uv = fieldCamera.WorldToViewportPoint(new Vector3(p.x, WiperMesh.TouchPlane, -p.y));
+            Vector3 uv = fieldCamera.WorldToViewportPoint(new Vector3(p.x, WiperMesh.SpongeHeight, -p.y));
             return new Vector2(uv.x * screen.x, (uv.y - 1) * screen.y) / canvas.scaleFactor;
         }
 

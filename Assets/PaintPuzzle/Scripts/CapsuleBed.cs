@@ -74,6 +74,14 @@ namespace RotateCarve
             grid[index] = count++;
         }
 
+        // Lookup the fixed capsule under a point in the roller's wake.
+        public int IndexAt(Vector2 point)
+        {
+            Vector2 uv = ToGrid(point) / Pitch;
+            int x = FloorToInt(uv.x), y = FloorToInt(uv.y);
+            return x >= 0 && x < Columns && y >= 0 && y < Rows ? grid[y * Columns + x] : -1;
+        }
+
         public Vector3 Offset(int index)
         {
             var offset = cells[index].Offset;
@@ -92,7 +100,7 @@ namespace RotateCarve
 
         // Accumulate the strongest contact, rather than adding overlapping hub,
         // shaft and head pressures at a joint. X/Y follow the lattice; Z is depth.
-        void Press(Vector2 a, Vector2 b, float radius, float depth, float spread, float weight)
+        void Press(Vector2 a, Vector2 b, float radius, float depth, float spread, float weight, float phase = 0, float spiralPitch = 0)
         {
             a = ToGrid(a);
             b = ToGrid(b);
@@ -104,23 +112,26 @@ namespace RotateCarve
             int bottom = Min(Rows-1, FloorToInt((Max(a.y,b.y) + reach) / Pitch));
             Vector2 axis = b - a;
             float inverse = axis.sqrMagnitude > .001f ? 1 / axis.sqrMagnitude : 0;
+            float spiralRate = spiralPitch > 0 ? axis.magnitude * Board.Tau / spiralPitch : 0;
             for (int y = top; y <= bottom; ++y)
             for (int x = left; x <= right; ++x)
             {
                 int index = grid[y * Columns + x];
                 if (index < 0) continue;
                 Vector2 delta = new Vector2((x + .5f) * Pitch, (y + .5f) * Pitch) - a;
-                delta -= axis * Clamp01(Vector2.Dot(delta, axis) * inverse);
+                float along = Clamp01(Vector2.Dot(delta, axis) * inverse);
+                delta -= axis * along;
                 float sq = delta.sqrMagnitude;
                 if (sq >= reach * reach) continue;
                 float distance = Sqrt(sq);
                 float falloff = SmoothStep(1, 0, (distance - radius + 3) / (reach - radius + 3));
                 // Displace material sideways at the rim, compress mostly under the disc.
                 float edge = SmoothStep(1, 0, (distance - radius + 5) / 9);
-                float pressure = depth * weight * falloff * falloff * Lerp(.12f, 1, edge);
+                float crest = spiralRate > 0 ? Lerp(.80f,1.09f,WiperMesh.Profile(phase - along * spiralRate)) : 1;
+                float pressure = depth * weight * falloff * falloff * Lerp(.12f, 1, edge) * crest;
                 ref var target = ref cells[index].Target;
                 if (target.z >= pressure) continue;
-                float push = spread * weight * falloff / Max(distance, shaft ? 2.5f : radius * .65f);
+                float push = spread * crest * weight * falloff / Max(distance, shaft ? 2.5f : radius * .65f);
                 // Allow a little outward movement on the last row while keeping its roots fixed.
                 if (x == 0 || grid[y * Columns + x-1] < 0) delta.x -= .75f * Min(0,delta.x);
                 if (x == Columns-1 || grid[y * Columns + x+1] < 0) delta.x -= .75f * Max(0,delta.x);
@@ -149,16 +160,19 @@ namespace RotateCarve
                 for (int blade = 0; blade < arm.Blades; blade++)
                 {
                     float angle = Lerp(angles[i], arm.Angle, t) + blade * arm.Pitch;
-                    var tip = center + Board.Direction(angle) * (arm.Radius - WiperMesh.GripInset);
-                    // Preload the next row just ahead of the moving rim.
+                    var axis = Board.Direction(angle);
+                    var inner = center + axis * WiperMesh.SpongeStart;
+                    var tip = center + axis * WiperMesh.SpongeEnd(arm.Radius);
+                    // A broad, low pressure wave precedes the soft spiral.
                     if (speed > .05f)
                     {
-                        var ahead = Vector2.Perpendicular(Board.Direction(angle)) * Sign(arm.Angle - angles[i]);
-                        var lead = tip + ahead * (WiperMesh.GripRadius + Pitch * .45f);
-                        Press(lead, lead, Pitch, 3.8f, 2, weight * speed);
+                        var offset = Vector2.Perpendicular(axis) * Sign(arm.Angle - angles[i])
+                            * (WiperMesh.ContactRadius + Pitch * .35f);
+                        Press(inner + offset, tip + offset, Pitch * .52f, 3.5f, 2, weight * speed);
                     }
-                    Press(center, tip, 4.25f, 10.8f, Lerp(6.7f, 12.5f, speed), weight);
-                    Press(tip, tip, WiperMesh.GripRadius, 14, Lerp(8, 18.5f, speed), weight);
+                    float spin = WiperMesh.Spin(arm.Radius, Lerp(angles[i], arm.Angle, t));
+                    Press(inner, tip, WiperMesh.ContactRadius, 11.2f, Lerp(5.6f, 9.1f, speed), weight,
+                          PI * .5f - spin, WiperMesh.SpongePitch(arm.Radius));
                 }
             }
         }

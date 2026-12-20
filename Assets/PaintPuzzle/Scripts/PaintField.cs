@@ -31,6 +31,8 @@ namespace RotateCarve
         readonly Mesh capsule;
         readonly Material material;
         readonly InkBeads beads;
+        readonly System.Random sprayRandom = new(1357);
+        float[] previousAngles = System.Array.Empty<float>(), spillPhase = System.Array.Empty<float>();
         static readonly int Clock = Shader.PropertyToID("_PaintClock");
         static readonly int Wave = Shader.PropertyToID("_Wave");
         Vector4 wave;
@@ -75,6 +77,16 @@ namespace RotateCarve
             Ink = board.IsBunny ? BunnyPicture.Fur : Palette[board.Level % Palette.Length];
             material.SetColor("_Ink", Ink);
             beads.Reset();
+            if (previousAngles.Length < board.Arms.Length)
+            {
+                previousAngles = new float[board.Arms.Length];
+                spillPhase = new float[board.Arms.Length];
+            }
+            for (int i = 0; i < board.Arms.Length; i++)
+            {
+                previousAngles[i] = board.Arms[i].Angle;
+                spillPhase[i] = 0;
+            }
             waterline.Reset();
             entryAt = Time.unscaledTime;
             lastContact = new Vector2(Board.Width, board.PlayHeight) * .5f;
@@ -142,19 +154,91 @@ namespace RotateCarve
             material.SetFloat(Entry, entry);
             if (current.IsBunny && current.Won) camera.orthographicSize = ViewSize();
             if (bed.Step(Time.unscaledDeltaTime, Time.unscaledTime)) UploadPose();
+            SpillFromSpirals(Time.unscaledTime, Time.unscaledDeltaTime);
         }
 
-        // Use the closest moving shaft for overlapping sweeps. The colour starts
-        // at its head and travels back to the pivot, independent of grid order.
-        float FlowDelay(Vector2 point, out Vector2 wake)
+        bool TryPaintedTile(Vector2 point, out Vector3 end, out Vector4 color)
         {
-            wake = Vector2.zero;
+            end = default;
+            color = default;
+            int index = bed.IndexAt(point);
+            if (index < 0) return false;
+            var part = batches[index / BatchSize];
+            int i = index % BatchSize;
+            if (part.Stamps[i].x <= 0) return false;
+            var m = part.Matrices[i];
+            end = new Vector3(m.m03, -1, m.m23);
+            color = part.Colors[i];
+            return true;
+        }
+
+        float Unit() => (float)sprayRandom.NextDouble();
+
+        // Advance emission by measured SPIN distance, independent of frame rate.
+        // Reversing the arm reverses the foam's motion and the side of the spray.
+        void SpillFromSpirals(float now, float dt)
+        {
+            const float interval = .64f;
+            for (int i = 0; i < current.Arms.Length; i++)
+            {
+                var arm = current.Arms[i];
+                float before = previousAngles[i], angle = arm.Angle;
+                previousAngles[i] = angle;
+                float spinBefore = WiperMesh.Spin(arm.Radius, before);
+                float spinAfter = WiperMesh.Spin(arm.Radius, angle);
+                float travel = Abs(spinAfter - spinBefore);
+                if (travel < .00001f || arm.Recoiling ||
+                    (arm.Done && now - arm.Removed > .04f) || (current.Frozen && current.IceIndex == i)) continue;
+                float direction = Sign(angle - before);
+                float strength = Clamp01(travel / Max(.001f, dt) / 19);
+                for (float step = interval - spillPhase[i]; step <= travel; step += interval)
+                {
+                    float t = step / travel;
+                    float sweep = Lerp(before, angle, t);
+                    float spin = Lerp(spinBefore, spinAfter, t);
+                    for (int blade = 0; blade < arm.Blades; blade++)
+                        Spill(arm, sweep + blade * arm.Pitch, spin, direction, strength, now - dt * (1-t));
+                }
+                spillPhase[i] = Repeat(spillPhase[i] + travel, interval);
+            }
+        }
+
+        void Spill(Board.Arm arm, float sweep, float spin, float direction, float strength, float time)
+        {
+            Vector2 axis = Board.Direction(sweep);
+            Vector2 wake = -Vector2.Perpendicular(axis) * direction;
+            // A wet groove lifts off the rear shoulder. Its tangential velocity
+            // points up and back, and the helical pattern walks along the axle.
+            const float lip = .08f;
+            float releaseAngle = direction > 0 ? lip : PI - lip;
+            float first = WiperMesh.SpongeStart + 2, last = WiperMesh.SpongeEnd(arm.Radius) - 2;
+            int samples = Clamp(CeilToInt((last - first) / 43f), 1, 3);
+            for (int k = 0; k < samples; k++)
+            {
+                float at = Lerp(first, last, (k + .22f + .56f * Unit()) / samples);
+                float x = WiperMesh.NearestGroove(arm.Radius, spin, releaseAngle, at);
+                Vector2 center = arm.Origin + axis * x;
+                Vector2 source = center + wake * ((WiperMesh.GrooveRadius + .45f) * Cos(lip));
+                Vector2 landing = source + wake * (8 + 11 * Unit()) + axis * (direction * (3 + 6 * Unit()));
+                if (!TryPaintedTile(landing, out var end, out var color) &&
+                    !TryPaintedTile(source + wake * bed.Pitch, out end, out color)) continue;
+                // A droplet must land behind the current contact, never ahead of it.
+                if (Vector2.Dot(new Vector2(end.x, -end.z) - source, wake) < 0) continue;
+                var origin = new Vector3(source.x, WiperMesh.SpongeHeight - WiperMesh.GrooveRadius * Sin(lip), -source.y);
+                beads.Emit(origin, end, color, time, strength);
+            }
+        }
+
+        // Use the closest moving sleeve for overlapping sweeps. The brief
+        // colour delay follows the exposed spiral from the tip towards the pivot.
+        float FlowDelay(Vector2 point)
+        {
             float best = float.PositiveInfinity, delay = 0;
             foreach (var arm in current.Arms)
             {
                 if (!arm.Moving && (!arm.Done || Time.unscaledTime - arm.Removed > .05f)) continue;
                 var relative = point - arm.Origin;
-                float length = arm.Radius - WiperMesh.GripInset;
+                float length = WiperMesh.SpongeEnd(arm.Radius);
                 for (int j = 0; j < arm.Blades; j++)
                 {
                     Vector2 dir = Board.Direction(arm.BladeAngle(j));
@@ -162,8 +246,7 @@ namespace RotateCarve
                     float d = (relative - dir * along).sqrMagnitude;
                     if (d >= best) continue;
                     best = d;
-                    wake = Vector2.Perpendicular(dir) * (arm.motion == Board.Motion.Reverse ? -1 : 1);
-                    delay = Min(.075f, (length - along) * .00085f);
+                    delay = Min(.075f, (length - along) * .00065f);
                 }
             }
             return delay;
@@ -204,14 +287,13 @@ namespace RotateCarve
                     if (part.Stamps[i].x > 0) continue;
                     var pos = new Vector2(part.Matrices[i].m03, -part.Matrices[i].m23);
                     if ((current.IsBunny || !current.Won) && !mask.IsCleared(pos)) continue;
-                    float start = now + FlowDelay(pos, out var wake);
+                    float start = now + FlowDelay(pos);
                     if (start > latest && (!current.Won || mask.IsCleared(pos)))
                     {
                         latest = start;
                         lastContact = pos;
                     }
                     part.Stamps[i].x = 1 + start;
-                    if (!current.Won) beads.Emit(pos, start, part.Colors[i], wake);
                     fresh++;
                 }
                 if (fresh > before) part.Properties.SetVectorArray(Stamp, part.Stamps);

@@ -4,13 +4,23 @@ Shader "PaintPuzzle/Roller"
         _Enamel ("Enamel", Color) = (0.04, 0.8, 0.78, 1)
         _Contour ("Cutter outline", Float) = 0
         _Opacity ("Opacity", Range(0,1)) = 1
+        _SpongePaint ("Sponge paint", Color) = (0.04,0.8,0.78,1)
+        [HideInInspector] _Roll ("Roll angle", Float) = 0
+        [HideInInspector] _SpongePress ("Sponge pressure", Float) = 0
+        [HideInInspector] _BrushDirection ("Brush direction", Float) = 0
+        [HideInInspector] _Sleeve ("Sleeve dimensions", Vector) = (-8, 8.3, 15, 11.8)
+        [HideInInspector] _Frozen ("Frozen", Float) = 0
+        [HideInInspector] _Velvet ("Velvet surface", 2D) = "white" {}
     }
     SubShader {
         Tags { "RenderType"="Opaque" "DisableBatching"="True" }
         CGINCLUDE
             #include "UnityCG.cginc"
 
-            half3 _Enamel;
+            half3 _Enamel, _SpongePaint;
+            float _Roll, _SpongePress, _BrushDirection, _Frozen;
+            sampler2D _Velvet;
+            float4 _Sleeve; // axis Z, collar radius, pile radius, groove radius
             half _Opacity;
             float4 _Glint;
             float _Contour;
@@ -23,6 +33,7 @@ Shader "PaintPuzzle/Roller"
         ENDCG
         Pass {
             CGPROGRAM
+            #pragma target 3.0
             #pragma vertex vert
             #pragma fragment frag
             struct Varyings {
@@ -32,15 +43,39 @@ Shader "PaintPuzzle/Roller"
                 float3 local : TEXCOORD2;
                 float3 toEye : TEXCOORD3;
                 half3 color : COLOR;
+                half4 axle : TEXCOORD4;
             };
             Varyings vert(Input v)
             {
                 Varyings o;
+                o.local = v.vertex.xyz;
+                o.surface = v.surface;
+                o.axle = 0;
+                if (v.surface.y < -.5)
+                {
+                    // Sample the same tile for shape and finish. Scroll by the
+                    // signed roll angle so a rebound retraces the paint groove.
+                    float2 uv = float2(v.surface.x, -1 - v.surface.y - _Roll / (2 * UNITY_PI));
+                    o.surface = uv;
+                    o.axle.xyz = UnityObjectToWorldNormal(float3(1,0,0)).xzy * half3(1,1,-1);
+                    o.axle.w = 1;
+                    float4 relief = tex2Dlod(_Velvet, float4(uv,0,0));
+                    float axis = _Sleeve.x;
+                    float2 offset = v.vertex.yz - float2(0, axis);
+                    float radius = length(offset);
+                    float shoulder = saturate((radius - _Sleeve.y) / (_Sleeve.z - _Sleeve.y));
+                    float inset = (_Sleeve.z - _Sleeve.w) * (1 - relief.g) + .40 * (.51 - relief.r);
+                    float compressed = min(radius, 10.9);
+                    offset *= lerp(radius - shoulder * inset, compressed, _Frozen) / radius;
+                    float contact = smoothstep(3.5, _Sleeve.z, offset.y) * shoulder;
+                    offset.y -= contact * (1.5 + 1.7 * _SpongePress);
+                    offset.x *= 1 + contact * .09;
+                    offset.x += contact * _BrushDirection * 1.15;
+                    v.vertex.yz = offset + float2(0, axis);
+                }
                 o.position = v.color.a > .5 ? UnityObjectToClipPos(v.vertex) : float4(0,0,0,1);
                 o.normal = UnityObjectToWorldNormal(v.normal).xzy * half3(1,1,-1);
                 o.toEye = UNITY_MATRIX_V[2].xzy * half3(1,1,-1);
-                o.local = v.vertex.xyz;
-                o.surface = v.surface;
                 o.color = v.color.rgb;
                 #ifndef UNITY_COLORSPACE_GAMMA
                     o.color = GammaToLinearSpace(o.color);
@@ -56,6 +91,34 @@ Shader "PaintPuzzle/Roller"
                 half3 light = normalize(half3(0,0,-1) - .6 * UNITY_MATRIX_V[0].xzy * half3(1,1,-1) + .14 * i.toEye);
                 half3 view = normalize(i.toEye);
                 half3 h = normalize(light + view);
+                if (i.axle.w > .5)
+                {
+                    float2 uv = i.surface;
+                    half4 tile = tex2D(_Velvet, uv);
+                    half wet = tile.a;
+                    half slope = tile.b * 2 - 1;
+                    half3 across = i.axle.xyz - .51 * cross(i.axle.xyz, n);
+                    half3 fiberNormal = normalize(n - across * slope * .64);
+                    half lightOnPile = saturate(dot(fiberNormal, light));
+                    half facing = saturate(dot(n, view));
+                    half velvetRim = pow(1 - facing, 2);
+                    half nap = tex2Dbias(_Velvet, float4(uv, 0, -1.15)).r - .51;
+                    // Break up only the fabric silhouette with the short pile.
+                    clip(facing + wet + .025 + nap * .65);
+                    half shade = (.24 + .86 * lightOnPile) * (.66 + .34 * facing);
+                    half occlusion = smoothstep(.27, .78, tile.g);
+                    half3 cloth = _SpongePaint * shade * lerp(.22, 1.09, occlusion);
+                    half3 fuzz = lerp(_SpongePaint, half3(1,1,1), .35);
+                    cloth += fuzz * (.105 * lightOnPile + .39 * velvetRim) * occlusion;
+                    cloth *= 1 + nap * .86;
+                    // A narrow moving highlight follows the curved liquid surface.
+                    half glint = saturate(dot(fiberNormal, h));
+                    half strip = 1 - smoothstep(.01, .09, abs(dot(fiberNormal, view) - .87));
+                    half gleam = 1.25 * pow(glint, 85) + .16 * pow(glint, 12) + .48 * strip * lightOnPile;
+                    half3 ink = _SpongePaint * (.14 + .34 * lightOnPile);
+                    ink += lerp(_SpongePaint, half3(1,1,1), .78) * gleam;
+                    return half4(lerp(cloth, ink, wet), _Opacity);
+                }
                 half3 reflection = reflect(-view, n);
                 half paint = i.surface.x, metal = saturate(i.surface.y);
                 half3 albedo = lerp(i.color.rgb, _Enamel, paint);

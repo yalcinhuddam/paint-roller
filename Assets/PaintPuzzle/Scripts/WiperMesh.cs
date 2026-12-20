@@ -102,25 +102,138 @@ namespace RotateCarve
         public const float GripRadius = 19, GripInset = GripRadius - Board.Rail;
         public const float PivotRadius = Board.Hub * 1.25f, TouchPlane = -4.6f;
 
+        // The full-length sponge is aligned with +X. Z is height in cutter space.
+        public const float SpongeStart = 9.3f, SpongeRadius = 15f, GrooveRadius = 11.8f;
+        public const float CollarRadius = 8.3f;
+        // Only the compressed core pushes the capsules apart.
+        public const float ContactRadius = 10.6f;
+        public const float SpongeCenterZ = -8.0f;
+        // Lower the whole roller assembly without changing the physics footprint.
+        public const float RollerPlane = TouchPlane - 2.4f;
+        public const float SpongeHeight = RollerPlane - SpongeCenterZ;
+
+        public static float SpongeEnd(float radius) => radius + Board.Rail - 3.6f;
+        public static float SpongePitch(float radius)
+        {
+            float span = SpongeEnd(radius) - SpongeStart;
+            return span / Max(1, RoundToInt(span / 46f));
+        }
+
+        // A signed spin is determined by the arm's actual angular displacement.
+        // The radius-dependent ratio keeps even the longest roller readable at 60 Hz.
+        public static float Spin(float radius, float angle) =>
+            -angle * Clamp((SpongeStart + SpongeEnd(radius)) / (2 * SpongeRadius) * .86f, 2.5f, 5.4f);
+
+        // The same rounded lobe drives the pressure wave and the baked surface.
+        public static float Profile(float phase) => Pow(Abs(Sin(.5f * phase)), .62f);
+
+        public static float NearestGroove(float radius, float spin, float releaseAngle, float at)
+        {
+            float pitch = SpongePitch(radius);
+            float first = SpongeStart + Repeat(releaseAngle - spin, Board.Tau) * pitch / Board.Tau;
+            float end = SpongeEnd(radius);
+            int min = CeilToInt((SpongeStart + 2 - first) / pitch);
+            int max = FloorToInt((end - 2 - first) / pitch);
+            return min <= max ? first + Clamp(RoundToInt((at - first) / pitch), min, max) * pitch
+                : Clamp(at, SpongeStart, end);
+        }
+
         static readonly Color32 Cream = new(255, 247, 216, 255);
         static readonly Color32 Brass = new(249, 181, 51, 254);
 
         void Button(float x, float radius)
         {
-            Disc(radius * .94f, -12, -6, 1.5f, Cream, x);
-            Disc(radius, -9, -.7f, 2.4f, Enamel, x);
-            Disc(radius * .71f, -1.2f, 1.9f, 2.25f, Cream, x);
-            Disc(radius * .247f, 1.85f, 2.7f, .6f, Brass, x);
-            Disc(radius * .204f, 2.5f, 4.6f, 1.85f, Brass, x);
+            const float lift = 7.2f;
+            Disc(radius * .94f, -12 + lift, -6 + lift, 1.5f, Cream, x);
+            Disc(radius, -9 + lift, -.7f + lift, 2.4f, Enamel, x);
+            Disc(radius * .71f, -1.2f + lift, 1.9f + lift, 2.25f, Cream, x);
+            Disc(radius * .247f, 1.85f + lift, 2.7f + lift, .6f, Brass, x);
+            Disc(radius * .204f, 2.5f + lift, 4.6f + lift, 1.85f, Brass, x);
+        }
+
+        // An unwrapped 2D tile carries one turn of the roller. The simple
+        // cylinder provides depth against the capsule bed at any arm angle.
+        void VelvetSleeve(float length)
+        {
+            const int around = 32;
+            float span = SpongeEnd(length) - SpongeStart;
+            float pitch = SpongePitch(length);
+            int slices = CeilToInt(span / 1.4f);
+            int first = Count;
+            for (int i = 0; i <= slices; i++)
+            {
+                float along = span * i / slices;
+                float edge = Min(along, span - along);
+                float endSlope = 1 - Clamp01(edge / 6f);
+                float taper = Sqrt(1 - endSlope * endSlope);
+                float radius = Lerp(CollarRadius, SpongeRadius, taper);
+                float bevel = along < span * .5f ? -endSlope : endSlope;
+                for (int j = 0; j <= around; j++)
+                {
+                    float turn = j / (float)around;
+                    var radial = new Vector3(0, Cos(turn * Board.Tau), Sin(turn * Board.Tau));
+                    var center = new Vector3(SpongeStart + along, 0, SpongeCenterZ);
+                    var normal = radial * taper + Vector3.right * bevel;
+                    // Negative V distinguishes the fabric from the metal hardware.
+                    Vertex(center + radial * radius, normal, Enamel, new Vector2(along / pitch, -1 - turn));
+                    if (i == 0 || j == 0) continue;
+                    int a = first + (i - 1) * (around + 1) + j - 1;
+                    int d = a + around + 1;
+                    Triangle(a, a + 1, d);
+                    Triangle(a + 1, d + 1, d);
+                }
+            }
+        }
+
+        // Model the cream collars and the small brass pin in the horizontal axis.
+        void AxialCap(float left, float right, float radius, float bevel, Color32 tint, bool metal)
+        {
+            const int around = 32;
+            float[] x = {left, left + bevel, right - bevel, right};
+            float[] r = {radius - bevel, radius, radius, radius - bevel};
+            Vector2 surface = new(0, metal ? .52f : 0);
+            int first = Count;
+            for (int i = 0; i < x.Length; ++i)
+            for (int j = 0; j <= around; ++j)
+            {
+                float angle = j * Board.Tau / around;
+                var radial = new Vector3(0, Cos(angle), Sin(angle));
+                var n = (radial + Vector3.right * (i == 0 ? -.8f : i == 3 ? .8f : 0)).normalized;
+                Vertex(new Vector3(x[i], 0, SpongeCenterZ) + radial * r[i], n, tint, surface);
+                if (i == 0 || j == 0) continue;
+                int a = first + (i - 1) * (around + 1) + j - 1;
+                int d = a + around + 1;
+                Triangle(a, a + 1, d);
+                Triangle(a + 1, d + 1, d);
+            }
+            for (int side = 0; side < 2; ++side)
+            {
+                int ring = Count;
+                float at = side == 0 ? left : right;
+                Vector3 normal = side == 0 ? Vector3.left : Vector3.right;
+                Vertex(new Vector3(at, 0, SpongeCenterZ), normal, tint, surface);
+                for (int j = 0; j <= around; ++j)
+                {
+                    float angle = j * Board.Tau / around;
+                    Vertex(new Vector3(at, (radius - bevel) * Cos(angle), SpongeCenterZ + (radius - bevel) * Sin(angle)),
+                           normal, tint, surface);
+                    if (j == 0) continue;
+                    if (side == 0) Triangle(ring, ring + j + 1, ring + j);
+                    else Triangle(ring, ring + j, ring + j + 1);
+                }
+            }
         }
 
         public Mesh Build(float length, bool includeHub = true)
         {
-            float tip = length - GripInset;
-            Part(0, tip, 2.45f, 2.4f, -5.5f, -.35f, 2.3f, Brass);
-            Button(tip, GripRadius);
+            float end = SpongeEnd(length);
             if (includeHub) Button(0, PivotRadius);
-            return Finish("Paint roller " + length);
+            AxialCap(SpongeStart - 3.6f, SpongeStart + .3f, 4.5f, .8f, Brass, true);
+            AxialCap(SpongeStart - 1, SpongeStart + .6f, 8.35f, .65f, Cream, false);
+            VelvetSleeve(length);
+            AxialCap(end - .4f, end + 2.15f, 8.4f, 1.05f, Cream, false);
+            AxialCap(end + 1.8f, end + 3.35f, 2.35f, .65f, Brass, true);
+            return Finish("Velvet roller " + length);
         }
     }
 }

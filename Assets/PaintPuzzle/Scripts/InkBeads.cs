@@ -10,11 +10,11 @@ namespace RotateCarve
     {
         struct Bead
         {
-            public Vector3 End, Drift;
+            public Vector3 Origin, End;
             public Vector4 Color;
-            public float Start, Duration, Radius;
+            public float Start, Duration, Radius, Arc;
         }
-        const int Capacity = 144;
+        const int Capacity = 240;
         readonly Bead[] pool = new Bead[Capacity];
         readonly Matrix4x4[] matrices = new Matrix4x4[Capacity];
         readonly Vector4[] colors = new Vector4[Capacity];
@@ -24,7 +24,7 @@ namespace RotateCarve
         readonly Material material;
         readonly Mesh mesh;
         readonly System.Random random = new(73);
-        int cursor, skip;
+        int cursor;
 
         public InkBeads(Mesh capsule, Material tile, Camera cam)
         {
@@ -38,30 +38,32 @@ namespace RotateCarve
         {
             System.Array.Clear(pool, 0, pool.Length);
             cursor = 0;
-            skip = 2;
         }
 
         float Unit() => (float)random.NextDouble();
 
-        public void Emit(Vector2 point, float time, Vector4 color, Vector2 wake)
+        // The source lies on a moving spiral groove. Each drop follows a short
+        // ballistic arc, then merges into a painted capsule in the roller's wake.
+        public void Emit(Vector3 origin, Vector3 end, Vector4 color, float time, float strength)
         {
-            if (--skip > 0) return;
-            skip = random.Next(3, 6);
-            AddBead(point, wake, color, time, 1.3f + 1.25f * Unit(), .25f + .09f * Unit());
+            float arc = Lerp(10.5f, 20.5f, strength) + 4.6f * Unit();
+            float duration = .245f + .115f * Unit() + .045f * strength;
+            AddBead(origin, end, color, time, 1.65f + 1.0f * Unit(), duration, arc);
 
-            // Occasional pairs of small droplets break up the rhythm.
-            if (Unit() < .42f)
-                AddBead(point, wake, color, time + .024f, .75f + .55f * Unit(), .27f + .10f * Unit());
+            // A little satellite drop follows the main one without an unrelated burst.
+            if (Unit() < .45f)
+            {
+                var offset = new Vector3(Unit() - .5f, 0, Unit() - .5f) * 3.6f;
+                AddBead(origin, end + offset, color, time + .015f,
+                        .65f + .75f * Unit(), duration * .87f, arc * .75f);
+            }
         }
 
-        void AddBead(Vector2 point, Vector2 wake, Vector4 color, float time, float radius, float duration)
+        void AddBead(Vector3 origin, Vector3 end, Vector4 color, float time, float radius, float duration, float arc)
         {
-            var dir = (Board.Direction(Unit() * Board.Tau) + wake * .85f).normalized;
             pool[cursor] = new Bead {
-                Color = color,
-                End = new Vector3(point.x, -1, -point.y),
-                Drift = new Vector3(dir.x, 0, -dir.y) * (3.5f + 6 * Unit()),
-                Start = time + .052f, Duration = duration, Radius = radius
+                Color = color, Origin = origin, End = end, Start = time,
+                Duration = duration, Radius = radius, Arc = arc
             };
             cursor = (cursor + 1) % pool.Length;
         }
@@ -74,14 +76,15 @@ namespace RotateCarve
                 float t = now - b.Start;
                 if (t < 0 || t >= b.Duration) continue;
                 float u = t / b.Duration;
-                var pos = b.End + b.Drift * (1 - u);
-                pos.y += 930 * t * (b.Duration - t);
-                float r = b.Radius * SmoothStep(.3f, 1, u * 7);
-                float merge = SmoothStep(0, 1, (u - .86f) / .14f);
-                float stretch = 1 + .35f * Abs(2*u - 1) - merge;
-                float width = r * (1 + .5f * merge);
+                Vector3 pos = Vector3.Lerp(b.Origin, b.End, u) + Vector3.up * (4 * b.Arc * u * (1 - u));
+                Vector3 velocity = b.End - b.Origin + Vector3.up * (4 * b.Arc * (1 - 2 * u));
+                float r = b.Radius * SmoothStep(.46f, 1, u * 8);
+                float merge = SmoothStep(0, 1, (u - .82f) / .18f);
+                float stretch = 1 + .46f * Abs(2*u - 1) - 1.03f * merge;
+                float width = r * (1 + .35f * merge) * (1 - .5f * merge);
                 colors[count] = b.Color;
-                matrices[count++] = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(width, r * stretch, width));
+                var rotation = Quaternion.FromToRotation(Vector3.up, velocity.normalized);
+                matrices[count++] = Matrix4x4.TRS(pos, rotation, new Vector3(width, r * stretch, width));
             }
             if (count == 0) return;
             if (SystemInfo.supportsInstancing)

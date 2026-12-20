@@ -77,7 +77,7 @@ namespace RotateCarve
                     velocity = new Vector3(Noise() * 220, 62 + Noise() * 145, -35 - Noise() * 44),
                     spin = new Vector3(Noise(), Noise(), Noise()) * 1050
                 };
-                var top = new Vector3(center.x, center.y, -16.8f + Noise() * 1.1f);
+                var top = new Vector3(center.x, center.y, -22.8f + Noise() * 1.1f);
                 Color32 pane = Color.Lerp(new Color32(9,137,199,132), new Color32(78,223,253,148), Noise()+.5f);
                 var bottom = new Vector3(center.x, center.y, -2);
                 for (int i = 0; i < cell.Count; i++)
@@ -85,10 +85,10 @@ namespace RotateCarve
                     Vector2 a = cell[i], b = cell[(i + 1) % cell.Count];
                     Vector3 Rim(Vector2 p, float scale, float z)
                         => new(center.x + (p.x - center.x) * scale, center.y + (p.y - center.y) * scale, z);
-                    var u = Rim(a, .91f, -16.4f);
-                    var v = Rim(b, .91f, -16.4f);
-                    var q = Rim(a, 1, -13.8f);
-                    var r = Rim(b, 1, -13.8f);
+                    var u = Rim(a, .91f, -22.1f);
+                    var v = Rim(b, .91f, -22.1f);
+                    var q = Rim(a, 1, -17.8f);
+                    var r = Rim(b, 1, -17.8f);
                     Face(top, u, v, pane);
                     // Mark exposed bevels separately from internal fracture seams.
                     bool edge = false;
